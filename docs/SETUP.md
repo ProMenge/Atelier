@@ -23,17 +23,20 @@ dashboards, or into `.env.local` on your machine.
 
 Supabase Free allows two active projects; Portico already uses one.
 
-1. supabase.com → **New project**. Name `corbel-ash`, region **West EU (Ireland)** or the closest,
-   strong database password (keep it in your password manager).
-2. Create the schema and the sample content. Either:
-   - **Ask Claude** (Supabase connector): it applies `supabase/migrations/*` and `supabase/seed.sql`
-     to the project and runs the security advisors; or
-   - from the repo, in a terminal:
-     ```
-     npx supabase login
-     npx supabase link --project-ref <project ref from the dashboard URL>
-     npx supabase db push --remote --include-seed
-     ```
+**Done (2026-12-19):** project `corbel-ash` (ref `wdlfiwbjldcrpmmphnca`, us-east-1, org
+"Portfólio"), created through the Supabase connector. The four migrations and the seed are
+applied; security advisors report nothing. Migration file names match the versions recorded in
+the project, so `npx supabase db push --remote` only sends new ones. To rebuild from scratch on
+another project:
+
+```
+npx supabase login
+npx supabase link --project-ref <ref>
+npx supabase db push --remote --include-seed
+```
+
+Still to do in the dashboard:
+
 3. **Authentication → Sign In / Providers**: turn **off** "Allow new users to sign up".
    Email provider stays on. Under **Passwords**: minimum length **12**, require lowercase,
    uppercase, digits and symbols. Turn on **Secure password change**.
