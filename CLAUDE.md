@@ -4,7 +4,8 @@ Portfolio concept: a fictional architecture studio site. Owner: Frederico (talk 
 
 ## Non-negotiables
 - The site and README must say the studio is fictional, data is sample data, and images/portraits are AI-generated.
-- Free tiers only: Vercel Hobby, Supabase Free, Cloudflare Turnstile, Gemini (confirm pricing before any paid batch).
+- Free tiers only: Vercel Hobby, Supabase Free, Cloudflare Turnstile. Images are generated locally for free (FLUX.2 klein 4B in ComfyUI); the Gemini API is paid and needs Frederico's OK.
+- Commits are authored as Frederico Menge (repo-local git config); keep the Co-Authored-By trailer.
 - Never ask for secrets in chat. Keys go in `.env.local` (git-ignored, and Claude is denied read access) or through the Supabase/Vercel connectors.
 - Nothing from Brasil Paralelo.
 - Small commits with clear messages on the session's work branch; never commit to `main` directly.
@@ -16,7 +17,7 @@ Portfolio concept: a fictional architecture studio site. Owner: Frederico (talk 
 - Images: only real generated images via `next/image` (no grey boxes in shipped pages). New images: add a prompt to `art-direction/prompts.json` and run `/gen-images`.
 
 ## Commands (Windows: use npm.cmd / npx.cmd in PowerShell, or Git Bash)
-- Images: `node --env-file=.env.local scripts/generate-images.mjs [--dry-run|--only id|--force]`
+- Images (local, ComfyUI running): `npm run images:local -- --only id` → `npm run images:review` → copy pick to `art-direction/inbox/` → `npm run images:import -- --source local`
 - (App commands will be added when the Next.js app is scaffolded.)
 
 ## Supabase / Vercel gotchas (learned on Portico)

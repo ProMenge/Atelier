@@ -1,37 +1,56 @@
-# Corbel & Ash — design system (v2, pending approval)
+# Corbel & Ash — design system (v3, approved)
 
 Visual direction canvas: https://claude.ai/artifact/1f17K1Gw9WiNrLP6YeGo19 (private to the owner).
-v1 (cream + terracotta, hairline broadsheet, serif + mono) was judged too basic and too close to the
-"tasteful default" that Anthropic's frontend-design skill warns about. v2 leans on the strongest reference.
+Page "v3 — refined after audit" is the approved direction; page "v2" is kept for comparison.
+History: v1 (cream + terracotta, serif + mono) was too basic. v2 leaned on CLOU. v3 came from an audit of all
+seven references, which found v2 too close to CLOU and fixed accessibility and mobile gaps.
 
-## 1. Reference analysis (brands intentionally not named)
+## 1. References: what we take, what we leave
+Brands are named here for the team only; nothing of theirs (logos, copy, photos, code) is copied.
 
-| Pattern seen | Why it works | Our version |
-|---|---|---|
-| Two colours only: near-white paper, black ink; photos are the only colour | Buildings carry the page | Paper `#FAFAF7` + Ink `#111110`, no accent |
-| One geometric grotesque, regular weight, huge sizes, tight tracking | Type reads as structure | Figtree 400, display up to 208 px, −5.5 % |
-| Sentence-case headlines that end with a full stop | Confident, human voice | Every statement is a sentence |
-| Project page: big title + facts on the left, story and images on the right | Facts stay visible while you read | Pinned left column, scrolling right column |
-| Filters as words with superscript counts | Shows the size of the body of work | Same device, our categories |
-| Full-bleed and inset photos at their natural ratios | Feels like an exhibition, not a card grid | "Hung" images at different offsets |
+| Reference | What defines it | We take | We leave |
+|---|---|---|---|
+| CLOU (primary; Refero febf1c02 + live site) | Cream and black only, one geometric grotesque at 109–201 px / 0.8, full-stop statements, outline buttons, superscript counts | Two-colour discipline, huge regular-weight type, sentence-case full stops, filter words with counts | Header layout, project-page composition, giant footer wordmark, preloader, 3D ring, black slabs, "+" links, outline-only buttons (we allow one filled button per form) |
+| IDHEAL (8d8d5861) | Helvetica Neue display 105/0.8 with a serif body, outlined colour accents, asymmetric magazine layout, rounded pill nav | Asymmetric 12-column placement | Serif pairing, colour accents, rounded corners, nav shadow |
+| Charlie Phipps (7f6799d9) | Helvetica 400 only at 162/0.9, near-black canvas, text over full-bleed photos, three-point floating nav | Minimal header chrome, one weight | Dark canvas, text on photos, ↗ arrows |
+| Yllw (9483a10e) | Putty canvas, one variable grotesque up to 216 px, 1 px hairline tables | Warm stone tint (`Stone`), hairline spec tables | Uppercase display, signal-yellow bar |
+| Dash Digital (6036b661) | Founders Grotesk 300 at 70–101 px / 0.8, warm grey, 2-up case frames | Large paired images | Light 300 display (noted as an option), dark pill CTAs, uppercase meta |
+| Dul Zorigoo (c8ca6c83) | Everything ≤ 15 px, no headlines, fixed bio rail, masonry, `#ebebeb` hairlines | Hairline system, text-first team list | Its small-type-only scale |
+| Apron (dfbcffc2) | Fintech: buttercream canvas, 800 slab, yellow pills, rounded cards | Nothing | Everything (conflicts with §4) |
 
-Not taken: the reference's black text slabs, "+" link suffix, preloader, 3D image ring, logo, copy and photos.
-
-## 2. Our signature: corbelled type
-Large statements are set as lines that each step further right (0, 8vw, 16vw, 24vw), like the stones of a corbel.
-It is the one decorative gesture, used for the page's main statement and the ink band on the home page.
+## 2. Signature: corbelled type, used twice
+Large statements set as lines that each step further right (0, 8vw, 16vw), like the stones of a corbel.
+Only on the home page's main statement and the home ink band. Every other title is flush left.
 
 ## 3. Tokens
-Colour — Paper `#FAFAF7` · Ink `#111110` · Mute `#67655E` (5.6:1, secondary text) · Stone `#E7E5DF` / `#D9D6CE` (image wells, list rules).
-Type — Figtree 400 (500 only for the wordmark). Display 200/0.86/−5.5 % · Headline 96/0.92/−4.5 % · Title 48/1.0/−3 % · Lead 30/1.25 · Body 18/1.55 · Small 14/1.4. All fluid with `clamp()`, phone minimum ~40 px for display.
-Space — 8 px base; page margin 20 px (phone) to 40 px (desktop); sections 96–180 px; no max-width on full-bleed images.
-Shape — radius 0, no shadows, 1 px Ink rule above lists, Stone rules between rows. Ink section at most once per page.
-Links — underlined words (2 px for large links), no arrows, no plus signs. One filled Ink button per form.
-Motion — only two: corbelled headline steps in line by line on first load (700 ms, 90 ms stagger); project cover morphs into the project page (View Transitions, 600 ms). Reduced motion: none.
+Colour — Paper `#FAFAF7` · Ink `#111110` · Mute `#67655E` (5.6:1 on Paper; secondary text, never on images) · Stone `#E7E5DF` (concept bar, row hover) / `#D9D6CE` (rules between rows, image wells while loading).
+Mute is a deliberate departure from CLOU's no-grey rule.
+Type — Figtree 400 (500 only for the wordmark). Display 208/0.84/−6 % · Statement 176/0.88/−5.5 % · Headline 96/0.92/−4.5 % · Title 48/1.0/−3 % · Lead 30/1.25 · Body 18/1.55 · Small 14/1.4 · Minimum 12 (superscript counts). All fluid with `clamp()`; phone display minimum 40 px.
+Grid — 12 columns, gutter `clamp(16px, 2.2vw, 32px)`, page margin 20 → 40 px; every column collapses to full width below 768 px. Home project list spans: 7 · 5 (from col 8) · 6 (from col 2) · 12.
+Space — 8 px base; sections 96–180 px.
+Shape — radius 0, no shadows. 1 px Ink rule above lists and sections, Stone rules between rows. Ink section at most once per site page (the home ink band); everything else is Paper.
+Links — underlined words (2 px for large links), no arrows, no "+". One filled Ink button per form.
+Images — captions sit under images, never on them. Alt text describes the content ("Casa Talude: a low limewash house cut into a granite slope"), not the slot.
 
-## 4. Banned defaults
-- Card kits with rounded corners, shadows, gradient washes; centered hero + three-card row.
+## 4. Components (v3)
+- Concept bar: Stone background, 13 px Ink text, on every page.
+- Header: wordmark left, four text links right, Stone hairline below. Below 768 px: wordmark + "Menu" text button opening a full-screen Paper sheet with 48 px links (motion "Storeys").
+- Footer on every page: "Start a conversation" link, studio address, contact; then the studio coordinates (38°42′ N, 9°09′ W) set large, with the fiction note. No giant wordmark.
+- Project page: full-width title + project number (01/12 in Mute), full-width hero image, then a pinned project sheet (hairline rows, 14/18 px) in columns 1–4 and the story in 6–12. Ends with a Paper "Next project" band containing "All projects".
+- Work list: rows on the 12-column grid; hover turns the row Stone (not Ink).
+- Studio: two partners large (5 columns each), associates as a text list (name, role, project).
+- Contact: underlined-bottom fields ≥ 48 px tall, native radio buttons (20 px, Ink accent), one filled "Send enquiry" button (56 px).
+
+## 5. Accessibility floor
+`:focus-visible` 2 px Ink outline, offset 4 px (Paper outline on Ink). Every link, filter and button ≥ 44 px tall. Text contrast ≥ 4.5:1. Reduced motion: all motion off, final states shown.
+
+## 6. Motion
+See `docs/MOTION.md` (12 named animations; approved on the canvas board "07 — Motion").
+
+## 7. Banned defaults
+- Card kits with rounded corners, shadows, gradient washes; centered hero + three-card row; staggered card rows.
 - Tracked all-caps eyebrows, middle-dot meta strings, arrows or "+" appended to links.
 - Fade-and-slide-up on every section.
 - Cream + terracotta, serif-for-elegance reflex, mono "technical" labels.
+- Boxed chip buttons as form options; more than one filled element per form.
 - Grey placeholder boxes in shipped pages: every slot gets a generated image.

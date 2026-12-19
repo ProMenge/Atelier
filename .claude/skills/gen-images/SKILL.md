@@ -1,14 +1,18 @@
 ---
 name: gen-images
-description: Generate or regenerate site images with the Gemini API from art-direction/prompts.json.
+description: Generate or regenerate site images locally with FLUX.2 klein 4B (ComfyUI) from art-direction/prompts.json, for Frederico to approve.
 disable-model-invocation: true
-argument-hint: "[--only id,id] [--force] [--ref id]"
+argument-hint: "[--only id,id] [--count n] [--provider local|gemini]"
 ---
 
-1. Read `art-direction/guide.md`. If a new image is needed, add an entry (id, aspect, use, full-scene prompt) to `art-direction/prompts.json` first.
-2. Run a dry run and show Frederico the list and estimated cost (Gemini image models have no free tier; about US$0.05 per 2K image on gemini-nano-banana-3, as of Dec 2026):
-   `node --env-file=.env.local scripts/generate-images.mjs --dry-run $ARGUMENTS`
-3. Only after he confirms, run it without `--dry-run`. For a consistent series, pass one or two approved images with `--ref`.
-4. Look at every generated image. Regenerate (`--only id --force`) anything with text, logos, distorted geometry or off-palette colour.
-5. Never read or print `.env.local`.
-6. Commit the images and manifest in their own commit.
+Default route is local and free (RTX 4060 Ti, ~10 s per image). The paid Gemini API script stays unused unless Frederico asks.
+
+1. Read `art-direction/guide.md`. If a new image is needed, add an entry (id, aspect, use, provider, full-scene prompt) to `art-direction/prompts.json` first.
+2. Make sure ComfyUI is running (`C:/Users/Frede/AI/ComfyUI_windows_portable/run_nvidia_gpu.bat`, or start `python_embeded/python.exe -s ComfyUI/main.py --windows-standalone-build --disable-auto-launch` in the background; it answers on http://127.0.0.1:8188).
+3. Generate candidates: `node scripts/generate-local.mjs $ARGUMENTS` (default 3 per image, saved in `art-direction/.raw/local/<id>/<seed>.png`).
+4. Look at every candidate yourself. Flag text, logos, distorted geometry, off-palette colour or a wrong drawing type (plan vs elevation).
+5. Build the review page (`npm run images:review` → `art-direction/.raw/local/review.html`) and send Frederico your picks. Wait for his approval.
+6. Copy each approved candidate to `art-direction/inbox/<id>.png`, run `npm run images:import -- --source local`.
+7. Commit the WebPs and `manifest.json` in their own commit.
+8. Manual alternative for a hard image: Gemini app / AI Studio with `art-direction/prompt-sheet.html` (`npm run images:sheet`); save into `art-direction/inbox/` and import with `--source gemini`.
+9. Never read or print `.env.local`.
