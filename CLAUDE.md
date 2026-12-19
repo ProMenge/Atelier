@@ -1,0 +1,26 @@
+# Corbel & Ash — working notes for Claude
+
+Portfolio concept: a fictional architecture studio site. Owner: Frederico (talk to him in Portuguese; all site copy in English).
+
+## Non-negotiables
+- The site and README must say the studio is fictional, data is sample data, and images/portraits are AI-generated.
+- Free tiers only: Vercel Hobby, Supabase Free, Cloudflare Turnstile, Gemini (confirm pricing before any paid batch).
+- Never ask for secrets in chat. Keys go in `.env.local` (git-ignored, and Claude is denied read access) or through the Supabase/Vercel connectors.
+- Nothing from Brasil Paralelo.
+- Small commits with clear messages on the session's work branch; never commit to `main` directly.
+
+## Design
+- Before any UI work read `docs/DESIGN.md` (tokens, reference analysis, banned defaults) and use the `frontend-design` skill.
+- Use tokens from `app/globals.css` `@theme`; no raw hex, px font sizes or ad-hoc spacing in components.
+- A screen is done only with screenshots at 375, 768 and 1440 px, checked by the `design-reviewer` agent.
+- Images: only real generated images via `next/image` (no grey boxes in shipped pages). New images: add a prompt to `art-direction/prompts.json` and run `/gen-images`.
+
+## Commands (Windows: use npm.cmd / npx.cmd in PowerShell, or Git Bash)
+- Images: `node --env-file=.env.local scripts/generate-images.mjs [--dry-run|--only id|--force]`
+- (App commands will be added when the Next.js app is scaffolded.)
+
+## Supabase / Vercel gotchas (learned on Portico)
+- Supabase CLI 3: remote commands need `--remote` / `--remote=<ref>`; e.g. `supabase db push --remote --include-seed`. Without it they hit the local DB.
+- The Supabase↔Vercel integration creates NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY and SUPABASE_SECRET_KEY.
+- After every migration: RLS enabled + policies in the same migration, a test, then `get_advisors` through the Supabase connector. The `rls-reviewer` agent reviews changes under `supabase/`.
+- Supabase Storage image transforms are Pro-only and Vercel Hobby has 5K image optimisations/month: ship pre-sized WebP/AVIF from `public/`, set `sizes` on every `next/image`.
