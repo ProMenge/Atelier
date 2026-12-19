@@ -6,7 +6,8 @@
   "scripts": {
     "images:sheet": "node scripts/build-prompt-sheet.mjs",
     "images:import": "node scripts/import-images.mjs",
-    "images:local": "node scripts/generate-local.mjs"
+    "images:local": "node scripts/generate-local.mjs",
+    "images:review": "node scripts/build-review.mjs"
   },
   "devDependencies": {
     "sharp": "^0.35.6"
