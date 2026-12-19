@@ -13,7 +13,7 @@ export default function StudioPage() {
 
       <div className="grid-12 items-end gap-y-8">
         <figure className="col-span-12 flex flex-col gap-3 md:col-span-7">
-          <Photo id="studio-interior" ratio="3 / 2" sizes="(min-width: 768px) 58vw, 100vw" preload />
+          <Photo image="studio-interior" ratio="3 / 2" sizes="(min-width: 768px) 58vw, 100vw" preload />
           <figcaption className="text-small text-mute">The studio, a former cork warehouse by the Tagus.</figcaption>
         </figure>
         <div className="col-span-12 flex flex-col gap-6 pb-9 md:col-span-4 md:col-start-9">
@@ -37,7 +37,7 @@ export default function StudioPage() {
         <div className="grid-12 gap-y-14">
           {partners.map((p, i) => (
             <div key={p.name} className={`col-span-12 flex flex-col gap-3 md:col-span-5 ${i === 1 ? "md:col-start-7" : ""}`}>
-              {p.portrait && <Photo id={p.portrait} ratio="4 / 5" sizes="(min-width: 768px) 40vw, 100vw" />}
+              {p.portrait && <Photo image={p.portrait} ratio="4 / 5" sizes="(min-width: 768px) 40vw, 100vw" />}
               <span className="text-[clamp(1.75rem,2.4vw,2.25rem)] leading-none tracking-[-0.025em]">{p.name}</span>
               <span className="text-[0.9375rem] text-mute">
                 {p.role}. {p.note}

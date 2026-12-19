@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
 const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-figtree", display: "swap" });
@@ -32,10 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <p className="bg-stone px-5 py-2 text-center text-[0.8125rem] leading-snug">
           Concept project. Corbel &amp; Ash is a fictional studio; projects, people and images are illustrative.
         </p>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
-        <SmoothScroll />
+        {children}
       </body>
     </html>
   );

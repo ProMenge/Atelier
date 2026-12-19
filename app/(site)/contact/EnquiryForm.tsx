@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import { Turnstile } from "@/components/Turnstile";
 import { sendEnquiry, type EnquiryState } from "./actions";
 
 const options = [
@@ -13,7 +14,7 @@ const options = [
 const field =
   "min-h-13 border-0 border-b-2 border-ink bg-transparent py-2 text-[clamp(1.5rem,2.2vw,2rem)] tracking-[-0.02em] text-ink focus-visible:outline-offset-2";
 
-export function EnquiryForm() {
+export function EnquiryForm({ siteKey }: { siteKey: string }) {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(sendEnquiry, { ok: false, message: "", attempt: 0 });
   const err = state.errors ?? {};
   const v = state.values ?? {};
@@ -62,7 +63,10 @@ export function EnquiryForm() {
         {err.message && <span id="e-message" className="text-ink">{err.message}</span>}
       </label>
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
-        <p className="max-w-[320px] text-small text-mute">A Cloudflare Turnstile check will sit here once the form is connected.</p>
+        <div className="flex max-w-[320px] flex-col gap-2">
+          <Turnstile siteKey={siteKey} resetKey={state.attempt} />
+          <p className="text-small text-mute">Protected by Cloudflare Turnstile. We only use your details to reply.</p>
+        </div>
         <button type="submit" disabled={pending} className="inline-flex min-h-14 cursor-pointer items-center bg-ink px-9 text-lg text-paper disabled:opacity-60">
           {pending ? "Sending…" : "Send enquiry"}
         </button>
@@ -70,7 +74,7 @@ export function EnquiryForm() {
       <p ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className={state.message ? "text-lg" : "sr-only"}>
         {state.message}
       </p>
-      <p className="text-small text-mute">This is a portfolio concept: messages are not answered.</p>
+      <p className="text-small text-mute">This is a portfolio concept: messages are stored for the demo admin but never answered.</p>
     </form>
   );
 }

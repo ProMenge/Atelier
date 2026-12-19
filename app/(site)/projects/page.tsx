@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { Photo } from "@/components/Photo";
-import { projects, typeLabel, type Project, type ProjectType } from "@/lib/content";
+import { typeLabel, type ProjectType } from "@/lib/content";
+import { getProjects, type ProjectView as Project } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Projects" };
 
@@ -27,7 +28,7 @@ function Card({ project, tall, width }: { project: Project; tall: boolean; width
   return (
     <Link href={`/projects/${project.slug}`} className={`flex flex-col gap-4 no-underline ${width}`}>
       <ViewTransition name={`plate-${project.slug}`} share="plate" default="none">
-        <Photo id={tall ? project.cover : project.hero} ratio={tall ? "4 / 5" : "3 / 2"} sizes="(min-width: 768px) 48vw, 100vw" />
+        <Photo image={tall ? project.cover : project.hero} ratio={tall ? "4 / 5" : "3 / 2"} sizes="(min-width: 768px) 48vw, 100vw" />
       </ViewTransition>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
         <span className="text-title">{project.title}</span>
@@ -40,7 +41,7 @@ function Card({ project, tall, width }: { project: Project; tall: boolean; width
 }
 
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
-  const { type } = await searchParams;
+  const [{ type }, projects] = await Promise.all([searchParams, getProjects()]);
   const active = types.includes(type as ProjectType) ? (type as ProjectType) : undefined;
   const shown = active ? projects.filter((p) => p.type === active) : projects;
   const left = shown.filter((_, i) => i % 2 === 0);

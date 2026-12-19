@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
-import { formatMonth, journal, type JournalKind } from "@/lib/content";
+import { formatMonth, type JournalKind } from "@/lib/content";
+import { getJournal } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Journal" };
 
@@ -9,9 +10,10 @@ const kinds: JournalKind[] = ["Essay", "Process", "Site notes"];
 const plural: Record<JournalKind, string> = { Essay: "Essays", Process: "Process", "Site notes": "Site notes" };
 
 export default async function JournalPage({ searchParams }: { searchParams: Promise<{ kind?: string }> }) {
-  const { kind } = await searchParams;
+  const [{ kind }, journal] = await Promise.all([searchParams, getJournal()]);
   const active = kinds.find((k) => k === kind);
   const [featured, ...others] = journal;
+  if (!featured) return null;
   const list = active ? journal.filter((e) => e.kind === active) : others;
 
   return (
@@ -25,7 +27,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Prom
 
       {!active && (
         <Link href={`/journal/${featured.slug}`} className="grid-12 items-start gap-y-8 border-t border-ink pt-8 no-underline">
-          <Photo id={featured.image} ratio="3 / 2" sizes="(min-width: 768px) 58vw, 100vw" preload className="col-span-12 md:col-span-7" />
+          <Photo image={featured.image} ratio="3 / 2" sizes="(min-width: 768px) 58vw, 100vw" preload className="col-span-12 md:col-span-7" />
           <div className="col-span-12 flex flex-col gap-5 md:col-span-4 md:col-start-9">
             <span className="text-small text-mute">
               {featured.kind}, {formatMonth(featured.date)}, {featured.minutes} minutes
@@ -47,7 +49,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Prom
       <div className="grid-12 gap-y-18 pt-10">
         {list.map((e) => (
           <Link key={e.slug} href={`/journal/${e.slug}`} className="col-span-12 flex flex-col gap-3.5 no-underline md:col-span-4">
-            <Photo id={e.image} ratio="3 / 2" sizes="(min-width: 768px) 32vw, 100vw" />
+            <Photo image={e.image} ratio="3 / 2" sizes="(min-width: 768px) 32vw, 100vw" />
             <span className="text-small text-mute">
               {e.kind}, {formatMonth(e.date)}
             </span>

@@ -31,7 +31,10 @@ const alts = {
 
 export type ImageId = keyof typeof alts;
 
-export function img(id: ImageId) {
+/** An image ready for next/image: a shipped file from the manifest or a media row from Supabase. */
+export type Img = { id?: string; src: string; width: number; height: number; blurDataURL?: string; alt: string };
+
+export function img(id: ImageId): Img {
   const entry = images[id];
   if (!entry) throw new Error(`Image ${id} is missing from the manifest. Run npm run images:import.`);
   return { ...entry, alt: alts[id] as string };

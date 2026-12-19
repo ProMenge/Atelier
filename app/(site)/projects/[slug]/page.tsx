@@ -3,24 +3,25 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { Photo } from "@/components/Photo";
-import { getProject, nextProject, projects } from "@/lib/content";
+import { getNextProject, getProject, getProjects } from "@/lib/data";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
+// Pages for new projects render on first visit; the admin revalidates them on save.
+export const revalidate = 3600;
+export const generateStaticParams = async () => (await getProjects()).map((p) => ({ slug: p.slug }));
 
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const project = getProject((await params).slug);
+  const project = await getProject((await params).slug);
   return project ? { title: project.title, description: project.lead } : {};
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function ProjectPage({ params }: Params) {
-  const project = getProject((await params).slug);
+  const project = await getProject((await params).slug);
   if (!project) notFound();
-  const next = nextProject(project.slug);
+  const [next, projects] = await Promise.all([getNextProject(project.slug), getProjects()]);
   const sheet: [string, string][] = [
     ["Location", `${project.place}, ${project.country}`],
     ["Status", `${project.status}, ${project.year}`],
@@ -47,7 +48,7 @@ export default async function ProjectPage({ params }: Params) {
           </p>
         </header>
         <ViewTransition name={`plate-${project.slug}`} share="plate" default="none">
-          <Photo id={project.hero} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" preload />
+          <Photo image={project.hero} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" preload />
         </ViewTransition>
 
         <div className="grid-12 items-start gap-y-18 pt-[clamp(64px,7vw,112px)] pb-section">
@@ -68,17 +69,17 @@ export default async function ProjectPage({ params }: Params) {
             <Story {...first} />
             {pair.length === 2 && (
               <div className="flex flex-wrap items-end gap-6">
-                <Photo id={pair[0]} ratio="4 / 5" sizes="(min-width: 768px) 32vw, 100vw" className="min-w-[240px] flex-[3_1_260px]" />
-                <Photo id={pair[1]} ratio="4 / 5" sizes="(min-width: 768px) 22vw, 100vw" className="min-w-[200px] flex-[2_1_200px]" />
+                <Photo image={pair[0]} ratio="4 / 5" sizes="(min-width: 768px) 32vw, 100vw" className="min-w-[240px] flex-[3_1_260px]" />
+                <Photo image={pair[1]} ratio="4 / 5" sizes="(min-width: 768px) 22vw, 100vw" className="min-w-[200px] flex-[2_1_200px]" />
               </div>
             )}
             {rest.map((s) => (
               <Story key={s.heading} {...s} />
             ))}
-            {project.gallery[2] && <Photo id={project.gallery[2]} ratio="3 / 2" sizes="(min-width: 768px) 56vw, 100vw" />}
+            {project.gallery[2] && <Photo image={project.gallery[2]} ratio="3 / 2" sizes="(min-width: 768px) 56vw, 100vw" />}
             {project.plan && (
               <figure className="flex flex-col gap-3">
-                <Photo id={project.plan} ratio="16 / 9" sizes="(min-width: 768px) 56vw, 100vw" contain className="border border-rule" />
+                <Photo image={project.plan} ratio="16 / 9" sizes="(min-width: 768px) 56vw, 100vw" contain className="border border-rule" />
                 <figcaption className="text-small text-mute">Ground floor, 1:200.</figcaption>
               </figure>
             )}
@@ -86,7 +87,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
 
       </div>
-      {project.band && <Photo id={project.band} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" />}
+      {project.band && <Photo image={project.band} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" />}
       <div className="px-page">
         <div className="grid-12 gap-y-3 py-[clamp(48px,5vw,80px)] text-[0.9375rem] text-mute">
           <span className="col-span-12 md:col-span-4">Credits</span>
@@ -108,7 +109,7 @@ export default async function ProjectPage({ params }: Params) {
             </Link>
           </div>
           <Link href={`/projects/${next.slug}`} aria-hidden="true" tabIndex={-1} className="col-span-12 md:col-span-6 md:col-start-7">
-            <Photo id={next.hero} ratio="4 / 3" sizes="(min-width: 768px) 48vw, 100vw" decorative />
+            <Photo image={next.hero} ratio="4 / 3" sizes="(min-width: 768px) 48vw, 100vw" decorative />
           </Link>
         </section>
       </div>

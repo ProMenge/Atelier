@@ -1,18 +1,21 @@
 import Link from "next/link";
 import { CorbelHeading } from "@/components/CorbelHeading";
 import { Photo } from "@/components/Photo";
-import type { ImageId } from "@/lib/images";
-import { formatMonth, getProject, journal, projects, type Project } from "@/lib/content";
+import { formatMonth } from "@/lib/content";
+import { getJournal, getProjects, type ProjectView } from "@/lib/data";
 
-// Home: statement, hero, intro, hung project list (12-col spans 7 · 5 · 6 · 12), ink band, journal.
-const hung: { slug: string; image: ImageId; col: string; ratio: string; sizes: string }[] = [
-  { slug: "ferry-hall-library", image: "ferry-hall-wide", col: "md:col-start-1 md:col-span-7", ratio: "3 / 2", sizes: "(min-width: 768px) 58vw, 100vw" },
-  { slug: "quarry-baths", image: "quarry-baths", col: "md:col-start-8 md:col-span-5", ratio: "4 / 5", sizes: "(min-width: 768px) 41vw, 100vw" },
-  { slug: "orchard-row", image: "orchard-row", col: "md:col-start-2 md:col-span-6", ratio: "4 / 5", sizes: "(min-width: 768px) 50vw, 100vw" },
-  { slug: "larch-pavilion", image: "larch-pavilion", col: "md:col-start-1 md:col-span-12", ratio: "21 / 9", sizes: "100vw" },
+export const revalidate = 3600;
+
+// Home: statement, hero (first project), intro, the next four projects hung on the 12-col grid
+// (spans 7 · 5 · 6 · 12; wide frames use the hero image, tall ones the cover), ink band, journal.
+const slots = [
+  { col: "md:col-start-1 md:col-span-7", ratio: "3 / 2", sizes: "(min-width: 768px) 58vw, 100vw" },
+  { col: "md:col-start-8 md:col-span-5", ratio: "4 / 5", sizes: "(min-width: 768px) 41vw, 100vw" },
+  { col: "md:col-start-2 md:col-span-6", ratio: "4 / 5", sizes: "(min-width: 768px) 50vw, 100vw" },
+  { col: "md:col-start-1 md:col-span-12", ratio: "21 / 9", sizes: "100vw" },
 ];
 
-function ProjectCaption({ project }: { project: Project }) {
+function ProjectCaption({ project }: { project: ProjectView }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
       <span className="text-title">{project.title}</span>
@@ -23,8 +26,11 @@ function ProjectCaption({ project }: { project: Project }) {
   );
 }
 
-export default function Home() {
-  const hero = getProject("casa-talude")!;
+export default async function Home() {
+  const [projects, journal] = await Promise.all([getProjects(), getJournal()]);
+  const [hero, ...rest] = projects;
+  const hung = rest.slice(0, slots.length);
+  if (!hero) return null;
   return (
     <>
       <div className="px-page">
@@ -35,7 +41,7 @@ export default function Home() {
       </div>
 
       <figure>
-        <Photo id={hero.hero} ratio="4 / 5" mdRatio="21 / 10" sizes="100vw" preload />
+        <Photo image={hero.hero} ratio="4 / 5" mdRatio="21 / 10" sizes="100vw" preload />
         <figcaption className="flex flex-wrap items-center justify-between gap-x-6 px-page pt-1 text-small text-mute">
           <span>
             {hero.title}, {hero.place}, {hero.year}.
@@ -75,11 +81,11 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid-12 gap-y-[clamp(72px,9vw,140px)]">
-            {hung.map(({ slug, image, col, ratio, sizes }) => {
-              const project = getProject(slug)!;
+            {hung.map((project, i) => {
+              const { col, ratio, sizes } = slots[i];
               return (
-                <Link key={slug} href={`/projects/${slug}`} className={`col-span-12 flex flex-col gap-4 no-underline ${col}`}>
-                  <Photo id={image} ratio={ratio === "21 / 9" ? "3 / 2" : ratio} mdRatio={ratio} sizes={sizes} />
+                <Link key={project.slug} href={`/projects/${project.slug}`} className={`col-span-12 flex flex-col gap-4 no-underline ${col}`}>
+                  <Photo image={ratio === "4 / 5" ? project.cover : project.hero} ratio={ratio === "21 / 9" ? "3 / 2" : ratio} mdRatio={ratio} sizes={sizes} />
                   <ProjectCaption project={project} />
                 </Link>
               );
@@ -109,10 +115,10 @@ export default function Home() {
             </Link>
           </div>
           <ul className="col-span-12 border-t border-ink md:col-span-8 md:col-start-5">
-            {journal.map((entry) => (
+            {journal.slice(0, 3).map((entry) => (
               <li key={entry.slug} className="border-b border-rule">
                 <Link href={`/journal/${entry.slug}`} className="flex items-center gap-6 py-5 no-underline">
-                  <Photo id={entry.image} ratio="3 / 2" sizes="132px" decorative className="w-[clamp(84px,10vw,132px)] shrink-0" />
+                  <Photo image={entry.image} ratio="3 / 2" sizes="132px" decorative className="w-[clamp(84px,10vw,132px)] shrink-0" />
                   <span className="flex-1 text-[clamp(1.375rem,2.2vw,2rem)] leading-[1.1] tracking-[-0.02em]">
                     {entry.title.replace(/\.$/, "")}
                   </span>

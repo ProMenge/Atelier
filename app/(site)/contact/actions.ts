@@ -1,6 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
+import { hasSupabase } from "@/lib/env";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const Enquiry = z.object({
   name: z.string().trim().min(2, "Please tell us your name.").max(120),
@@ -31,6 +35,21 @@ export async function sendEnquiry(prev: EnquiryState, form: FormData): Promise<E
     for (const issue of parsed.error.issues) errors[issue.path[0] as keyof typeof errors] ??= issue.message;
     return { ok: false, message: "Some fields need another look.", attempt, errors, values };
   }
-  // TODO(database step): verify the Turnstile token server-side and insert into contact_messages via the secret key.
-  return { ok: true, attempt, message: "Thank you. In this concept your message is checked but not stored or answered yet." };
+
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+  if (!(await verifyTurnstile(String(form.get("cf-turnstile-response") ?? ""), ip))) {
+    return { ok: false, attempt, values, message: "We couldn't confirm you're not a bot. Please try again." };
+  }
+
+  if (!hasSupabase()) {
+    return { ok: true, attempt, message: "Thank you. The database isn't connected in this copy, so the message was checked but not stored." };
+  }
+  // Secret key: there is no public insert policy on contact_messages, only this server path after Turnstile.
+  const { error } = await createAdminClient().from("contact_messages").insert(parsed.data);
+  if (error) {
+    console.error("contact_messages insert failed", error.code);
+    return { ok: false, attempt, values, message: "Something went wrong on our side. Please try again in a minute." };
+  }
+  return { ok: true, attempt, message: "Thank you. Your message reached the studio's (demo) inbox." };
 }

@@ -29,7 +29,7 @@ export default function ContactPage() {
             ))}
           </dl>
         </div>
-        <EnquiryForm />
+        <EnquiryForm siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""} />
       </div>
     </div>
   );

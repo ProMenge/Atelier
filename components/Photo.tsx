@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { img, type ImageId } from "@/lib/images";
+import { img, type Img, type ImageId } from "@/lib/images";
 
 type Props = {
-  id: ImageId;
+  /** A shipped image id, or an image object from the data layer. */
+  image: ImageId | Img;
   /** CSS aspect-ratio of the frame, e.g. "3 / 2". The image covers it. */
   ratio: string;
   /** Optional ratio from 768 px up (e.g. a wide hero that is taller on phones). */
@@ -16,8 +17,8 @@ type Props = {
   decorative?: boolean;
 };
 
-export function Photo({ id, ratio, mdRatio, sizes, preload, contain, className = "", decorative }: Props) {
-  const image = img(id);
+export function Photo({ image: source, ratio, mdRatio, sizes, preload, contain, className = "", decorative }: Props) {
+  const image = typeof source === "string" ? img(source) : source;
   return (
     <div
       className={`relative aspect-(--r) overflow-hidden bg-rule md:aspect-(--r-md) ${className}`}
@@ -30,7 +31,7 @@ export function Photo({ id, ratio, mdRatio, sizes, preload, contain, className =
         sizes={sizes}
         quality={75}
         preload={preload}
-        placeholder="blur"
+        placeholder={image.blurDataURL ? "blur" : "empty"}
         blurDataURL={image.blurDataURL}
         className={contain ? "object-contain bg-white" : "object-cover"}
       />
