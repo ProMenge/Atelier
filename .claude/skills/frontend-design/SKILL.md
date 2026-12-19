@@ -4,7 +4,7 @@ description: Rules for building or restyling any page or component of the Corbel
 ---
 
 1. Read `docs/DESIGN.md` first; tokens there are the only allowed values (via `@theme` in `app/globals.css`).
-2. Plan before code: name the tokens the screen uses, sketch an ASCII wireframe for phone and desktop, and check it against the banned defaults in DESIGN.md §3. Rewrite anything that reads like a template.
+2. Plan before code: name the tokens the screen uses, sketch an ASCII wireframe for phone and desktop, and check it against the banned defaults in DESIGN.md §4. Rewrite anything that reads like a template.
 3. Mobile-first. Every screen must work at 375 px, then 768, then 1440.
 4. Images: `next/image` with `sizes` set, generated assets from `public/images/generated/` (see `art-direction/`). Hero uses `preload`; others lazy. Every image has alt text; captions are short sentences.
 5. Motion: only the corbelled headline entrance and the cover→project View Transition (DESIGN.md §3). Respect `prefers-reduced-motion`.

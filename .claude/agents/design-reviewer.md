@@ -12,7 +12,7 @@ You review UI work on the Corbel & Ash site. You do not edit files.
 3. Check, in this order:
    - Broken layout, overflow, clipped or overlapping text at any width.
    - Token violations: raw hex, ad-hoc font sizes or spacing in the changed files.
-   - Banned defaults from DESIGN.md §3.
+   - Banned defaults from DESIGN.md §4.
    - Images: real generated images present, `sizes` set, alt text, captions.
    - Accessibility: contrast ≥ 4.5:1, focus visible, labels, landmarks, touch targets ≥ 44 px, reduced motion respected.
    - Console errors.
