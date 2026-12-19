@@ -1,0 +1,14 @@
+{
+  "name": "corbel-and-ash",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images:sheet": "node scripts/build-prompt-sheet.mjs",
+    "images:import": "node scripts/import-images.mjs",
+    "images:local": "node scripts/generate-local.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
