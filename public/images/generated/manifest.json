@@ -1,0 +1,193 @@
+{
+  "images": {
+    "ferry-hall-card": {
+      "src": "/images/generated/ferry-hall-card.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZQDG9CHfc51Ffxsi1QMKDgAA/u/Ih6f2YOx9P5eqOp2BpjizT8yXAsi4z5erwZ10YuWXK1uEmwoCn2DIMq8qNIs9I5wk06vwUURccw2v2fGirvVARAAA",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:42.105Z"
+    },
+    "ferry-hall-wide": {
+      "src": "/images/generated/ferry-hall-wide.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQAgCdASoQAAsAA4BaJYgCdAYtBnfiNj831AwA4nFcJDQsG3MDi0TSnGTu/BiaLxjkeyuAOFyzhNJcZZ4WqaihINM7chkiU86gh+VEVIUL72mRG+S/QjuLspoMQCHIy6mJFEiD7xUgAAAA",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:42.553Z"
+    },
+    "journal-larch": {
+      "src": "/images/generated/journal-larch.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJZwAAn1ntiQ2AAD+7/zlHeOMVp5uo7N3HEy75e52+/4WN6BCUlfVPlehs3k6E0qaPy8AAAA=",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:42.967Z"
+    },
+    "journal-lime": {
+      "src": "/images/generated/journal-lime.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAsAA4BaJYwC7AEH2yOLpAAA/ldLng9cL0ZaXH4xyxJmuZJu9QU4/XUhDcIH0icWGo7bWxLUkEaC11cPid+/5Y3uV1qkj3KmB8TR4AA=",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:43.365Z"
+    },
+    "journal-model": {
+      "src": "/images/generated/journal-model.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJZQAAuQ5pBUZwdEgAP7IAhPGBrBuQwautxaGKFukun2GWBDV+sWWVcs6r9XnJezBLnkrt1gAAA==",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:43.718Z"
+    },
+    "larch-card": {
+      "src": "/images/generated/larch-card.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwAAKta/KLx6IzvAAPvxdUw9BqgSzBdjt+EYTFMlbdr0WlYyfV0jdqvBrEsw7KKJMKNQ1UD1KfIX0YzP+XK/aa+BkOnkpcWu7FUYRcRNRv4uU3kUSTmJFvIPh4x9nixTcgDfF8nKLZPr509AAA==",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:44.263Z"
+    },
+    "larch-pavilion": {
+      "src": "/images/generated/larch-pavilion.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAA4BaJQBOgCP6au2yGRYAAP6puzHwLOFvnYaKyUQzMRBQLLrBB5rDcT2UJXEQU2FTGSwvg0B/2OhaOwr+RkuP0afpk/BH8Mos31XDzcVpKxGGfq8AAAA=",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:44.768Z"
+    },
+    "orchard-row": {
+      "src": "/images/generated/orchard-row.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZQDG9ywBfPaX9Ck/YObpV7wA/pkdM/YfZ6UTu7OBHIiXJ6y6VDee7FjyeD/5x3lSgLmdXs1rSe1hUDQBEEs3/lMphZGiFQOxq2bQ6ZttqPZcuW0yt0qePmD+YY7qr9yKzcBebqBydAgAAAA=",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:45.277Z"
+    },
+    "portrait-erik": {
+      "src": "/images/generated/portrait-erik.webp",
+      "width": 1800,
+      "height": 2400,
+      "aspect": "3:4",
+      "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaQAAQVcQg9XqvoztdgAA/tgGH08JmU2nrF/xBJq3MyF4aYzHqzfEH7Oj4n/ObsR+TIJ1ntKqX3j2aXU1pzsdxaMrXX/0ik1mpnWoFLLyzY8Txca9i0Jej8qA+HtionSzAAAA",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:45.701Z"
+    },
+    "portrait-ines": {
+      "src": "/images/generated/portrait-ines.webp",
+      "width": 1800,
+      "height": 2400,
+      "aspect": "3:4",
+      "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaQAAUqYAqeTpwv2uIxOAAP7XSUo4ZepmcJ9lH9XSDjk7UQz+EdjbpdBFduBTxq3CaUdVsZQ4yE14r6SnMyTLQJcmlQ0NNAlNoBOjNoHJ5Ysi163PDsruB7EAAAAA",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:46.092Z"
+    },
+    "portrait-marta": {
+      "src": "/images/generated/portrait-marta.webp",
+      "width": 1800,
+      "height": 2400,
+      "aspect": "3:4",
+      "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JaQAD5VnSwZL/bMLJYjTppgAA/tdL+VxWldesfGctmAwlWZJqLn0q+lZutl4eb/zgHNe/pLsJnzcdt1qOYuegTd7+XiTazLjfLpnpZDah20x35w3CoYCfJPP/tiC2fZE4l8FwgAAAAA==",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:46.534Z"
+    },
+    "portrait-tomas": {
+      "src": "/images/generated/portrait-tomas.webp",
+      "width": 1800,
+      "height": 2400,
+      "aspect": "3:4",
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaQAAQ37RwVrFF+tbgAD+yRB3IJK1bmHZGDQFpMMABffCY/Skcz104GWKlbkFnaFvZU07udsLdTnr+7sFxnxbsvq7ymNuiQGoBWYIfC/qo9rCTrn9wAAA",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:46.944Z"
+    },
+    "quarry-baths": {
+      "src": "/images/generated/quarry-baths.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZQAAW3H4hoWeLLjmlyAAziLtm+ZymNAULXlizNWRj3mzdT+NgTMCD6n2ftMOuAFTcPQVjut/O39CPYH7c2Czh32GBYyOPeBsrFnJAEymYaWuw3K9DAAA",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:47.425Z"
+    },
+    "saltmarsh": {
+      "src": "/images/generated/saltmarsh.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoQABQAPu1iqk2ppaQiMAgBMB2JZQAAW+jSOgJ0BTDhmYmiwAD+7U17Go7o6dILe5q6Ly+0iwOAtGCU5+LCU0cKRqSKYYbVqxyJ0zjDSZKvAYopcvfkX3MoUrWRphRxwGim7Nshha0/XAAA",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:47.846Z"
+    },
+    "studio-interior": {
+      "src": "/images/generated/studio-interior.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAsAA4BaJZQAAi+G7HwE2sAA/rN1uGYusld3fNn5+QwdDkczZmjzr1DkxnXeY3zsVpT4rnPxnisTypyEPxA9FVp7bM1pFOTRlwj576WYAA==",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:48.252Z"
+    },
+    "talude-card": {
+      "src": "/images/generated/talude-card.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZQDG9CFsBcFu7c9cTtuQAP7tRX8b4xCVyFZG8F9mONXUMGa46oNbIAMq/JcvhmCtRZrMGhF6omZ6ABf4k/kwpO4YjBG8ozZVAgtA22suTEZcyCsAmwAA",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:48.754Z"
+    },
+    "talude-detail": {
+      "src": "/images/generated/talude-detail.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoQABQAPu1iqk2ppaQiMAgBMB2JZwAAUWInaI6l+Kw+AAD+50E39coURPXSMr3CXJtepsfDnzXjTv4ib/DBBo0lCqP+7mny2JnOxFV/F7nFqJc78F6BYL4oAAA=",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:49.202Z"
+    },
+    "talude-hero": {
+      "src": "/images/generated/talude-hero.webp",
+      "width": 2400,
+      "height": 1350,
+      "aspect": "16:9",
+      "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkAA4BaJYwCdAEO686itVAA/phfV72uy4945GETEW7mGbykhl7lIqvXiW0e022uPQ/sP+evUDyc2nEI7kkVddTN4AAA",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:49.576Z"
+    },
+    "talude-living": {
+      "src": "/images/generated/talude-living.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoQAAsAA4BaJQBOj+ADMb9hYr0WYAD45Upb0hmAQ2a4p5VS9GPDwpnzxwi6dDGNphmewfhNF4c0gaWuGE177fc6a/WRH/nOcott5UkqyG2yMkMAAAA=",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:49.980Z"
+    },
+    "talude-plan": {
+      "src": "/images/generated/talude-plan.webp",
+      "width": 2400,
+      "height": 1350,
+      "aspect": "16:9",
+      "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAkAA4BaJaQAAuabBLAA/vT1cfaZk1r7zxOK32B7M4LSFVguRrc6AAA=",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:50.282Z"
+    },
+    "talude-stair": {
+      "src": "/images/generated/talude-stair.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoQABQAPu1mq04ppaQiMAgBMB2JZQDDNBjdiXtW0QgneAD99qxt++dqTLUlb1tIF5pwbl/lbXFvsplBKOTCFZ7TErBgEhcgAAA=",
+      "source": "local",
+      "importedAt": "2026-12-19T20:15:50.728Z"
+    }
+  }
+}
