@@ -7,19 +7,43 @@
 A design-led website for an architecture studio, built to show what a bespoke (non-template)
 site for a professional-services firm can look like.
 
-## Planned stack
+## Stack
 
 - Next.js 16 (App Router, Server Components, TypeScript) + Tailwind CSS v4
 - Supabase: Postgres, Auth with TOTP 2FA, Row Level Security, Storage
-- Cloudflare Turnstile on the contact form
+- Cloudflare Turnstile on the contact form (and on sign-in, through Supabase Auth)
 - Vercel (Hobby) for hosting
 - Image pipeline: `art-direction/` prompts → local FLUX.2 [klein] 4B via ComfyUI (`scripts/generate-local.mjs`) → `scripts/import-images.mjs` (WebP + blur placeholders)
 
 ## Status
 
 - [x] Visual direction v3 approved (see `docs/DESIGN.md`, `docs/MOTION.md`)
-- [x] Art direction and first 21 images
-- [ ] App scaffold, database, admin, deploy
+- [x] Art direction and 22 images
+- [x] Public site (home, projects, studio, journal, contact)
+- [x] Database schema, RLS (tested), seed; admin with password + TOTP, uploads, messages
+- [ ] Connect Supabase, Vercel and Turnstile (`docs/SETUP.md`) and deploy
+
+## Running it
+
+```
+npm install
+npm run dev          # http://localhost:3000, sample content until Supabase is configured
+npm run test:db      # Row Level Security tests (PGlite, no Docker)
+npm run build && npm run test:e2e   # Playwright on the production build
+```
+
+Without environment variables the public site runs on the sample content in `lib/content.ts`.
+To connect the database and the admin, follow `docs/SETUP.md` (variables listed in `.env.example`).
+
+### How the admin is protected
+
+- No public sign-up: admins are created by hand and listed in `public.admins`.
+- Every admin enrols a TOTP authenticator; all writes require an `aal2` session, checked by the
+  server actions and again by Row Level Security (`private.is_admin()`).
+- Contact enquiries have no public insert policy: the server stores them with the secret key only
+  after a Turnstile check.
+- Nonce-based CSP on admin pages, static CSP on public pages, uploads limited to WebP/AVIF under
+  `uploads/` in a public bucket that cannot be listed.
 
 ## Generating images
 

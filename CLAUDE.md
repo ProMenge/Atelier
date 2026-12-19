@@ -18,7 +18,9 @@ Portfolio concept: a fictional architecture studio site. Owner: Frederico (talk 
 
 ## Commands (Windows: use npm.cmd / npx.cmd in PowerShell, or Git Bash)
 - Images (local, ComfyUI running): `npm run images:local -- --only id` → `npm run images:review` → copy pick to `art-direction/inbox/` → `npm run images:import -- --source local`
-- App: `npm run dev` · `npm run build` · `npm run typecheck`. Content lives in `lib/content.ts` until the Supabase step; images via `components/Photo.tsx` (always pass `sizes`).
+- App: `npm run dev` · `npm run build` · `npm run typecheck` · `npm run test:db` (RLS, PGlite) · `npm run test:e2e` (after build).
+- Public pages read through `lib/data.ts` (Supabase when env is set, else `lib/content.ts`); images via `components/Photo.tsx` (always pass `sizes`). After changing `lib/content.ts`, run `npm run db:seed`.
+- Admin: `app/admin` (server actions call `requireAdmin()`; RLS re-checks). Setup steps: `docs/SETUP.md`.
 
 ## Supabase / Vercel gotchas (learned on Portico)
 - Supabase CLI 3: remote commands need `--remote` / `--remote=<ref>`; e.g. `supabase db push --remote --include-seed`. Without it they hit the local DB.
