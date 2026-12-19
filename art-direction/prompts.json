@@ -44,7 +44,7 @@
       "aspect": "16:9",
       "use": "Project drawing",
       "provider": "local",
-      "prompt": "Architectural ground floor plan drawing of a long linear house cut into a slope, thin black ink lines on warm white paper, hatched retaining walls, a terrace and courtyard, north arrow, no text labels, no lettering, clean technical drawing."
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic plan view, not an elevation, not a section, no perspective): a long linear house cut into a slope, thin black ink wall lines on warm white paper, solid poché for walls, hatched retaining walls, door swings, a terrace and a small courtyard with one tree seen from above, north arrow, no text labels, no lettering, clean technical drawing."
     },
     {
       "id": "ferry-hall-wide",
