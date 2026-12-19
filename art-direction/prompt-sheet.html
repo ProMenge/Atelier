@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Corbel &amp; Ash — image prompt sheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#FAFAF7;color:#111110;font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 20px 120px}
+h1{font-weight:400;font-size:56px;line-height:.9;letter-spacing:-.04em;margin:0 0 24px}
+h2{font-weight:400;font-size:32px;letter-spacing:-.02em;margin:72px 0 16px;border-top:1px solid #111110;padding-top:16px}
+ol.steps{padding-left:20px;max-width:720px}
+article{border-bottom:1px solid #D9D6CE;padding:24px 0}
+article header{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+h3{margin:0;font-size:22px;font-weight:500}
+article header span{color:#67655E;font-size:14px}
+pre{white-space:pre-wrap;background:#fff;border:1px solid #D9D6CE;padding:14px;font:13px/1.5 ui-monospace,monospace}
+.ref{background:#111110;color:#FAFAF7;padding:8px 12px;font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;min-height:40px;padding:0 16px;border:1px solid #111110;background:#FAFAF7;cursor:pointer}
+button.done{background:#111110;color:#FAFAF7}
+</style></head><body><main>
+<h1>Image prompt sheet</h1>
+<ol class="steps">
+<li>Open <b>Google AI Studio</b> (choose the Nano Banana image model and set the aspect ratio shown on each card) or the <b>Gemini app</b>.</li>
+<li>Paste the prompt. Generate 2–4 options and download the best one.</li>
+<li>Rename the file to the card's name (e.g. <code>talude-hero.png</code>) and drop it in <code>atelier/art-direction/inbox/</code>.</li>
+<li>For cards marked “Attach…”, upload that already-approved image in the same chat so the building stays consistent.</li>
+<li>When you are done, tell Claude: it runs <code>node scripts/import-images.mjs</code> to resize, convert and register them.</li>
+</ol>
+<p>All images are AI-generated for a fictional studio. Google images carry an invisible SynthID watermark; the site discloses this.</p>
+<h2>Gemini first: the images that carry the site</h2>
+<article>
+  <header><h3>talude-hero</h3><span>16:9 · Home hero, project hero</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Wide low exterior of a long single-storey family house cut into a granite hillside above the Atlantic in Sintra, Portugal. A planted roof of thyme and heather continues the slope; one long limewashed wall with a deep recessed glazed opening; a granite terrace in front. Late-afternoon sun, sea haze on the horizon.
+
+Aspect ratio 16:9, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Wide low exterior of a long single-storey family house cut into a granite hillside above the Atlantic in Sintra, Portugal. A planted roof of thyme and heather continues the slope; one long limewashed wall with a deep recessed glazed opening; a granite terrace in front. Late-afternoon sun, sea haze on the horizon.
+
+Aspect ratio 16:9, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="talude-hero">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>talude-card</h3><span>4:5 · Project card</span></header>
+  <p class="ref">Attach <b>talude-hero</b> as a reference image and add: “Same building as the reference image.”</p>
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Entry courtyard of a hillside house in Sintra: limewashed walls, a split-granite retaining wall, a single cork oak, a narrow larch door set deep in the wall. Soft morning light, long shadows.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Entry courtyard of a hillside house in Sintra: limewashed walls, a split-granite retaining wall, a single cork oak, a narrow larch door set deep in the wall. Soft morning light, long shadows.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="talude-card">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>talude-living</h3><span>3:2 · Project gallery</span></header>
+  <p class="ref">Attach <b>talude-hero</b> as a reference image and add: “Same building as the reference image.”</p>
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Interior of a living room in a hillside house: larch board ceiling, polished granite floor, a full-width steel-framed window sliding open to a terrace and the sea beyond, one low linen sofa and a wooden bench. Low winter sun raking across the floor.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Interior of a living room in a hillside house: larch board ceiling, polished granite floor, a full-width steel-framed window sliding open to a terrace and the sea beyond, one low linen sofa and a wooden bench. Low winter sun raking across the floor.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="talude-living">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>talude-stair</h3><span>4:5 · Project gallery</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: A narrow stair between two lime-plastered walls, lit from above by a thin skylight slot; a single beam of sunlight falls across the steps. Minimal, quiet, textured plaster.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: A narrow stair between two lime-plastered walls, lit from above by a thin skylight slot; a single beam of sunlight falls across the steps. Minimal, quiet, textured plaster.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="talude-stair">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>talude-detail</h3><span>4:5 · Project gallery</span></header>
+  <p class="ref">Attach <b>talude-hero</b> as a reference image and add: “Same building as the reference image.”</p>
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Close detail of a deep window reveal in a limewashed wall: oxidised steel frame, a thick granite sill, sage planting visible outside, summer shadow cutting diagonally across the reveal.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Close detail of a deep window reveal in a limewashed wall: oxidised steel frame, a thick granite sill, sage planting visible outside, summer shadow cutting diagonally across the reveal.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="talude-detail">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>ferry-hall-wide</h3><span>3:2 · Home selected work</span></header>
+  <p class="ref">Attach <b>ferry-hall-card</b> as a reference image and add: “Same building as the reference image.”</p>
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Interior of a small public library reading room on a Norwegian fjord quay in Bergen: a tall timber hall with exposed glulam frames, long oak reading tables, a band of north-facing clerestory windows, a few blurred readers. Overcast northern light.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Interior of a small public library reading room on a Norwegian fjord quay in Bergen: a tall timber hall with exposed glulam frames, long oak reading tables, a band of north-facing clerestory windows, a few blurred readers. Overcast northern light.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="ferry-hall-wide">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>ferry-hall-card</h3><span>4:5 · Work grid</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Exterior of a timber-clad public library on a harbour quay in western Norway, vertical pale larch boards, a pitched roof, large window overlooking the water, wet stone quay in the foreground. Soft overcast light.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Exterior of a timber-clad public library on a harbour quay in western Norway, vertical pale larch boards, a pitched roof, large window overlooking the water, wet stone quay in the foreground. Soft overcast light.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="ferry-hall-card">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>quarry-baths</h3><span>4:5 · Home + work grid</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: An indoor thermal bath carved into a disused marble quarry in the Alentejo: a still rectangular pool between pale stone walls, a square skylight shaft letting a column of sunlight onto the water, steam haze.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: An indoor thermal bath carved into a disused marble quarry in the Alentejo: a still rectangular pool between pale stone walls, a square skylight shaft letting a column of sunlight onto the water, steam haze.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="quarry-baths">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>orchard-row</h3><span>4:5 · Home + work grid</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: A terrace of narrow three-storey brick houses in Porto facing a shared orchard garden, warm handmade brick, timber shutters, fruit trees and gravel paths in the foreground. Late afternoon light.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: A terrace of narrow three-storey brick houses in Porto facing a shared orchard garden, warm handmade brick, timber shutters, fruit trees and gravel paths in the foreground. Late afternoon light.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="orchard-row">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>larch-pavilion</h3><span>3:2 · Home selected work</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: An open timber pavilion of slender larch columns and a light roof standing among umbrella pines on sandy ground near Comporta, Portugal; dappled sun, dry grasses.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: An open timber pavilion of slender larch columns and a light roof standing among umbrella pines on sandy ground near Comporta, Portugal; dappled sun, dry grasses.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="larch-pavilion">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>larch-card</h3><span>4:5 · Work grid</span></header>
+  <p class="ref">Attach <b>larch-pavilion</b> as a reference image and add: “Same building as the reference image.”</p>
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Looking up through the open timber frame of a larch pavilion among umbrella pines, repeated slender columns, silvered wood, blue-grey sky glimpsed between pine canopies.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Looking up through the open timber frame of a larch pavilion among umbrella pines, repeated slender columns, silvered wood, blue-grey sky glimpsed between pine canopies.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="larch-card">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>saltmarsh</h3><span>4:5 · Work grid</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: A small low studio house on stilts at the edge of a salt marsh near Aveiro, Portugal, reached by a long timber boardwalk across reeds; flat light, still water reflections.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: A small low studio house on stilts at the edge of a salt marsh near Aveiro, Portugal, reached by a long timber boardwalk across reeds; flat light, still water reflections.
+
+Aspect ratio 4:5, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="saltmarsh">Copy file name</button>
+  </div>
+</article><h2>Local FLUX first: Gemini optional</h2>
+<article>
+  <header><h3>talude-plan</h3><span>16:9 · Project drawing</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Architectural ground floor plan drawing of a long linear house cut into a slope, thin black ink lines on warm white paper, hatched retaining walls, a terrace and courtyard, north arrow, no text labels, no lettering, clean technical drawing.
+
+Aspect ratio 16:9, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Architectural ground floor plan drawing of a long linear house cut into a slope, thin black ink lines on warm white paper, hatched retaining walls, a terrace and courtyard, north arrow, no text labels, no lettering, clean technical drawing.
+
+Aspect ratio 16:9, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="talude-plan">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>studio-interior</h3><span>3:2 · Studio page</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Interior of an architecture studio in a converted riverside warehouse in Lisbon: a long worktable with white card and basswood models, drawings pinned on a plaster wall, tall north windows, two architects working, softly out of focus.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Interior of an architecture studio in a converted riverside warehouse in Lisbon: a long worktable with white card and basswood models, drawings pinned on a plaster wall, tall north windows, two architects working, softly out of focus.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="studio-interior">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>portrait-ines</h3><span>3:4 · Team</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Black and white chest-up portrait of a woman architect in her late forties, short grey hair, dark knit sweater, calm direct gaze, soft window light, plain plaster background.
+
+Aspect ratio 3:4, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Black and white chest-up portrait of a woman architect in her late forties, short grey hair, dark knit sweater, calm direct gaze, soft window light, plain plaster background.
+
+Aspect ratio 3:4, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="portrait-ines">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>portrait-tomas</h3><span>3:4 · Team</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Black and white chest-up portrait of a man architect in his early fifties, close-cropped beard, plain linen shirt, relaxed expression, soft window light, plain plaster background.
+
+Aspect ratio 3:4, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Black and white chest-up portrait of a man architect in his early fifties, close-cropped beard, plain linen shirt, relaxed expression, soft window light, plain plaster background.
+
+Aspect ratio 3:4, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="portrait-tomas">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>portrait-marta</h3><span>3:4 · Team</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Black and white chest-up portrait of a woman architect in her thirties, dark hair tied back, simple dark shirt, slight smile, soft window light, plain plaster background.
+
+Aspect ratio 3:4, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Black and white chest-up portrait of a woman architect in her thirties, dark hair tied back, simple dark shirt, slight smile, soft window light, plain plaster background.
+
+Aspect ratio 3:4, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="portrait-marta">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>portrait-erik</h3><span>3:4 · Team</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Black and white chest-up portrait of a tall man architect in his late thirties, light hair, round glasses, grey crewneck, thoughtful expression, soft window light, plain plaster background.
+
+Aspect ratio 3:4, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Black and white chest-up portrait of a tall man architect in his late thirties, light hair, round glasses, grey crewneck, thoughtful expression, soft window light, plain plaster background.
+
+Aspect ratio 3:4, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="portrait-erik">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>journal-lime</h3><span>3:2 · Journal</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Still life of lime plaster sample tiles in different whites and greys laid on a worn wooden workbench, a trowel and a jar of pigment, raking side light.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Still life of lime plaster sample tiles in different whites and greys laid on a worn wooden workbench, a trowel and a jar of pigment, raking side light.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="journal-lime">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>journal-model</h3><span>3:2 · Journal</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: A basswood architectural site model of a house on a stepped hillside, on a white table, strong side light casting long shadows across the contours.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: A basswood architectural site model of a house on a stepped hillside, on a white table, strong side light casting long shadows across the contours.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="journal-model">Copy file name</button>
+  </div>
+</article>
+<article>
+  <header><h3>journal-larch</h3><span>3:2 · Journal</span></header>
+  
+  <pre>Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Close-up of larch cladding boards weathered to silver-grey, a few boards still honey-coloured, visible grain and stainless fixings, soft overcast light.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.</pre>
+  <div class="actions">
+    <button data-copy="Professional architectural photograph for a monograph. Natural daylight, soft and low; muted palette of limewash white, warm grey granite, honey and silvered larch, oxidised steel and sage planting. Full-frame camera, tilt-shift lens, corrected verticals, calm composition with generous negative space, fine film grain, gentle contrast. Photorealistic, no text, no logos, no signage, no watermark, no recognisable real building.
+
+Scene: Close-up of larch cladding boards weathered to silver-grey, a few boards still honey-coloured, visible grain and stainless fixings, soft overcast light.
+
+Aspect ratio 3:2, landscape-quality photograph, no text.">Copy prompt</button>
+    <button data-copy="journal-larch">Copy file name</button>
+  </div>
+</article>
+</main>
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-copy]'); if (!b) return;
+  await navigator.clipboard.writeText(b.dataset.copy);
+  const t = b.textContent; b.textContent = 'Copied'; b.classList.add('done');
+  setTimeout(() => { b.textContent = t; }, 1400);
+});
+</script>
+</body></html>
