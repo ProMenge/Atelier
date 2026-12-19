@@ -1,43 +1,37 @@
-# Corbel & Ash — design system (v1, pending approval)
+# Corbel & Ash — design system (v2, pending approval)
 
 Visual direction canvas: https://claude.ai/artifact/1f17K1Gw9WiNrLP6YeGo19 (private to the owner).
+v1 (cream + terracotta, hairline broadsheet, serif + mono) was judged too basic and too close to the
+"tasteful default" that Anthropic's frontend-design skill warns about. v2 leans on the strongest reference.
 
-## 1. Reference analysis (7 Refero style pages, brands intentionally not named)
+## 1. Reference analysis (brands intentionally not named)
 
 | Pattern seen | Why it works | Our version |
 |---|---|---|
-| Near-achromatic UI; photography is the only colour (6 of 7) | Lets buildings carry the page | Warm neutral ground, one mineral accent used as line/hover only |
-| One grotesque at monumental size, line-height 0.8–0.9, negative tracking | Type reads as structure, like a monograph cover | Inter Tight 300 at up to 196 px, −4.5 % |
-| Literary serif for long reading (2 of 7) | Separates "statement" from "reading" voice | Newsreader for body, captions and quotes |
-| Full-bleed, unframed, square-cornered photos | Feels like print, not a SaaS card | 0 radius, no overlays, text never on top of a photo |
-| Hairlines and whitespace instead of shadows/cards | Calm, architectural | 1 px rules, no shadows |
-| Outlined or no buttons; text links | Restraint signals confidence | Ink outline + one filled Ink button per page |
-| Almost no motion documented | — | We add: curtain reveal, View-Transition morph grid→project |
+| Two colours only: near-white paper, black ink; photos are the only colour | Buildings carry the page | Paper `#FAFAF7` + Ink `#111110`, no accent |
+| One geometric grotesque, regular weight, huge sizes, tight tracking | Type reads as structure | Figtree 400, display up to 208 px, −5.5 % |
+| Sentence-case headlines that end with a full stop | Confident, human voice | Every statement is a sentence |
+| Project page: big title + facts on the left, story and images on the right | Facts stay visible while you read | Pinned left column, scrolling right column |
+| Filters as words with superscript counts | Shows the size of the body of work | Same device, our categories |
+| Full-bleed and inset photos at their natural ratios | Feels like an exhibition, not a card grid | "Hung" images at different offsets |
 
-Never copied: logos, copy, photos, licensed typefaces, any source's signature accent colour.
+Not taken: the reference's black text slabs, "+" link suffix, preloader, 3D image ring, logo, copy and photos.
 
-## 2. Tokens
+## 2. Our signature: corbelled type
+Large statements are set as lines that each step further right (0, 8vw, 16vw, 24vw), like the stones of a corbel.
+It is the one decorative gesture, used for the page's main statement and the ink band on the home page.
 
-Colour — Limewash `#F3F0E9` (canvas) · Paper `#FBFAF6` · Putty `#E3DDD0` · Hairline `#D4CEC2` · Ink `#1B1A17` · Graphite `#5F5B53` (5.9:1) · Basalt `#1F1E1B` (footer; text `#F3F0E9`/`#A9A397`) · Oxide `#9A4A2C` (accent, never a fill).
+## 3. Tokens
+Colour — Paper `#FAFAF7` · Ink `#111110` · Mute `#67655E` (5.6:1, secondary text) · Stone `#E7E5DF` / `#D9D6CE` (image wells, list rules).
+Type — Figtree 400 (500 only for the wordmark). Display 200/0.86/−5.5 % · Headline 96/0.92/−4.5 % · Title 48/1.0/−3 % · Lead 30/1.25 · Body 18/1.55 · Small 14/1.4. All fluid with `clamp()`, phone minimum ~40 px for display.
+Space — 8 px base; page margin 20 px (phone) to 40 px (desktop); sections 96–180 px; no max-width on full-bleed images.
+Shape — radius 0, no shadows, 1 px Ink rule above lists, Stone rules between rows. Ink section at most once per page.
+Links — underlined words (2 px for large links), no arrows, no plus signs. One filled Ink button per form.
+Motion — only two: corbelled headline steps in line by line on first load (700 ms, 90 ms stagger); project cover morphs into the project page (View Transitions, 600 ms). Reduced motion: none.
 
-Type — Display Inter Tight 300 168/0.86/−4.5 % · H1 96/0.95/−3 % · H2 56/1.0/−2 % · H3 28/1.15 · Body Newsreader 20/1.55 · UI Inter Tight 15/1.5 · Data IBM Plex Mono 12 · Caption Newsreader italic 15.
-
-Space — 8 px base; 12 cols, 24 px gutter; margins 20 (phone) / 48 (desktop); max 1440; sections 120–160 desktop, 72 phone. Radius 0 everywhere.
-
-Motion — curtain reveal (clip-path, 900 ms, cubic-bezier(.2,.7,.1,1)); grid→project morph (View Transitions, 600 ms); image hover scale 1.03 over 1.2 s; all reduced to ≤150 ms fades under `prefers-reduced-motion`.
-
-## 3. Banned defaults (from Anthropic's frontend-design skill, adapted)
-
-- SaaS card kits: identical rounded cards, shadows, gradient washes, icon-in-circle feature rows.
-- Fade-and-slide-up on every section; spend motion on the hero and the project transition only.
-- Tracked all-caps eyebrows on every block, middle-dot meta strings everywhere, arrows appended to every link.
-- Generic stacks (Inter/Roboto as the only voice, purple/indigo accents, centered hero + three-card row).
-- Grey placeholder boxes in shipped pages: every image slot gets a generated image.
-
-## 4. Open decision for v1.1
-
-v1 leans on cream + terracotta-ish accent + hairlines, which the frontend-design skill flags as a common
-"tasteful default". Proposed fixes, awaiting the owner's choice:
-- Cut the template chrome: sentence-case labels instead of tracked caps, mono only for data, no arrows on links.
-- Cooler, more mineral ground (plaster grey) and drop the chromatic accent, or keep warmth and drop the hairline grid in favour of image-led composition.
-- Spend boldness in one place: the masthead wordmark over the full-bleed hero.
+## 4. Banned defaults
+- Card kits with rounded corners, shadows, gradient washes; centered hero + three-card row.
+- Tracked all-caps eyebrows, middle-dot meta strings, arrows or "+" appended to links.
+- Fade-and-slide-up on every section.
+- Cream + terracotta, serif-for-elegance reflex, mono "technical" labels.
+- Grey placeholder boxes in shipped pages: every slot gets a generated image.
