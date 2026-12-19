@@ -16,6 +16,8 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   // Close on navigation; trap Escape; return focus to the Menu button.
   useEffect(() => setOpen(false), [pathname]);
@@ -23,10 +25,18 @@ export function SiteHeader() {
     if (!open) return;
     closeRef.current?.focus();
     document.documentElement.style.overflow = "hidden";
+    // Everything except the sheet becomes inert, so Tab stays inside the dialog.
+    const wrap = wrapRef.current;
+    const outside = [
+      ...Array.from(document.body.children).filter((el) => el !== wrap),
+      headerRef.current,
+    ].filter(Boolean) as HTMLElement[];
+    outside.forEach((el) => (el.inert = true));
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = "";
+      outside.forEach((el) => (el.inert = false));
       window.removeEventListener("keydown", onKey);
       menuRef.current?.focus();
     };
@@ -35,8 +45,8 @@ export function SiteHeader() {
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <div className="px-page">
-      <header className="flex items-center justify-between gap-4 border-b border-rule py-2.5 text-ui">
+    <div ref={wrapRef} className="px-page">
+      <header ref={headerRef} className="flex items-center justify-between gap-4 border-b border-rule py-2.5 text-ui">
         <Link href="/" className="inline-flex min-h-11 items-center font-medium no-underline">
           Corbel &amp; Ash
         </Link>
@@ -97,10 +107,11 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <p className="mt-auto text-small text-mute">
+          <p className="mt-auto flex flex-col items-start text-small text-mute">
             Rua das Janelas 00, Lisbon
-            <br />
-            studio@corbelash.example
+            <a href="mailto:studio@corbelash.example" className="inline-flex min-h-11 items-center text-ink">
+              studio@corbelash.example
+            </a>
           </p>
         </div>
       )}

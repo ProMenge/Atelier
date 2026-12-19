@@ -9,15 +9,28 @@ const Enquiry = z.object({
   message: z.string().trim().min(20, "A couple of sentences about the site and brief, please.").max(4000),
 });
 
-export type EnquiryState = { ok: boolean; message: string; errors?: Partial<Record<keyof z.infer<typeof Enquiry>, string>> };
+type Field = keyof z.infer<typeof Enquiry>;
+export type EnquiryState = {
+  ok: boolean;
+  message: string;
+  /** Increments on every submit so the form can move focus once per result. */
+  attempt: number;
+  errors?: Partial<Record<Field, string>>;
+  /** What the visitor typed, returned on error so nothing is lost. */
+  values?: Partial<Record<Field, string>>;
+};
 
-export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<EnquiryState> {
-  const parsed = Enquiry.safeParse(Object.fromEntries(form));
+export async function sendEnquiry(prev: EnquiryState, form: FormData): Promise<EnquiryState> {
+  const attempt = prev.attempt + 1;
+  const values = Object.fromEntries(
+    (["name", "email", "type", "message"] as const).map((k) => [k, String(form.get(k) ?? "")]),
+  ) as Record<Field, string>;
+  const parsed = Enquiry.safeParse(values);
   if (!parsed.success) {
     const errors: EnquiryState["errors"] = {};
     for (const issue of parsed.error.issues) errors[issue.path[0] as keyof typeof errors] ??= issue.message;
-    return { ok: false, message: "Some fields need another look.", errors };
+    return { ok: false, message: "Some fields need another look.", attempt, errors, values };
   }
   // TODO(database step): verify the Turnstile token server-side and insert into contact_messages via the secret key.
-  return { ok: true, message: "Thank you. In this concept your message is checked but not stored or answered yet." };
+  return { ok: true, attempt, message: "Thank you. In this concept your message is checked but not stored or answered yet." };
 }

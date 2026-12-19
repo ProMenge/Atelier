@@ -188,6 +188,15 @@
       "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoQABQAPu1mq04ppaQiMAgBMB2JZQDDNBjdiXtW0QgneAD99qxt++dqTLUlb1tIF5pwbl/lbXFvsplBKOTCFZ7TErBgEhcgAAA=",
       "source": "local",
       "importedAt": "2026-12-19T20:15:50.728Z"
+    },
+    "talude-dusk": {
+      "src": "/images/generated/talude-dusk.webp",
+      "width": 2400,
+      "height": 1029,
+      "aspect": "21:9",
+      "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAcAA4BaJZQAAvqnXRA70AD+9hoWLo+FO200JmkDY/Vn+tUdrULrMgd4bTomMM+AGaCzbfBAQZOpyh3YB0jImsBJmFds8AA=",
+      "source": "local",
+      "importedAt": "2026-12-19T22:33:56.238Z"
     }
   }
 }

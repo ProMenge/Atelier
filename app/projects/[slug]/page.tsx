@@ -85,7 +85,10 @@ export default async function ProjectPage({ params }: Params) {
           </div>
         </div>
 
-        <div className="grid-12 gap-y-3 pb-[clamp(48px,5vw,80px)] text-[0.9375rem] text-mute">
+      </div>
+      {project.band && <Photo id={project.band} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" />}
+      <div className="px-page">
+        <div className="grid-12 gap-y-3 py-[clamp(48px,5vw,80px)] text-[0.9375rem] text-mute">
           <span className="col-span-12 md:col-span-4">Credits</span>
           <p className="col-span-12 md:col-span-7 md:col-start-6">
             {project.credits} All names are fictional; photographs are AI-generated for this concept.

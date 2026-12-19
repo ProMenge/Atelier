@@ -23,6 +23,8 @@ export type Project = {
   story: { heading: string; body: string }[];
   gallery: ImageId[];
   plan?: ImageId;
+  /** Full-bleed image between the story and the credits. */
+  band?: ImageId;
   credits: string;
 };
 
@@ -62,6 +64,7 @@ export const projects: Project[] = [
     ],
     gallery: ["talude-stair", "talude-detail", "talude-living"],
     plan: "talude-plan",
+    band: "talude-dusk",
     credits: "Structure: Atlas Estruturas. Landscape: Campo Verde. Builder: Granitos do Norte.",
   },
   {

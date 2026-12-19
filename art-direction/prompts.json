@@ -9,6 +9,13 @@
       "prompt": "Wide low exterior of a long single-storey family house cut into a granite hillside above the Atlantic in Sintra, Portugal. A planted roof of thyme and heather continues the slope; one long limewashed wall with a deep recessed glazed opening; a granite terrace in front. Late-afternoon sun, sea haze on the horizon."
     },
     {
+      "id": "talude-dusk",
+      "aspect": "21:9",
+      "use": "Project page: full-bleed band before credits",
+      "provider": "local",
+      "prompt": "Wide low exterior of a long single-storey family house cut into a granite hillside above the Atlantic in Sintra, Portugal. A planted roof of thyme and heather continues the slope; one long limewashed wall with a deep recessed glazed opening; a granite terrace in front. Late-afternoon sun, sea haze on the horizon. Wider view: the whole house stretched along the cliff edge."
+    },
+    {
       "id": "talude-card",
       "aspect": "4:5",
       "use": "Project card",

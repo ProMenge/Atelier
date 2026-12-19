@@ -6,15 +6,15 @@ export function SiteFooter() {
     <footer className="flex flex-col gap-14 px-page pt-section pb-7">
       <div className="grid-12 gap-y-8 border-t border-ink pt-8">
         <FooterCta email={studio.email} />
-        <div className="col-span-12 flex flex-col text-ui leading-normal md:col-span-3">
+        <div className="col-span-12 flex flex-col text-ui leading-normal md:col-span-6 lg:col-span-3">
           <span className="text-small text-mute">Studio</span>
           {studio.address.map((line) => (
             <span key={line}>{line}</span>
           ))}
         </div>
-        <div className="col-span-12 flex flex-col text-ui leading-normal md:col-span-3">
+        <div className="col-span-12 flex flex-col items-start text-ui leading-normal md:col-span-6 lg:col-span-3">
           <span className="text-small text-mute">Write</span>
-          <a href={`mailto:${studio.email}`} className="no-underline">
+          <a href={`mailto:${studio.email}`} className="inline-flex min-h-11 items-center [overflow-wrap:anywhere] no-underline">
             {studio.email}
           </a>
           <span>{studio.phone}</span>

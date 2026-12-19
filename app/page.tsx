@@ -40,7 +40,7 @@ export default function Home() {
           <span>
             {hero.title}, {hero.place}, {hero.year}.
           </span>
-          <Link href={`/projects/${hero.slug}`} className="inline-flex min-h-11 items-center text-ui text-ink underline-offset-[5px]">
+          <Link href={`/projects/${hero.slug}`} className="inline-flex min-h-11 items-center text-ui text-ink underline underline-offset-[5px]">
             See the house
           </Link>
         </figcaption>

@@ -10,6 +10,7 @@ const alts = {
   "talude-living": "Casa Talude: living room with a larch ceiling opening onto the sea",
   "talude-stair": "Casa Talude: a stair rising between lime walls toward a skylight",
   "talude-detail": "Casa Talude: a deep window reveal with a granite sill",
+  "talude-dusk": "Casa Talude stretched along the cliff above the sea",
   "talude-plan": "Casa Talude: ground floor plan, ink line drawing",
   "ferry-hall-card": "Ferry Hall Library: the timber hall on the stone quay",
   "ferry-hall-wide": "Ferry Hall Library: a long timber reading room with tables and bookshelves",

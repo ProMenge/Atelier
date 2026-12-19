@@ -15,10 +15,10 @@ function Filter({ href, label, count, active }: { href: string; label: string; c
       href={href}
       scroll={false}
       aria-current={active ? "true" : undefined}
-      className={`inline-flex min-h-11 items-center ${active ? "link-strong" : "text-mute no-underline"}`}
+      className={`inline-flex min-h-11 items-baseline pt-3 ${active ? "link-strong" : "text-mute no-underline"}`}
     >
       {label}
-      <sup className="mt-1.5 ml-0.5 self-start text-micro">{count}</sup>
+      <sup className="relative -top-[0.7em] ml-0.5 inline-block align-baseline text-micro no-underline">{count}</sup>
     </Link>
   );
 }
@@ -51,7 +51,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   return (
     <div className="px-page">
       <h1 className="mt-[clamp(48px,6vw,100px)] mb-10 text-display">
-        Projects<sup className="ml-[0.1em] align-top text-[0.16em] tracking-normal">{projects.length}</sup>
+        Projects<sup className="ml-[0.1em] align-top text-[0.16em] tracking-normal">{shown.length}</sup>
       </h1>
 
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-2 border-y border-ink py-2">
