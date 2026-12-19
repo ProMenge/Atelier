@@ -190,7 +190,7 @@
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    "additional_redirect_urls": ["http://localhost:3000"],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -210,10 +210,10 @@
     // Allow/disallow testing manual linking of accounts
     "enable_manual_linking": false,
     // Passwords shorter than this value will be rejected as weak. Minimum 6, recommended 8 or more.
-    "minimum_password_length": 6,
+    "minimum_password_length": 12,
     // Passwords that do not meet the following requirements will be rejected as weak. Supported values
     // are: `letters_digits`, `lower_upper_letters_digits`, `lower_upper_letters_digits_symbols`
-    "password_requirements": "",
+    "password_requirements": "lower_upper_letters_digits_symbols",
 
     // Configure passkey sign-ins.
     // "passkey": {
@@ -261,7 +261,7 @@
       // If enabled, users need to confirm their email address before signing in.
       "enable_confirmations": false,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
-      "secure_password_change": false,
+      "secure_password_change": true,
       // If enabled, users will need to provide their current password to change their password, unless
       // they signed in with a one-time password, magic link, or recovery link.
       // "require_current_password": true,
@@ -349,7 +349,7 @@
     //   }
     // },
 
-    // Multi-factor-authentication is available to Supabase Pro plan.
+    // TOTP is free on every plan (phone MFA is the paid one). Admins must enrol it (docs/SETUP.md).
     "mfa": {
       // Control how many MFA factors can be enrolled at once per user.
       "max_enrolled_factors": 10,

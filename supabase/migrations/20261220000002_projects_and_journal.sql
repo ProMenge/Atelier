@@ -33,13 +33,13 @@ create index projects_published_sort on public.projects (published, sort);
 alter table public.projects enable row level security;
 
 create policy "projects: public reads published" on public.projects
-  for select to anon, authenticated using (published or (select public.is_admin()));
+  for select to anon, authenticated using (published or (select private.is_admin()));
 create policy "projects: admin insert" on public.projects
-  for insert to authenticated with check ((select public.is_admin()));
+  for insert to authenticated with check ((select private.is_admin()));
 create policy "projects: admin update" on public.projects
-  for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+  for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
 create policy "projects: admin delete" on public.projects
-  for delete to authenticated using ((select public.is_admin()));
+  for delete to authenticated using ((select private.is_admin()));
 
 create table public.journal_entries (
   id uuid primary key default gen_random_uuid(),
@@ -60,21 +60,21 @@ create index journal_published_date on public.journal_entries (published, publis
 alter table public.journal_entries enable row level security;
 
 create policy "journal: public reads published" on public.journal_entries
-  for select to anon, authenticated using (published or (select public.is_admin()));
+  for select to anon, authenticated using (published or (select private.is_admin()));
 create policy "journal: admin insert" on public.journal_entries
-  for insert to authenticated with check ((select public.is_admin()));
+  for insert to authenticated with check ((select private.is_admin()));
 create policy "journal: admin update" on public.journal_entries
-  for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+  for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
 create policy "journal: admin delete" on public.journal_entries
-  for delete to authenticated using ((select public.is_admin()));
+  for delete to authenticated using ((select private.is_admin()));
 
 create trigger projects_touch before update on public.projects
-  for each row execute function public.touch_updated_at();
+  for each row execute function private.touch_updated_at();
 create trigger journal_touch before update on public.journal_entries
-  for each row execute function public.touch_updated_at();
+  for each row execute function private.touch_updated_at();
 
 -- Publishing stamps published_at once.
-create or replace function public.publish_stamp()
+create or replace function private.publish_stamp()
 returns trigger language plpgsql set search_path = '' as $$
 begin
   if new.published and new.published_at is null then
@@ -83,6 +83,6 @@ begin
   return new;
 end $$;
 create trigger projects_publish_stamp before insert or update of published on public.projects
-  for each row execute function public.publish_stamp();
+  for each row execute function private.publish_stamp();
 create trigger journal_publish_stamp before insert or update of published on public.journal_entries
-  for each row execute function public.publish_stamp();
+  for each row execute function private.publish_stamp();

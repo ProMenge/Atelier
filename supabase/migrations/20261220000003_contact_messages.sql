@@ -14,12 +14,15 @@ create index contact_messages_created on public.contact_messages (created_at des
 alter table public.contact_messages enable row level security;
 
 create policy "messages: admin read" on public.contact_messages
-  for select to authenticated using ((select public.is_admin()));
+  for select to authenticated using ((select private.is_admin()));
 create policy "messages: admin update" on public.contact_messages
-  for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+  for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
 create policy "messages: admin delete" on public.contact_messages
-  for delete to authenticated using ((select public.is_admin()));
+  for delete to authenticated using ((select private.is_admin()));
 
 -- Only the "handled" flag may change after a message arrives.
 revoke update on public.contact_messages from authenticated;
 grant update (handled) on public.contact_messages to authenticated;
+
+-- RLS does not cover TRUNCATE; the Data API cannot send it, but take it away anyway.
+revoke truncate on all tables in schema public from anon, authenticated;
