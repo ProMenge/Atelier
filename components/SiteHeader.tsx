@@ -111,7 +111,23 @@ export function SiteHeader({ counts, previews, onSite }: MenuProps) {
     ) as HTMLElement[];
     outside.forEach((el) => (el.inert = true));
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab") return;
+      // Keep focus inside the header and the panel: wrap at both ends instead of leaving the page.
+      const sel = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      const items = [...new Set([...(chrome?.querySelectorAll<HTMLElement>(sel) ?? []), ...(panelRef.current?.querySelectorAll<HTMLElement>(sel) ?? [])])].filter(
+        (el) => !el.closest("[inert]") && el.getClientRects().length > 0,
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
