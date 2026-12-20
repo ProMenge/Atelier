@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 
 // MOTION #12 Spec Tally: the figure counts up once, 700 ms, when it comes on screen.
 // The real value is in the page for screen readers and search; the counting copy is hidden from them.
+const fmt = new Intl.NumberFormat("en-GB");
+
 export function CountUp({ value, className = "" }: { value: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -18,7 +20,7 @@ export function CountUp({ value, className = "" }: { value: number; className?: 
       const tick = (now: number) => {
         const t = Math.min(1, (now - start) / 700);
         const eased = 1 - Math.pow(1 - t, 3);
-        shown.textContent = String(Math.round(value * eased));
+        shown.textContent = fmt.format(Math.round(value * eased));
         if (t < 1) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
@@ -27,14 +29,14 @@ export function CountUp({ value, className = "" }: { value: number; className?: 
     return () => {
       el.removeEventListener("reveal", run);
       cancelAnimationFrame(frame);
-      shown.textContent = String(value);
+      shown.textContent = fmt.format(value);
     };
   }, [value]);
   return (
     <span ref={ref} data-reveal="count" className={`tabular-nums ${className}`}>
-      <span className="sr-only">{value}</span>
+      <span className="sr-only">{fmt.format(value)}</span>
       <span aria-hidden="true" data-count>
-        {value}
+        {fmt.format(value)}
       </span>
     </span>
   );

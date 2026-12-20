@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { TitleRise } from "@/components/TitleRise";
+import { CountUp } from "@/components/CountUp";
 import { Photo } from "@/components/Photo";
 import { getNextProject, getProject, getProjects } from "@/lib/data";
 
@@ -53,13 +54,25 @@ export default async function ProjectPage({ params }: Params) {
         <div className="grid-12 items-start gap-y-18 pt-[clamp(64px,7vw,112px)] pb-section">
           <aside className="col-span-12 flex flex-col gap-4 md:sticky md:top-6 md:col-span-4">
             <span className="text-small text-mute">Project sheet</span>
-            <dl className="border-t border-ink">
-              {sheet.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-4 items-baseline gap-x-4 border-b border-rule py-3">
-                  <dt className="col-span-1 text-small text-mute">{k}</dt>
-                  <dd className="col-span-3 text-lg leading-snug">{v}</dd>
-                </div>
-              ))}
+            <dl data-reveal="sheet" className="border-t border-ink">
+              {sheet.map(([k, v], i) => {
+                // Only plain areas count up ("1,860 m²"); years, plots and mixed figures stay as written.
+                const area = k === "Area" ? /^([\d,]+) m²$/.exec(v) : null;
+                return (
+                  <div key={k} className="sheet-row grid grid-cols-4 items-baseline gap-x-4 py-3" style={{ ["--i" as string]: i }}>
+                    <dt className="col-span-1 text-small text-mute">{k}</dt>
+                    <dd className="col-span-3 text-lg leading-snug">
+                      {area ? (
+                        <>
+                          <CountUp value={Number(area[1].replace(/,/g, ""))} /> m²
+                        </>
+                      ) : (
+                        v
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           </aside>
 
