@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CursorChip } from "@/components/CursorChip";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { getMenuProps } from "@/lib/menu";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -14,6 +15,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main">{children}</main>
       <SiteFooter />
       <SmoothScroll />
+      <CursorChip />
       <RevealObserver />
     </>
   );

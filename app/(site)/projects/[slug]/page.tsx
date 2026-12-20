@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: Params) {
               All projects
             </Link>
           </div>
-          <Link href={`/projects/${next.slug}`} aria-hidden="true" tabIndex={-1} className="col-span-12 md:col-span-6 md:col-start-7">
+          <Link href={`/projects/${next.slug}`} aria-hidden="true" tabIndex={-1} data-cursor-label={`Next · ${next.title}`} className="col-span-12 md:col-span-6 md:col-start-7">
             <Photo image={next.hero} ratio="4 / 3" sizes="(min-width: 768px) 48vw, 100vw" decorative />
           </Link>
         </section>

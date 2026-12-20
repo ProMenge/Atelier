@@ -363,3 +363,53 @@ html.js [data-reveal="bar"]:not([data-in]) > [data-filled] {
     &::before, & > * { transition: none; }
   }
 }
+
+/* North Point cursor: a plan north arrow, half stone and half ink; the halves swap over links,
+   it fills with ink while pressed. Native cursors (no lag); text fields keep the I-beam. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("/cursors/north.svg") 3 3, auto;
+  }
+  a,
+  button,
+  [role="button"],
+  label[for],
+  summary,
+  select {
+    cursor: url("/cursors/north-link.svg") 3 3, pointer;
+  }
+  html.is-pressed,
+  html.is-pressed * {
+    cursor: url("/cursors/north-press.svg") 3 3, auto;
+  }
+  input,
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+}
+.cursor-chip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  height: 1.375rem;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-paper) 88%, transparent);
+  border: 1px solid var(--color-rule);
+  backdrop-filter: blur(6px);
+  transform: translate3d(-200px, -200px, 0);
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out);
+  &[data-on="true"] { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
