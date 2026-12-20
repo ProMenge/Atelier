@@ -159,6 +159,34 @@
       "use": "Journal",
       "provider": "local",
       "prompt": "Close-up of larch cladding boards weathered to silver-grey, a few boards still honey-coloured, visible grain and stainless fixings, soft overcast light."
+    },
+    {
+      "id": "cork-house-site",
+      "aspect": "3:2",
+      "use": "Now on site: Cork House (on site)",
+      "provider": "local",
+      "prompt": "Construction site of a low house in the Alentejo plains, Portugal: thick walls of expanded cork blocks rising to first-floor level, untreated timber scaffolding and props, a stack of cork blocks on pallets in the foreground, dry golden grass and a few cork oaks behind. Soft overcast daylight, no workers visible."
+    },
+    {
+      "id": "cork-house-card",
+      "aspect": "4:5",
+      "use": "Cork House cover (on site)",
+      "provider": "local",
+      "prompt": "Close view of a half-built wall of dark brown expanded cork blocks with a timber window frame set into it, temporary timber props, scaffolding boards above, a cork oak blurred in the background. Late-afternoon low sun raking across the cork texture."
+    },
+    {
+      "id": "tide-school-site",
+      "aspect": "3:2",
+      "use": "Now on site: Tide School (on site)",
+      "provider": "local",
+      "prompt": "Early groundworks for a small school on the coast near Porto, Portugal: timber formwork and steel reinforcement for concrete foundations laid out on levelled sandy ground, survey stakes with string lines, granite rocks and a grey Atlantic sea beyond. Soft morning light, no workers visible."
+    },
+    {
+      "id": "tide-school-card",
+      "aspect": "4:5",
+      "use": "Tide School cover (on site)",
+      "provider": "local",
+      "prompt": "Survey stakes and taut string lines marking out a building footprint on sandy ground by the Atlantic near Porto, a wooden site hoarding to one side, low dunes with marram grass. Pale overcast coastal light, calm, lots of sky."
     }
   ]
 }

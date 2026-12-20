@@ -27,6 +27,10 @@ const alts = {
   "journal-lime": "Lime plaster samples on a workbench",
   "journal-model": "Basswood site model of a house on a slope",
   "journal-larch": "Larch boards weathered to silver",
+  "cork-house-site": "Cork House on site: cork-block walls at first-floor level under timber scaffolding",
+  "cork-house-card": "Cork House on site: a cork-block wall with a timber window frame",
+  "tide-school-site": "Tide School on site: foundation formwork on sandy ground by the Atlantic",
+  "tide-school-card": "Tide School on site: survey stakes and string lines marking the footprint",
 } as const;
 
 export type ImageId = keyof typeof alts;

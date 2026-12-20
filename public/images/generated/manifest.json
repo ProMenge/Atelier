@@ -197,6 +197,42 @@
       "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAcAA4BaJZQAAvqnXRA70AD+9hoWLo+FO200JmkDY/Vn+tUdrULrMgd4bTomMM+AGaCzbfBAQZOpyh3YB0jImsBJmFds8AA=",
       "source": "local",
       "importedAt": "2026-12-19T22:33:56.238Z"
+    },
+    "cork-house-card": {
+      "src": "/images/generated/cork-house-card.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYgCdAywBbT1opU/pFpJwAP40dpsQOq+ci8n62I/HY2Jayt2+qQR1T87FtgfF2tNuZvJocbO7exKDvSdO54BkoGzEr3QFVLCtGBgRhozej7ez2kKfyn78ZEUhFUlW+aLSvTOlyVR3UWOg5AAAAA==",
+      "source": "local",
+      "importedAt": "2026-12-20T15:02:50.996Z"
+    },
+    "cork-house-site": {
+      "src": "/images/generated/cork-house-site.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJZACdADpNPvxgZp8AP7z0E4bI1RDyl8Zn59ZLrzSUiL4dZsq7ThmCfFl8jVB9cUtil0Y6zwCli81OnXkJMMM+0I/kndh2QLWJTm0AAA=",
+      "source": "local",
+      "importedAt": "2026-12-20T15:02:51.431Z"
+    },
+    "tide-school-card": {
+      "src": "/images/generated/tide-school-card.webp",
+      "width": 1920,
+      "height": 2400,
+      "aspect": "4:5",
+      "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoQABQAPu1kqk4ppaQiMAgBMB2JZwAAW+sD1ljvctoz9Q8AAP7tTKfkllYWlGpErhBF78IGqb5HW6HemNP2SbLUp3W9r/TMxxg3xp8Kij2EvAAA",
+      "source": "local",
+      "importedAt": "2026-12-20T15:02:51.846Z"
+    },
+    "tide-school-site": {
+      "src": "/images/generated/tide-school-site.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAsAA4BaJQBdgCHZlwnmgAD+9h36Dauc23Ly2cJpqxbJEbvyeWr9CzmkgC63TqCUteEhl6d5xfVsZjJwIm4gAAA=",
+      "source": "local",
+      "importedAt": "2026-12-20T15:02:52.241Z"
     }
   }
 }
