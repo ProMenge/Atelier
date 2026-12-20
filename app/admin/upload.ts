@@ -1,6 +1,7 @@
 "use client";
 
 import { createClient } from "@/lib/supabase/browser";
+import { DEMO_COOKIE } from "@/lib/demo-cookie";
 import { registerMedia, type MediaRow } from "./actions";
 
 const MAX_SIDE = 2400;
@@ -15,7 +16,7 @@ function toBlob(canvas: HTMLCanvasElement, quality: number) {
  * "media" bucket with the admin's session (RLS checks aal2) and records it in public.media.
  * Resizing here keeps uploads small and spares Vercel's image optimisation quota.
  */
-export async function uploadImage(file: File, alt: string): Promise<{ row?: MediaRow; error?: string }> {
+export async function uploadImage(file: File, alt: string): Promise<{ row?: MediaRow; url?: string; error?: string }> {
   if (!file.type.startsWith("image/")) return { error: "Choose an image file." };
   let bitmap: ImageBitmap;
   try {
@@ -46,6 +47,12 @@ export async function uploadImage(file: File, alt: string): Promise<{ row?: Medi
   tiny.getContext("2d")!.drawImage(bitmap, 0, 0, tiny.width, tiny.height);
   const blur = tiny.toDataURL("image/webp", 0.5);
   bitmap.close();
+
+  // Guests: the image is resized and encoded as usual, then kept in this tab instead of uploaded.
+  if (document.cookie.split("; ").includes(`${DEMO_COOKIE}=1`)) {
+    const id = crypto.randomUUID();
+    return { row: { id, src: `demo/${id}.webp`, width, height, blur_data_url: blur, alt }, url: URL.createObjectURL(blob) };
+  }
 
   const src = `uploads/${crypto.randomUUID()}.webp`;
   const { error } = await createClient().storage.from("media").upload(src, blob, { contentType: "image/webp", cacheControl: "31536000" });

@@ -1,8 +1,11 @@
 import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
+import { sampleMessages } from "@/lib/demo";
 import { db } from "./data";
 import { PageTitle } from "./ui";
 
 export default async function AdminHome() {
+  const { demo } = await requireAdmin();
   const supabase = await db();
   const count = (table: string, filter?: (q: any) => any) => {
     let q = supabase.from(table).select("id", { count: "exact", head: true });
@@ -13,7 +16,7 @@ export default async function AdminHome() {
     count("projects"),
     count("projects", (q) => q.eq("published", false)),
     count("journal_entries"),
-    count("contact_messages", (q) => q.eq("handled", false)),
+    demo ? sampleMessages().filter((m) => !m.handled).length : count("contact_messages", (q) => q.eq("handled", false)),
   ]);
   const tiles = [
     { href: "/admin/projects", label: "Projects", value: projects, note: drafts ? `${drafts} draft${drafts > 1 ? "s" : ""}` : "All published" },
@@ -24,7 +27,9 @@ export default async function AdminHome() {
     <>
       <PageTitle>Studio admin.</PageTitle>
       <p className="mb-10 max-w-[60ch] text-ui text-mute">
-        Concept project: this admin edits sample content for a fictional studio. Changes appear on the public site within seconds.
+        {demo
+          ? "Concept project: this admin edits the sample content of a fictional studio. Try anything: forms are checked as usual, then the demo stops before saving."
+          : "Concept project: this admin edits sample content for a fictional studio. Changes appear on the public site within seconds."}
       </p>
       <ul className="grid gap-px border border-rule bg-rule md:grid-cols-3">
         {tiles.map((t) => (

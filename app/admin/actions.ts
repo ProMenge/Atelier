@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 
 // Every action checks the admin + aal2 again (requireAdmin) and then writes with the admin's own
 // session, so RLS applies as a second check. Nothing here uses the secret key.
+// Guests (demo) get the same validation, then each action stops before touching the database.
 
 export type FormState = { error?: string; fields?: Record<string, string>; attempt: number };
 
@@ -81,13 +82,14 @@ const ProjectInput = z.object({
 
 export async function saveProject(prev: FormState, form: FormData): Promise<FormState> {
   const attempt = prev.attempt + 1;
-  await requireAdmin("/admin/projects");
+  const { demo } = await requireAdmin("/admin/projects");
   const id = String(form.get("id") ?? "");
   const parsed = ProjectInput.safeParse(Object.fromEntries(Object.keys(ProjectInput.shape).map((k) => [k, form.get(k) ?? ""])));
   if (!parsed.success) return fail(parsed.error, attempt);
   if (parsed.data.published && !parsed.data.hero_id) {
     return { error: "A published project needs a hero image.", fields: { hero_id: "Choose an image." }, attempt };
   }
+  if (demo) redirect("/admin/projects?demo=saved");
 
   const supabase = await createClient();
   const { error } = id
@@ -99,7 +101,7 @@ export async function saveProject(prev: FormState, form: FormData): Promise<Form
 }
 
 export async function deleteProject(form: FormData) {
-  await requireAdmin("/admin/projects");
+  if ((await requireAdmin("/admin/projects")).demo) redirect("/admin/projects?demo=deleted");
   const supabase = await createClient();
   await supabase.from("projects").delete().eq("id", uuid.parse(form.get("id")));
   refreshSite();
@@ -119,13 +121,14 @@ const EntryInput = z.object({
 
 export async function saveEntry(prev: FormState, form: FormData): Promise<FormState> {
   const attempt = prev.attempt + 1;
-  await requireAdmin("/admin/journal");
+  const { demo } = await requireAdmin("/admin/journal");
   const id = String(form.get("id") ?? "");
   const parsed = EntryInput.safeParse(Object.fromEntries(Object.keys(EntryInput.shape).map((k) => [k, form.get(k) ?? ""])));
   if (!parsed.success) return fail(parsed.error, attempt);
   if (parsed.data.published && !parsed.data.image_id) {
     return { error: "A published entry needs an image.", fields: { image_id: "Choose an image." }, attempt };
   }
+  if (demo) redirect("/admin/journal?demo=saved");
 
   const supabase = await createClient();
   const { error } = id
@@ -137,7 +140,7 @@ export async function saveEntry(prev: FormState, form: FormData): Promise<FormSt
 }
 
 export async function deleteEntry(form: FormData) {
-  await requireAdmin("/admin/journal");
+  if ((await requireAdmin("/admin/journal")).demo) redirect("/admin/journal?demo=deleted");
   const supabase = await createClient();
   await supabase.from("journal_entries").delete().eq("id", uuid.parse(form.get("id")));
   refreshSite();
@@ -155,7 +158,7 @@ export type MediaRow = { id: string; src: string; width: number; height: number;
 
 /** Records an image the browser has already resized and uploaded to the media bucket. */
 export async function registerMedia(input: z.input<typeof MediaInput>): Promise<{ row?: MediaRow; error?: string }> {
-  await requireAdmin("/admin");
+  if ((await requireAdmin("/admin")).demo) return { error: "Demo mode: uploads stay in your browser." };
   const parsed = MediaInput.safeParse(input);
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid image." };
   const supabase = await createClient();
@@ -168,7 +171,7 @@ export async function registerMedia(input: z.input<typeof MediaInput>): Promise<
 }
 
 export async function setHandled(form: FormData) {
-  await requireAdmin("/admin/messages");
+  if ((await requireAdmin("/admin/messages")).demo) redirect("/admin/messages?demo=handled");
   const supabase = await createClient();
   await supabase
     .from("contact_messages")
@@ -179,7 +182,7 @@ export async function setHandled(form: FormData) {
 }
 
 export async function deleteMessage(form: FormData) {
-  await requireAdmin("/admin/messages");
+  if ((await requireAdmin("/admin/messages")).demo) redirect("/admin/messages?demo=deleted");
   const supabase = await createClient();
   await supabase.from("contact_messages").delete().eq("id", uuid.parse(form.get("id")));
   revalidatePath("/admin/messages");

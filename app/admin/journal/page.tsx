@@ -6,7 +6,7 @@ import { Notice, PageTitle, primaryButton } from "../ui";
 
 export const metadata: Metadata = { title: "Journal" };
 
-export default async function AdminJournal({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string }> }) {
+export default async function AdminJournal({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string; demo?: string }> }) {
   const params = await searchParams;
   const supabase = await db();
   const { data: entries } = await supabase
@@ -18,6 +18,8 @@ export default async function AdminJournal({ searchParams }: { searchParams: Pro
       <PageTitle action={<Link href="/admin/journal/new" className={primaryButton}>New entry</Link>}>Journal.</PageTitle>
       {params.saved && <Notice>Entry saved. The public site is updated.</Notice>}
       {params.deleted && <Notice>Entry deleted.</Notice>}
+      {params.demo === "saved" && <Notice>Demo mode: the form passed every check, but nothing was saved.</Notice>}
+      {params.demo === "deleted" && <Notice>Demo mode: nothing was deleted.</Notice>}
       <table className="w-full border-collapse text-left text-ui">
         <caption className="sr-only">Journal entries, newest first</caption>
         <thead className="text-small text-mute">

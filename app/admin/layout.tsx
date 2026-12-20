@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { signOut } from "@/app/(auth)/actions";
+import { exitDemo, signOut } from "@/app/(auth)/actions";
 import { requireAdmin } from "@/lib/auth";
 import { AdminNav } from "./AdminNav";
 
@@ -10,6 +10,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const viewer = await requireAdmin();
   return (
     <div className="px-page">
+      {viewer.demo && (
+        <p role="note" className="mt-3 bg-ink px-4 py-3 text-ui text-paper">
+          Demo mode. You are exploring the admin as a guest: every screen and check works, but nothing is saved.
+          You see published content only, and the messages are samples.
+        </p>
+      )}
       <header className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-b border-ink py-3">
         <div className="flex flex-wrap items-center gap-x-8 gap-y-1">
           <Link href="/admin" className="text-ui font-medium no-underline">
@@ -22,8 +28,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">
             View site
           </Link>
-          <form action={signOut}>
-            <button className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">Sign out</button>
+          <form action={viewer.demo ? exitDemo : signOut}>
+            <button className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4">{viewer.demo ? "Leave demo" : "Sign out"}</button>
           </form>
         </div>
       </header>

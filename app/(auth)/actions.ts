@@ -1,7 +1,9 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { DEMO_COOKIE } from "@/lib/demo-cookie";
 import { safeNext } from "@/lib/safe-next";
 import { createClient } from "@/lib/supabase/server";
 
@@ -30,8 +32,15 @@ export async function signIn(prev: SignInState, form: FormData): Promise<SignInS
         : "That email and password don't match.";
     return { error: message, email, attempt };
   }
+  (await cookies()).delete(DEMO_COOKIE);
   // Every admin passes the authenticator step; /mfa enrols those who haven't set it up yet.
   redirect(`/mfa?next=${encodeURIComponent(safeNext(form.get("next")))}`);
+}
+
+/** Leaves guest mode. */
+export async function exitDemo() {
+  (await cookies()).delete(DEMO_COOKIE);
+  redirect("/");
 }
 
 export async function signOut() {

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { requireAdmin } from "@/lib/auth";
+import { sampleMessages } from "@/lib/demo";
 import { deleteMessage, setHandled } from "../actions";
 import { DeleteButton } from "../DeleteButton";
 import { db } from "../data";
-import { PageTitle } from "../ui";
+import { Notice, PageTitle } from "../ui";
 
 export const metadata: Metadata = { title: "Messages" };
 
@@ -16,18 +18,31 @@ const typeLabel: Record<string, string> = {
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Lisbon" });
 
-export default async function Messages() {
+async function inbox() {
   const supabase = await db();
-  const { data: messages } = await supabase
+  const { data } = await supabase
     .from("contact_messages")
     .select("id, name, email, type, message, handled, created_at")
     .order("handled")
     .order("created_at", { ascending: false })
     .limit(200);
+  return data ?? [];
+}
+
+export default async function Messages({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
+  const params = await searchParams;
+  const { demo } = await requireAdmin("/admin/messages");
+  const messages = demo ? sampleMessages() : await inbox();
   return (
     <>
       <PageTitle>Messages.</PageTitle>
-      <p className="mb-8 max-w-[60ch] text-ui text-mute">Enquiries from the contact form, newest first. Concept project: nobody answers them.</p>
+      <p className="mb-8 max-w-[60ch] text-ui text-mute">
+        {demo
+          ? "Sample enquiries: guests never see the real inbox. Marking and deleting work as in the real admin, without saving."
+          : "Enquiries from the contact form, newest first. Concept project: nobody answers them."}
+      </p>
+      {params.demo === "handled" && <Notice>Demo mode: the message was not changed.</Notice>}
+      {params.demo === "deleted" && <Notice>Demo mode: nothing was deleted.</Notice>}
       {messages?.length ? (
         <ul className="border-t border-ink">
           {messages.map((m) => (
