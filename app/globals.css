@@ -440,3 +440,29 @@ html.js [data-reveal="bar"]:not([data-in]) > [data-filled] {
   &[data-on="true"] { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
+
+/* MOTION #13 Grain Drift: hero photographs drift slower than the page, like a print under glass.
+   Scroll-linked in CSS only (no JS); browsers without view timelines keep the still image. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The frame clips (overflow hidden), which would make it the image's own scroll container, so the
+       timeline is named on the frame and tracks the frame against the page instead. */
+    .grain-drift {
+      view-timeline: --grain-drift block;
+    }
+    .grain-drift img {
+      scale: 1.08;
+      animation: grain-drift linear both;
+      animation-timeline: --grain-drift;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes grain-drift {
+  from {
+    translate: 0 -4%;
+  }
+  to {
+    translate: 0 4%;
+  }
+}

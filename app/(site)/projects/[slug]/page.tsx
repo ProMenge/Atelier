@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: Params) {
           </p>
         </header>
         <ViewTransition name={`plate-${project.slug}`} share="plate" default="none">
-          <Photo image={project.hero} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" preload />
+          <Photo image={project.hero} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" preload className="grain-drift" />
         </ViewTransition>
 
         <div className="grid-12 items-start gap-y-18 pt-[clamp(64px,7vw,112px)] pb-section">
