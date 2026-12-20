@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { TitleRise } from "@/components/TitleRise";
+import { IndexList } from "@/components/IndexList";
 import { Photo } from "@/components/Photo";
 import { typeLabel, type ProjectType } from "@/lib/content";
 import { getProjects, type ProjectView as Project } from "@/lib/data";
@@ -86,21 +87,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
         <h2 id="every" className="text-headline">
           Every project.
         </h2>
-        <ul className="border-t border-ink">
-          {projects.map((p) => (
-            <li key={p.slug} className="border-b border-rule">
-              <Link
-                href={`/projects/${p.slug}`}
-                className="row-survey grid-12 items-baseline gap-y-1 py-5 no-underline hover:text-ink"
-              >
-                <span className="col-span-12 text-[clamp(1.5rem,2.4vw,2.25rem)] tracking-[-0.025em] md:col-span-6">{p.title}</span>
-                <span className="col-span-4 text-[0.9375rem] text-mute md:col-span-2">{p.place}</span>
-                <span className="col-span-4 text-[0.9375rem] text-mute md:col-span-2">{p.status}</span>
-                <span className="col-span-4 text-right text-[0.9375rem] text-mute md:col-span-2">{p.year}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <IndexList rows={projects.map(({ slug, title, place, status, year, cover }) => ({ slug, title, place, status, year, cover }))} />
       </section>
     </div>
   );
