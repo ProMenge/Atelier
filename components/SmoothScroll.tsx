@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { getLenis, setLenis } from "@/lib/lenis";
@@ -8,6 +8,7 @@ import { getLenis, setLenis } from "@/lib/lenis";
 // MOTION Glide: light smooth scrolling on pointer devices; off with reduced motion.
 export function SmoothScroll() {
   const pathname = usePathname();
+  const first = useRef(true);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -35,7 +36,11 @@ export function SmoothScroll() {
 
   // Next resets the window scroll on navigation; keep Lenis's own position in step.
   useEffect(() => {
-    getLenis()?.scrollTo(0, { immediate: true, force: true });
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (!window.location.hash) getLenis()?.scrollTo(0, { immediate: true, force: true });
   }, [pathname]);
 
   return null;
