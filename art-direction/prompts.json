@@ -187,6 +187,398 @@
       "use": "Tide School cover (on site)",
       "provider": "local",
       "prompt": "Survey stakes and taut string lines marking out a building footprint on sandy ground by the Atlantic near Porto, a wooden site hoarding to one side, low dunes with marram grass. Pale overcast coastal light, calm, lots of sky."
+    },
+    {
+      "id": "ferry-hero",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Wide exterior at blue hour of a long timber-clad public library on an old stone ferry quay in western Norway. A single gabled hall with silvered larch cladding and a zinc roof, a continuous band of warm-lit windows along the fjord side, calm dark water reflecting the light, wooded hills beyond."
+    },
+    {
+      "id": "ferry-stacks",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Interior of a timber library hall: tall bookshelves of pale spruce running along the wall under glulam trusses, a rolling library ladder, soft north light from a high window, long empty oak reading tables in the foreground."
+    },
+    {
+      "id": "ferry-eaves",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Close view looking up at a deep timber eave over tall reading-room glazing: untreated larch boards weathered to silver, a zinc gutter, rain drops on the glass, grey Nordic sky."
+    },
+    {
+      "id": "ferry-band",
+      "aspect": "21:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Panoramic view along a repaired granite ferry quay toward a long low gabled timber library at the water's edge in a Norwegian fjord, mooring bollards in the foreground, still water, low overcast morning light."
+    },
+    {
+      "id": "ferry-plan",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic), drawn in fine black ink lines on warm off-white paper, hatched walls, a few soft grey watercolour washes for planting and water, a small north arrow and a scale bar, no text labels, no lettering. The plan shows one long rectangular hall on a quay edge, bookshelves lining both long walls, rows of long tables in the middle, a small entrance porch at one gable, the fjord water along one side."
+    },
+    {
+      "id": "quarry-hero",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Exterior of a low bath house set into the stepped white marble walls of a disused quarry in the Alentejo, Portugal: plain lime-rendered volumes, a single square light shaft rising above the roof, olive trees on the quarry rim, warm low evening sun on the stone."
+    },
+    {
+      "id": "quarry-shaft",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Looking up a tall square light shaft lined with rough marble offcuts, a disc of bright sky at the top, sunlight falling diagonally down one wall, steam faintly visible."
+    },
+    {
+      "id": "quarry-wall",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Close detail of a wall laid from irregular marble offcuts in white, grey and faint pink, lime mortar joints, raking side light showing the texture, an oak bench edge at the bottom of the frame."
+    },
+    {
+      "id": "quarry-pool",
+      "aspect": "3:2",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Interior of a dim stone bath room: a still rectangular pool, marble walls, a single beam of sunlight from a high opening landing on the far wall and reflecting in the water, oak duckboards along the edge."
+    },
+    {
+      "id": "quarry-band",
+      "aspect": "21:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Panoramic view of the stepped benches of a disused white marble quarry, with a low lime-rendered bath house and a square light tower nestled at the bottom, cork oaks and olive trees on the plain beyond, soft morning haze."
+    },
+    {
+      "id": "quarry-plan",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic), drawn in fine black ink lines on warm off-white paper, hatched walls, a few soft grey watercolour washes for planting and water, a small north arrow and a scale bar, no text labels, no lettering. The plan shows several square pool rooms of different sizes cut into irregular rock contours, each with a small square light shaft marked, a long corridor linking them, a changing room at the entrance."
+    },
+    {
+      "id": "orchard-hero",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Wide view across a shared orchard of young apple and pear trees toward a terrace of six narrow three-storey houses of reclaimed red-brown brick with tall timber windows, gravel paths, low afternoon light, a residential street in Porto."
+    },
+    {
+      "id": "orchard-kitchen",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Interior of a small kitchen with chestnut cabinets and a limewashed brick wall, a tall glazed door open onto a gravel orchard with fruit trees, morning light on a wooden table."
+    },
+    {
+      "id": "orchard-court",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A small private courtyard between reclaimed brick walls, a single fig tree, terracotta pots, a chestnut gate ajar onto a shared garden, soft overcast light."
+    },
+    {
+      "id": "orchard-path",
+      "aspect": "3:2",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Gravel path between rows of young fruit trees in blossom, the brick backs of narrow terraced houses with deep window reveals on one side, a low brick wall, quiet spring light."
+    },
+    {
+      "id": "orchard-band",
+      "aspect": "21:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Panoramic view along the rear facade of a terrace of six narrow reclaimed-brick houses with chestnut window frames, a shared orchard in the foreground with fruit trees and long grass, late summer evening light."
+    },
+    {
+      "id": "orchard-plan",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic), drawn in fine black ink lines on warm off-white paper, hatched walls, a few soft grey watercolour washes for planting and water, a small north arrow and a scale bar, no text labels, no lettering. The plan shows a row of six narrow terraced houses side by side, each with a small private courtyard, all facing a shared orchard drawn as many small tree circles with gravel paths."
+    },
+    {
+      "id": "larch-hero",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Wide view of an open timber pavilion of slender larch columns and a thin flat roof standing on sand among umbrella pines near the coast in Comporta, Portugal, no walls, long shadows, clear late afternoon light."
+    },
+    {
+      "id": "larch-joint",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Close detail of a bolted larch timber joint: a slender post meeting a beam with galvanised steel plates and bolts, a galvanised steel shoe lifting the post off the sand, sharp sunlight."
+    },
+    {
+      "id": "larch-market",
+      "aspect": "3:2",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Under a completely open pavilion with no walls: a thin perfectly flat timber roof on a regular grid of slender square larch posts, standing directly on sand among umbrella pines. Market morning: simple wooden trestle tables with crates of produce, baskets and ceramics between the posts, no people, sunlight and pine shadows on the sand, the sea glimpsed between the trees."
+    },
+    {
+      "id": "larch-band",
+      "aspect": "21:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Panoramic dusk view of a completely open pavilion with no walls and no building behind it: a thin perfectly flat timber roof on a regular grid of slender larch posts, standing on sand among tall umbrella pines, warm string lights hung under the roof for a concert, rows of folding chairs on the sand, deep blue sky, no people."
+    },
+    {
+      "id": "larch-plan",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic), drawn in fine black ink lines on warm off-white paper, hatched walls, a few soft grey watercolour washes for planting and water, a small north arrow and a scale bar, no text labels, no lettering. The plan shows a regular grid of small square timber columns under a rectangular roof outline drawn dashed, scattered pine tree circles around it, sand stippled."
+    },
+    {
+      "id": "saltmarsh-hero",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Wide view across reeds and tidal channels of a salt marsh near Aveiro, Portugal, to a small low lime-rendered studio on timber piles at the end of a long pine boardwalk, flat light, silver water, white salt pans in the distance."
+    },
+    {
+      "id": "saltmarsh-interior",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Interior of a small painter's studio with warm cork walls pinned with sketches, a large north-facing window framing reeds and water, an easel and a wooden table with brushes in jars, soft diffuse light."
+    },
+    {
+      "id": "saltmarsh-boardwalk",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A narrow pine boardwalk on stilts leading through tall golden reeds toward a small white building, the water below reflecting the sky, early morning mist."
+    },
+    {
+      "id": "saltmarsh-tide",
+      "aspect": "3:2",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Looking under a small timber house on piles at high tide, water flowing between the posts, reeds around, the underside of the floor and the boardwalk, calm grey light."
+    },
+    {
+      "id": "saltmarsh-band",
+      "aspect": "21:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Panoramic view of a flat salt marsh at sunset with glassy tidal channels, salt pans and reeds, a tiny white studio house on stilts far away on the horizon line."
+    },
+    {
+      "id": "saltmarsh-plan",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic), drawn in fine black ink lines on warm off-white paper, hatched walls, a few soft grey watercolour washes for planting and water, a small north arrow and a scale bar, no text labels, no lettering. The plan shows a tiny rectangular studio with one large window and a small guest room, at the end of a long thin boardwalk crossing meandering tidal channels and reeds."
+    },
+    {
+      "id": "socalco-hero",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Wide view of vineyard terraces on steep schist slopes in the Douro valley, Portugal, with a row of low guest rooms built into one terrace wall, dry-stone schist facades with deep timber-framed openings, the river far below, golden autumn vines."
+    },
+    {
+      "id": "socalco-card",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A deep timber-framed window set into a dry-stone schist wall on a vineyard terrace, autumn vine leaves in the foreground, the opposite slope of terraces blurred beyond, warm evening sun."
+    },
+    {
+      "id": "socalco-room",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Interior of a simple guest room cut into a hillside: one wall of exposed dry-stone schist, limewashed walls and a chestnut bed, a large window framing vineyard terraces, linen bedding, soft morning light."
+    },
+    {
+      "id": "socalco-terrace",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A narrow stone terrace in front of guest rooms in a vineyard, a single chestnut chair, potted rosemary, vines trailing over the edge, steep terraced hills across the valley."
+    },
+    {
+      "id": "socalco-pool",
+      "aspect": "3:2",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A long narrow swimming pool lined with dark schist along a vineyard terrace in the Douro valley, still water reflecting the hills, rows of vines on both sides, clear late afternoon light."
+    },
+    {
+      "id": "socalco-band",
+      "aspect": "21:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Panoramic view of the Douro river valley with layered schist vineyard terraces, a few low stone guest buildings almost invisible within the terraces, soft evening haze."
+    },
+    {
+      "id": "socalco-plan",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic), drawn in fine black ink lines on warm off-white paper, hatched walls, a few soft grey watercolour washes for planting and water, a small north arrow and a scale bar, no text labels, no lettering. The plan shows eight small rooms in a curved row built into a terrace wall that follows the contour lines, a long thin pool along the terrace, vine rows drawn as dotted lines."
+    },
+    {
+      "id": "tavira-hero",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Wide view of a restored 19th-century market hall on a riverside square in Tavira, Algarve: whitewashed walls with ochre trim, a new roof of shallow terracotta vaults on slender steel beams, palm trees, bright clear morning light."
+    },
+    {
+      "id": "tavira-card",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Looking up at a ceiling of shallow terracotta tile vaults between slender white steel beams inside a market hall, clerestory light washing the curved tiles."
+    },
+    {
+      "id": "tavira-stalls",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Inside a bright market hall: rows of white marble fish counters and timber fruit stalls, crates of oranges and figs, no people, morning light from high windows, terrazzo floor."
+    },
+    {
+      "id": "tavira-arcade",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A whitewashed arcade along the side of a market hall in southern Portugal, deep shadows, a row of round arches, blue-grey stone floor, sun and shade in strong contrast."
+    },
+    {
+      "id": "tavira-hall",
+      "aspect": "3:2",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Wide interior of a long market hall with a ceiling of repeated shallow terracotta vaults, empty marble counters in rows, a tall glazed door at the far end open to the river, quiet early light."
+    },
+    {
+      "id": "tavira-band",
+      "aspect": "21:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Panoramic view of a riverside in Tavira, Portugal: low whitewashed buildings, a market hall with a terracotta roof, an old stone bridge, fishing boats moored on the river, late afternoon light."
+    },
+    {
+      "id": "tavira-plan",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic), drawn in fine black ink lines on warm off-white paper, hatched walls, a few soft grey watercolour washes for planting and water, a small north arrow and a scale bar, no text labels, no lettering. The plan shows a long rectangular hall with rows of counters, an arcade along one long side, a grid of structural columns, the river edge along the bottom."
+    },
+    {
+      "id": "granary-hero",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Wide view of a restored granite granary and farmhouse in the green hills of Minho, northern Portugal: rough granite walls, a new long window cut in the stone, a timber-clad extension, a stone espigueiro beside it, maize fields and oak woods, soft overcast light."
+    },
+    {
+      "id": "granary-card",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A traditional granite espigueiro granary on stone legs beside a farmhouse, a new oak door set into old granite, moss on the stones, ferns, misty light."
+    },
+    {
+      "id": "granary-kitchen",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Interior of a farmhouse kitchen with thick granite walls, a long oak table, a deep window reveal, a new oak staircase, a large stone hearth, warm light from the window."
+    },
+    {
+      "id": "granary-loft",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "An attic room under a new oak roof structure in an old stone farmhouse, exposed rafters, a single bed with wool blankets, a small square window in the granite gable, quiet afternoon light."
+    },
+    {
+      "id": "granary-yard",
+      "aspect": "3:2",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A granite-paved farmyard between an old stone farmhouse and a timber-clad extension, a vine pergola, a stone trough, hydrangeas, soft rain-washed light."
+    },
+    {
+      "id": "granary-band",
+      "aspect": "21:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Panoramic view of green terraced hills in Minho, Portugal, with scattered granite farmhouses, stone granaries and maize fields, low clouds on the hills."
+    },
+    {
+      "id": "granary-plan",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic), drawn in fine black ink lines on warm off-white paper, hatched walls, a few soft grey watercolour washes for planting and water, a small north arrow and a scale bar, no text labels, no lettering. The plan shows a thick-walled old stone farmhouse with a narrow new timber wing attached at a right angle, a paved yard between them, a small granary rectangle on legs nearby."
+    },
+    {
+      "id": "skerry-hero",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Wide view of three small black-stained timber cabins with steep roofs on a low granite skerry island on the Norwegian coast, smooth rocks, calm sea, pale midsummer evening light."
+    },
+    {
+      "id": "skerry-card",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A small black-stained timber cabin with a steep roof and one large window on smooth granite rocks by the sea, a tiny wooden jetty, overcast Nordic light."
+    },
+    {
+      "id": "skerry-interior",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Interior of a small cabin lined in pale pine boards, a bench bed under a large window framing the sea and rocks, a small wood stove, wool blankets, soft cool light."
+    },
+    {
+      "id": "skerry-sauna",
+      "aspect": "4:5",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "A small wood-fired sauna with a large window over the sea, pine benches, steam, warm amber light inside against the blue evening outside."
+    },
+    {
+      "id": "skerry-rocks",
+      "aspect": "3:2",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Smooth pink-grey granite rocks sloping into calm clear sea on the Norwegian coast, a narrow timber boardwalk crossing the rocks to a black cabin, low evening sun."
+    },
+    {
+      "id": "skerry-band",
+      "aspect": "21:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Panoramic view of a scattered archipelago of low granite skerries in the Norwegian sea at midsummer, glassy water, a few tiny dark cabins on one island, pale pink sky."
+    },
+    {
+      "id": "skerry-plan",
+      "aspect": "16:9",
+      "use": "Project page",
+      "provider": "local",
+      "prompt": "Top-down architectural floor plan seen from directly above (orthographic), drawn in fine black ink lines on warm off-white paper, hatched walls, a few soft grey watercolour washes for planting and water, a small north arrow and a scale bar, no text labels, no lettering. The plan shows three small rectangular cabins and a sauna placed on an irregular island outline with rock contours, linked by thin boardwalks, a small jetty into the water."
     }
   ]
 }
