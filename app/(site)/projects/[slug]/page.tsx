@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: Params) {
   const pair = project.gallery.filter((id) => id !== project.hero).slice(0, 2);
 
   return (
-    <article>
+    <article data-reading>
       <div className="px-page">
         <header className="grid-12 items-end gap-y-4 pt-[clamp(48px,6vw,100px)] pb-[clamp(32px,4vw,56px)]">
           <TitleRise text={`${project.title}.`} className="col-span-12 text-[clamp(3.5rem,9.4vw,9.5rem)] leading-[0.86] tracking-[-0.055em] md:col-span-9" />

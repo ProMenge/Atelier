@@ -181,6 +181,8 @@ export function SiteHeader({ counts, previews, onSite }: MenuProps) {
             </button>
           </div>
         </header>
+        {/* Extras #20: reading progress, shown only on pages that mark an article data-reading (CSS only). */}
+        <span className="reading-progress" aria-hidden="true" />
       </div>
 
       <div

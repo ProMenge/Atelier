@@ -602,3 +602,37 @@ html.seen .first-light {
 html.js:not(.seen) {
   --pre-delay: 1000ms;
 }
+
+/* Extras #20 Reading progress: a 2px ink line on the header's bottom edge fills as you read a project
+   or a journal entry. Scroll-driven CSS, no script. When the header hides, its last 2px stay on screen
+   so the line keeps reading. */
+.reading-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  html:has([data-reading]) {
+    .reading-progress {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--color-ink);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    .site-chrome[data-hidden="true"]:not(:focus-within):not([data-open="true"]) {
+      transform: translateY(calc(-100% + 2px));
+    }
+  }
+}
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

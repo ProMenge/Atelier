@@ -20,7 +20,7 @@ export default async function EntryPage({ params }: Params) {
   const entry = await getEntry((await params).slug);
   if (!entry) notFound();
   return (
-    <article className="px-page">
+    <article data-reading className="px-page">
       <header className="grid-12 gap-y-6 pt-[clamp(48px,6vw,100px)] pb-12">
         <p className="col-span-12 text-small text-mute">
           {entry.kind}, {formatMonth(entry.date)}, {entry.minutes} minutes
