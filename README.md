@@ -78,6 +78,8 @@ Twenty effects, each named after something on a building site and each tied to a
 They are mostly CSS: view transitions, scroll-driven animations and `@property`. JavaScript only
 lerps the cursor label and the magnetic buttons.
 
+![Screen recording: the preloader lifts, a project card morphs into the project page, the menu opens and the project index previews each row](docs/readme/motion.gif)
+
 ![Full-screen menu: five numbered links in large type with a preview photo of the hovered project](docs/readme/menu.webp)
 
 | Effect | What it does |
