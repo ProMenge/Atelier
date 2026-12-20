@@ -329,3 +329,12 @@ html.js [data-reveal="left"]:not([data-in]) > img {
   clip-path: inset(0 100% 0 0);
   transform: translateX(-24px);
 }
+
+/* #12 Spec Tally: stage bars fill segment by segment, 80 ms apart. */
+[data-reveal="bar"] > [data-filled] {
+  transform-origin: left;
+  transition: transform 700ms var(--ease-out) calc(var(--i) * 80ms);
+}
+html.js [data-reveal="bar"]:not([data-in]) > [data-filled] {
+  transform: scaleX(0);
+}

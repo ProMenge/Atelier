@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CountUp } from "@/components/CountUp";
 import { Photo } from "@/components/Photo";
-import { associates, partners, services } from "@/lib/content";
+import { TitleRise } from "@/components/TitleRise";
+import { associates, partners, practice, projects, recognition, services } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Studio" };
 
 export default function StudioPage() {
   return (
     <div className="px-page">
-      <h1 className="mt-[clamp(48px,7vw,120px)] mb-[clamp(56px,6vw,96px)] max-w-[12ch] text-[clamp(2.5rem,9.4vw,9.25rem)] leading-[0.88] tracking-[-0.055em]">
-        Eleven people, a few buildings at a time.
-      </h1>
+      <TitleRise
+        text="Eleven people, a few buildings at a time."
+        className="mt-[clamp(48px,7vw,120px)] mb-[clamp(56px,6vw,96px)] max-w-[12ch] text-[clamp(2.5rem,9.4vw,9.25rem)] leading-[0.88] tracking-[-0.055em]"
+      />
 
       <div className="grid-12 items-end gap-y-8">
         <figure className="col-span-12 flex flex-col gap-3 md:col-span-7">
@@ -26,6 +30,19 @@ export default function StudioPage() {
           </p>
         </div>
       </div>
+
+      <section aria-label="The practice in numbers" className="grid-12 gap-y-10 pt-section">
+        {practice.map((item) => (
+          <div key={item.label} className="col-span-6 flex flex-col gap-2.5 border-t border-ink pt-5 md:col-span-3">
+            {item.count ? (
+              <CountUp value={item.value} className="text-[clamp(3.5rem,6vw,6rem)] leading-[0.9] tracking-[-0.05em]" />
+            ) : (
+              <span className="text-[clamp(3.5rem,6vw,6rem)] leading-[0.9] tracking-[-0.05em] tabular-nums">{item.value}</span>
+            )}
+            <span className="text-small text-mute">{item.label}</span>
+          </div>
+        ))}
+      </section>
 
       <section aria-labelledby="people" className="flex flex-col gap-12 pt-section">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-ink pt-6">
@@ -68,6 +85,41 @@ export default function StudioPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="recognition" className="flex flex-col gap-10 pt-section">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="recognition" className="text-headline">
+            Recognition.
+          </h2>
+          <span className="text-small text-mute">Fictional awards and publications.</span>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] border-collapse text-ui">
+            <thead>
+              <tr className="border-b border-ink text-left text-small text-mute">
+                <th scope="col" className="w-[10%] pb-2.5 font-normal">Year</th>
+                <th scope="col" className="w-[40%] pb-2.5 font-normal">Recognition</th>
+                <th scope="col" className="w-[24%] pb-2.5 font-normal">Project</th>
+                <th scope="col" className="pb-2.5 font-normal">Publication</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recognition.map((r) => (
+                <tr key={r.title + r.year} className="border-b border-rule">
+                  <td className="py-4 text-mute tabular-nums">{r.year}</td>
+                  <td className="py-4 pr-4 text-[clamp(1.25rem,1.8vw,1.625rem)] tracking-[-0.015em]">{r.title}</td>
+                  <td className="py-4 pr-4">
+                    <Link href={`/projects/${r.project}`} className="link-survey">
+                      {projects.find((p) => p.slug === r.project)?.title}
+                    </Link>
+                  </td>
+                  <td className="py-4 text-mute">{r.publication}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CorbelHeading } from "@/components/CorbelHeading";
 import { Photo } from "@/components/Photo";
-import { formatMonth } from "@/lib/content";
+import { formatDay, formatMonth, onSite, stages } from "@/lib/content";
 import { getJournal, getProjects, type ProjectView } from "@/lib/data";
 
 export const revalidate = 3600;
@@ -103,6 +103,62 @@ export default async function Home() {
           className="text-[clamp(1.75rem,6.6vw,6.5rem)] leading-[0.95] tracking-[-0.045em]"
         />
       </section>
+
+      <div className="px-page">
+        <section id="on-site" aria-labelledby="on-site-title" className="grid-12 scroll-mt-24 gap-y-8 pt-section">
+          <div className="col-span-12 flex flex-col items-start gap-4 md:col-span-3">
+            <h2 id="on-site-title" className="text-headline">
+              Now on site.
+            </h2>
+            <Link href="/approach" className="link-strong inline-flex min-h-11 items-center text-xl">
+              How we build
+            </Link>
+          </div>
+          <ul className="col-span-12 border-t border-ink md:col-span-9 md:col-start-4">
+            {onSite.map((site, n) => (
+              <li key={site.title} className="grid-12 items-start gap-y-5 border-b border-rule py-8">
+                <Photo
+                  image={site.image}
+                  ratio="3 / 2"
+                  reveal={n % 2 ? "right" : "left"}
+                  sizes="(min-width: 768px) 30vw, 100vw"
+                  className="col-span-12 md:col-span-4"
+                />
+                <div className="col-span-12 flex flex-col gap-6 md:col-span-4">
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-title">{site.title}</span>
+                    <span className="text-small text-mute">
+                      {site.kind}, {site.place} · completion {site.completion}
+                    </span>
+                  </div>
+                  <div role="img" aria-label={`Stage ${site.stage} of 5: ${stages[site.stage - 1].short}`} className="flex flex-col gap-2">
+                    <div data-reveal="bar" className="flex gap-1">
+                      {stages.map((stage, i) =>
+                        i < site.stage ? (
+                          <span key={stage.short} data-filled className="h-1.5 flex-1 bg-ink" style={{ ["--i" as string]: i }} />
+                        ) : (
+                          <span key={stage.short} className="h-1.5 flex-1 bg-rule" />
+                        ),
+                      )}
+                    </div>
+                    <div aria-hidden="true" className="flex gap-1">
+                      {stages.map((stage, i) => (
+                        <span key={stage.short} className={`flex-1 text-micro leading-tight ${i === site.stage - 1 ? "text-ink" : "text-mute"}`}>
+                          {stage.short}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="col-span-12 flex flex-col gap-2 md:col-span-4">
+                  <p className="text-[1.125rem] leading-[1.45]">{site.note}</p>
+                  <span className="text-small text-mute">Last visit: {formatDay(site.lastVisit)}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <div className="px-page">
         <section aria-labelledby="journal" className="grid-12 gap-y-8 pt-section">
