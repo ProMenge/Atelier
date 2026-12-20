@@ -302,3 +302,30 @@
     transition: opacity 180ms 200ms;
   }
 }
+
+/* #17 Titles, letter by letter. */
+.title-letter {
+  animation: title-letter 700ms var(--ease-out) both;
+}
+@keyframes title-letter {
+  from { transform: translateY(110%); }
+}
+
+/* #10 Cantilever: images extend from the edge they hang from, once. Hidden only when JS runs.
+   The clip sits on the image, not the frame, so the observer can still see the frame. */
+[data-reveal] {
+  background-color: transparent !important;
+}
+[data-reveal] > img {
+  transition:
+    clip-path 800ms var(--ease-out),
+    transform 800ms var(--ease-out);
+}
+html.js [data-reveal="right"]:not([data-in]) > img {
+  clip-path: inset(0 0 0 100%);
+  transform: translateX(24px);
+}
+html.js [data-reveal="left"]:not([data-in]) > img {
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-24px);
+}

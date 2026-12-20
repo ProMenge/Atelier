@@ -18,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#fafaf7" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={figtree.variable}>
+    <html lang="en" className={figtree.variable} suppressHydrationWarning>
       <body>
         <a
           href="#main"

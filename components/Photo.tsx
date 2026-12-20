@@ -15,14 +15,17 @@ type Props = {
   className?: string;
   /** Decorative thumbnails pass an empty alt. */
   decorative?: boolean;
+  /** MOTION #10 Cantilever: extend from this edge when it enters the screen. Never on preloaded (LCP) images. */
+  reveal?: "left" | "right";
 };
 
-export function Photo({ image: source, ratio, mdRatio, sizes, preload, contain, className = "", decorative }: Props) {
+export function Photo({ image: source, ratio, mdRatio, sizes, preload, contain, className = "", decorative, reveal }: Props) {
   const image = typeof source === "string" ? img(source) : source;
   return (
     <div
       className={`relative aspect-(--r) overflow-hidden bg-rule md:aspect-(--r-md) ${className}`}
       style={{ ["--r" as string]: ratio, ["--r-md" as string]: mdRatio ?? ratio }}
+      data-reveal={reveal && !preload ? reveal : undefined}
     >
       <Image
         src={image.src}
