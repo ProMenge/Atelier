@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("invalid enquiry keeps what was typed and focuses the first problem", async ({ page }) => {
-  await page.goto("/contact");
+  await page.goto("/contact", { waitUntil: "networkidle" }); // focus handling needs the hydrated form
   await page.getByLabel("Your name").fill("Ana");
   await page.getByLabel("Email").fill("not-an-email");
   await page.getByLabel("About the site and the brief").fill("short");
@@ -12,7 +12,7 @@ test("invalid enquiry keeps what was typed and focuses the first problem", async
 });
 
 test("a valid enquiry gets an answer in the status line", async ({ page }) => {
-  await page.goto("/contact");
+  await page.goto("/contact", { waitUntil: "networkidle" }); // focus handling needs the hydrated form
   await page.getByLabel("Your name").fill("Ana Sousa");
   await page.getByLabel("Email").fill("ana@example.com");
   await page.getByLabel("About the site and the brief").fill("A small house on a slope near Sintra, for a family of four.");

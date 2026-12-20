@@ -22,7 +22,11 @@ test("menu opens, keeps focus in the header and panel, closes with Escape", asyn
 
 test("a menu link navigates and closes the menu", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /menu/i }).click();
+  // Retry the toggle until hydration has wired it up (a click before that does nothing).
+  await expect(async () => {
+    await page.getByRole("button", { name: /menu/i }).click();
+    await expect(page.locator("#site-menu")).toHaveAttribute("data-open", "true", { timeout: 1000 });
+  }).toPass();
   await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: /Studio/ }).click();
   await expect(page).toHaveURL(/\/studio$/);
   await expect(page.locator("#site-menu")).toHaveAttribute("data-open", "false");
