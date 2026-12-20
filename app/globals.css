@@ -636,3 +636,52 @@ html.js:not(.seen) {
     transform: scaleX(1);
   }
 }
+
+/* Extras #21 Horizontal gallery. Default (phones, reduced motion, no scroll timelines): a swipeable row. */
+.hgallery-sticky {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.hgallery-track {
+  display: flex;
+  gap: clamp(12px, 1.6vw, 24px);
+  width: max-content;
+  padding: 0 var(--spacing-page);
+}
+.hgallery-item {
+  height: min(64vw, 70vh);
+  width: auto;
+  scroll-snap-align: center;
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    /* As tall as the sideways travel plus one screen, so the band moves at the page's own speed. */
+    .hgallery {
+      height: max(100vh, calc(100vh + var(--sum) * 72vh + (var(--count) - 1) * 24px + 2 * var(--spacing-page) - 100vw));
+      view-timeline: --hgallery block;
+    }
+    .hgallery-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .hgallery-track {
+      animation: hgallery linear both;
+      animation-timeline: --hgallery;
+      animation-range: contain 0% contain 100%;
+    }
+    .hgallery-item {
+      height: 72vh;
+    }
+  }
+}
+@keyframes hgallery {
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}

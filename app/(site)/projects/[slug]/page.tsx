@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { TitleRise } from "@/components/TitleRise";
 import { CountUp } from "@/components/CountUp";
+import { HorizontalGallery } from "@/components/HorizontalGallery";
 import { Photo } from "@/components/Photo";
 import { getNextProject, getProject, getProjects } from "@/lib/data";
 
@@ -36,6 +37,7 @@ export default async function ProjectPage({ params }: Params) {
   ];
   const [first, ...rest] = project.story;
   const pair = project.gallery.filter((id) => id !== project.hero).slice(0, 2);
+  const shown = new Set([project.hero.src, ...pair.map((im) => im.src)]);
 
   return (
     <article data-reading>
@@ -88,7 +90,6 @@ export default async function ProjectPage({ params }: Params) {
             {rest.map((s) => (
               <Story key={s.heading} {...s} />
             ))}
-            {project.gallery[2] && <Photo reveal="left" image={project.gallery[2]} ratio="3 / 2" sizes="(min-width: 768px) 56vw, 100vw" />}
             {project.plan && (
               <figure className="flex flex-col gap-3">
                 <Photo image={project.plan} ratio="16 / 9" sizes="(min-width: 768px) 56vw, 100vw" contain className="border border-rule" />
@@ -99,7 +100,14 @@ export default async function ProjectPage({ params }: Params) {
         </div>
 
       </div>
-      {project.band && <Photo reveal="right" image={project.band} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" />}
+      {/* Photographs not shown above (cover, the wide frame, the band) travel sideways at the end. */}
+      <HorizontalGallery
+        label={`${project.title}: more photographs`}
+        images={[project.cover, project.gallery[2], project.band].filter(
+          (im, i, all): im is NonNullable<typeof im> =>
+            !!im && !shown.has(im.src) && all.findIndex((o) => o?.src === im.src) === i,
+        )}
+      />
       <div className="px-page">
         <div className="grid-12 gap-y-3 py-[clamp(48px,5vw,80px)] text-[0.9375rem] text-mute">
           <span className="col-span-12 md:col-span-4">Credits</span>
