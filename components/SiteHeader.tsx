@@ -2,119 +2,254 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useRef, useState } from "react";
+import { Photo } from "@/components/Photo";
+import { getLenis } from "@/lib/lenis";
+import type { Img } from "@/lib/images";
 
-const nav = [
+type Key = "projects" | "studio" | "approach" | "journal" | "contact";
+type Item = { key: Key; href: string; label: string; count?: number; caption: string };
+
+export type MenuProps = {
+  counts: { projects: number; journal: number };
+  previews: Record<Key, Img>;
+  onSite: string;
+};
+
+const inline = [
   { href: "/projects", label: "Projects" },
   { href: "/studio", label: "Studio" },
+  { href: "/approach", label: "Approach" },
   { href: "/journal", label: "Journal" },
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader() {
+/** MOTION #1 Compact Lintel: the header slides away on the way down and returns on any scroll up. */
+function useHeaderHide(ref: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let anchor = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const el = ref.current;
+      if (!el) return;
+      const y = window.scrollY;
+      if (y < 120) {
+        el.dataset.hidden = "false";
+        anchor = y;
+      } else if (y > anchor + 8) {
+        el.dataset.hidden = "true";
+        anchor = y;
+      } else if (y < anchor - 8) {
+        el.dataset.hidden = "false";
+        anchor = y;
+      } else if (el.dataset.hidden === "true" ? y < anchor : y > anchor) {
+        anchor = y; // keep the anchor at the turning point
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [ref]);
+}
+
+export function SiteHeader({ counts, previews, onSite }: MenuProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLButtonElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const [instant, setInstant] = useState(false);
+  const [mounted, setMounted] = useState(false); // preview photos load on first intent, never on page load
+  const [active, setActive] = useState<Key>("projects");
+  const [previous, setPrevious] = useState<Key | null>(null);
+  const chromeRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const inlineRef = useRef<HTMLElement>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
 
-  // Close on navigation; trap Escape; return focus to the Menu button.
-  useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    if (!open) return;
-    closeRef.current?.focus();
-    document.documentElement.style.overflow = "hidden";
-    // Everything except the sheet becomes inert, so Tab stays inside the dialog.
-    const wrap = wrapRef.current;
-    const outside = [
-      ...Array.from(document.body.children).filter((el) => el !== wrap),
-      headerRef.current,
-    ].filter(Boolean) as HTMLElement[];
-    outside.forEach((el) => (el.inert = true));
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.documentElement.style.overflow = "";
-      outside.forEach((el) => (el.inert = false));
-      window.removeEventListener("keydown", onKey);
-      menuRef.current?.focus();
-    };
-  }, [open]);
+  useHeaderHide(chromeRef);
+
+  const items: Item[] = [
+    { key: "projects", href: "/projects", label: "Projects", count: counts.projects, caption: "Casa Talude, Sintra" },
+    { key: "studio", href: "/studio", label: "Studio", caption: "The studio by the Tagus" },
+    { key: "approach", href: "/approach", label: "Approach", caption: "Models before renders" },
+    { key: "journal", href: "/journal", label: "Journal", count: counts.journal, caption: "Lime samples on the bench" },
+    { key: "contact", href: "/contact", label: "Contact", caption: "Rua das Janelas 00, Lisbon" },
+  ];
 
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  return (
-    <div ref={wrapRef} className="px-page">
-      <header ref={headerRef} className="flex items-center justify-between gap-4 border-b border-rule py-2.5 text-ui">
-        <Link href="/" className="inline-flex min-h-11 items-center font-medium no-underline">
-          Corbel &amp; Ash
-        </Link>
-        <nav aria-label="Main" className="hidden gap-x-8 md:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isCurrent(item.href) ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center ${isCurrent(item.href) ? "underline underline-offset-[6px]" : "no-underline"}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <button
-          ref={menuRef}
-          type="button"
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={() => setOpen(true)}
-          className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-[6px] md:hidden"
-        >
-          Menu
-        </button>
-      </header>
+  const show = useCallback(
+    (key: Key) => {
+      if (key === active) return;
+      setPrevious(active);
+      setActive(key);
+    },
+    [active],
+  );
 
-      {open && (
-        <div
-          id="site-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu"
-          className="fixed inset-0 z-50 flex flex-col gap-8 overflow-y-auto bg-paper px-page pt-2.5 pb-7"
-        >
-          <div className="flex items-center justify-between text-ui">
-            <span className="inline-flex min-h-11 items-center font-medium">Corbel &amp; Ash</span>
+  // Close whenever the route changes (Back/Forward included).
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    const chrome = chromeRef.current;
+    if (chrome) chrome.dataset.open = String(open);
+    if (!open) return;
+    if (chrome) {
+      chrome.dataset.hidden = "false";
+      panelRef.current?.style.setProperty("--chrome-h", `${Math.round(chrome.getBoundingClientRect().bottom)}px`);
+    }
+    document.documentElement.style.overflow = "hidden";
+    getLenis()?.stop();
+    const outside = [document.getElementById("main"), document.querySelector("body > footer, #site-footer"), inlineRef.current].filter(
+      Boolean,
+    ) as HTMLElement[];
+    outside.forEach((el) => (el.inert = true));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      getLenis()?.start();
+      outside.forEach((el) => (el.inert = false));
+      window.removeEventListener("keydown", onKey);
+      if (panelRef.current?.contains(document.activeElement)) toggleRef.current?.focus();
+    };
+  }, [open]);
+
+  return (
+    <>
+      <div ref={chromeRef} className="site-chrome sticky top-0 z-40 bg-paper px-page" data-hidden="false" data-open="false">
+        <header className="flex items-center justify-between gap-4 border-b border-rule py-2.5 text-ui" style={{ viewTransitionName: "site-header" }}>
+          <Link href="/" className="link-survey inline-flex min-h-11 items-center font-medium no-underline">
+            Corbel &amp; Ash
+          </Link>
+          <div className="flex items-center gap-10">
+            <nav ref={inlineRef} aria-label="Main" className="menu-inline hidden gap-x-8 lg:flex">
+              {inline.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                  className={`link-survey inline-flex min-h-11 items-center no-underline ${isCurrent(item.href) ? "is-current" : ""}`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
             <button
-              ref={closeRef}
+              ref={toggleRef}
               type="button"
-              onClick={() => setOpen(false)}
-              className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-[6px]"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={open ? "Close" : "Menu"}
+              onPointerEnter={() => setMounted(true)}
+              onFocus={() => setMounted(true)}
+              onClick={(e) => {
+                setMounted(true);
+                setInstant(e.detail === 0);
+                setOpen((o) => !o);
+              }}
+              className="menu-toggle inline-flex min-h-11 min-w-13 cursor-pointer items-center"
             >
-              Close
+              <span className="roll">
+                <span aria-hidden="true">Menu</span>
+                <span aria-hidden="true">Close</span>
+              </span>
             </button>
           </div>
-          {/* MOTION #11 Storeys: links rise one floor at a time. */}
-          <nav aria-label="Main" className="flex flex-col border-t border-ink">
-            {nav.map((item, i) => (
+        </header>
+      </div>
+
+      <div
+        ref={panelRef}
+        id="site-menu"
+        className="menu-panel fixed inset-0 z-30 overflow-y-auto bg-paper px-page pt-[calc(var(--chrome-h,6.5rem))] pb-7"
+        data-open={open}
+        data-instant={instant}
+        data-lenis-prevent
+      >
+        <div className="grid-12 min-h-full content-between gap-y-10">
+          <nav aria-label="Menu" className="menu-links col-span-12 mt-6 border-t border-ink lg:col-span-7">
+            {items.map((item, i) => (
               <Link
-                key={item.href}
+                key={item.key}
                 href={item.href}
+                transitionTypes={["from-menu"]}
                 aria-current={isCurrent(item.href) ? "page" : undefined}
-                className="flex min-h-19 animate-storey items-center border-b border-rule text-[3rem] tracking-[-0.04em] no-underline"
-                style={{ animationDelay: `${i * 40}ms` }}
+                onPointerEnter={() => {
+                  window.clearTimeout(hoverTimer.current);
+                  hoverTimer.current = window.setTimeout(() => show(item.key), 60);
+                }}
+                onFocus={() => show(item.key)}
+                onNavigate={() => startTransition(() => setOpen(false))}
+                onClick={(e) => {
+                  if (isCurrent(item.href) && pathname === item.href) {
+                    e.preventDefault();
+                    setOpen(false);
+                  }
+                }}
+                className="block border-b border-rule no-underline"
+                style={{ ["--i" as string]: i }}
               >
-                {item.label}
+                <span className="block overflow-hidden pt-1.5 pb-[0.06em]">
+                  <span className="menu-line flex items-baseline gap-5 lg:gap-7">
+                    <span className="w-7 shrink-0 text-small text-mute">{String(i + 1).padStart(2, "0")}</span>
+                    <span className={`text-[clamp(3rem,6vw,5.5rem)] leading-[0.95] tracking-[-0.05em] ${isCurrent(item.href) ? "underline decoration-2 underline-offset-[0.12em]" : ""}`}>
+                      {item.label}
+                      {item.count ? <sup className="ml-1.5 align-top text-base tracking-normal">{item.count}</sup> : null}
+                    </span>
+                  </span>
+                </span>
               </Link>
             ))}
           </nav>
-          <p className="mt-auto flex flex-col items-start text-small text-mute">
-            Rua das Janelas 00, Lisbon
-            <a href="mailto:studio@corbelash.example" className="inline-flex min-h-11 items-center text-ink">
-              studio@corbelash.example
-            </a>
-          </p>
+
+          <div aria-hidden="true" className="menu-preview col-span-3 col-start-10 mt-6 hidden flex-col gap-2.5 lg:flex">
+            <div className="menu-plate relative aspect-[4/5] overflow-hidden bg-rule">
+              {mounted &&
+                items.map((item) => (
+                  <div
+                    key={item.key}
+                    className="menu-layer absolute inset-0"
+                    data-state={item.key === active ? "active" : item.key === previous ? "previous" : "idle"}
+                  >
+                    <Photo image={previews[item.key]} ratio="4 / 5" sizes="(min-width: 1024px) 24vw, 0px" decorative />
+                  </div>
+                ))}
+            </div>
+            <p className="text-small text-mute">{items.find((i) => i.key === active)?.caption}</p>
+          </div>
+
+          <div className="menu-band col-span-12 grid-12 gap-y-4 border-t border-rule pt-5 text-base">
+            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+              <span className="block text-small text-mute">Write</span>
+              <a href="mailto:studio@corbelash.example" className="inline-flex min-h-11 items-center">
+                studio@corbelash.example
+              </a>
+            </div>
+            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+              <span className="block text-small text-mute">Visit</span>
+              <span className="inline-flex min-h-11 items-center">Rua das Janelas 00, Lisbon</span>
+            </div>
+            <div className="col-span-12 hidden lg:col-span-3 lg:block">
+              <span className="block text-small text-mute">Now on site</span>
+              <Link href="/#on-site" transitionTypes={["from-menu"]} onNavigate={() => startTransition(() => setOpen(false))} className="inline-flex min-h-11 items-center">
+                {onSite}
+              </Link>
+            </div>
+            <p className="col-span-12 hidden self-center text-small text-mute lg:col-span-3 lg:block">
+              Fictional studio. Sample data. Images are AI-generated.
+            </p>
+          </div>
         </div>
-      )}
-    </div>
+      </div>
+    </>
   );
 }

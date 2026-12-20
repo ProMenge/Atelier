@@ -115,3 +115,190 @@
     animation: none !important;
   }
 }
+
+/* ---------------------------------------------------------------- v4 motion (docs/MOTION.md) */
+
+/* #1 Compact Lintel: the sticky header hides on the way down, returns on any scroll up or focus. */
+.site-chrome {
+  transition: transform 300ms var(--ease-out);
+}
+.site-chrome[data-hidden="true"]:not(:focus-within):not([data-open="true"]) {
+  transform: translateY(-100%);
+  transition: transform 400ms var(--ease-inout);
+}
+
+/* #3 Toggle roll: two stacked words in a one-line window. */
+.roll {
+  display: inline-block;
+  height: 1.4em;
+  overflow: hidden;
+  line-height: 1.4em;
+}
+.roll > span {
+  display: block;
+  transition: transform 300ms var(--ease-out);
+}
+[aria-expanded="true"] > .roll > span,
+.roll-hover:hover > .roll > span,
+.roll-hover:focus-visible > .roll > span {
+  transform: translateY(-100%);
+}
+
+/* #2 Elevation: the panel unrolls like a section cut, an ink line riding its edge. */
+.menu-inline {
+  transition: opacity 200ms var(--ease-out) 120ms;
+}
+.site-chrome[data-open="true"] .menu-inline {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+.menu-panel {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 320ms var(--ease-inout),
+    visibility 0s linear 320ms;
+}
+.menu-panel[data-open="true"] {
+  clip-path: inset(0);
+  visibility: visible;
+  transition:
+    clip-path 560ms var(--ease-inout),
+    visibility 0s;
+}
+.menu-panel[data-open="true"]::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+  animation: menu-ink 560ms var(--ease-inout);
+}
+@keyframes menu-ink {
+  from { transform: translateY(0); opacity: 1; }
+  86% { opacity: 1; }
+  to { transform: translateY(100vh); opacity: 0; }
+}
+/* #4 Storeys: links rise out of their line, 60 ms apart; leaving never waits. */
+.menu-line {
+  transform: translateY(105%);
+  opacity: 0;
+  transition:
+    transform 160ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+.menu-panel[data-open="true"] .menu-line {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 560ms var(--ease-out) calc(140ms + var(--i) * 60ms),
+    opacity 300ms var(--ease-out) calc(140ms + var(--i) * 60ms);
+}
+@media (max-width: 1023px) {
+  .menu-panel[data-open="true"] .menu-line {
+    transition-duration: 420ms;
+    transition-delay: calc(100ms + var(--i) * 40ms);
+  }
+}
+.menu-links a {
+  transition: color 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-links:hover a:not(:hover) {
+    color: var(--color-mute);
+  }
+}
+.menu-links:focus-within a:not(:focus-visible):not(:hover) {
+  color: var(--color-mute);
+}
+.menu-links a:hover {
+  color: var(--color-ink);
+}
+.menu-preview,
+.menu-band {
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+.menu-band {
+  transform: translateY(12px);
+}
+.menu-panel[data-open="true"] .menu-band {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 360ms var(--ease-out) 320ms,
+    transform 360ms var(--ease-out) 320ms;
+}
+.menu-panel[data-open="true"] .menu-preview {
+  opacity: 1;
+  transition: opacity 0ms;
+}
+/* Cantilever for the preview plate. */
+.menu-plate {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 160ms var(--ease-out);
+}
+.menu-panel[data-open="true"] .menu-plate {
+  clip-path: inset(0);
+  transition: clip-path 640ms var(--ease-out) 200ms;
+}
+.menu-panel[data-instant="true"] .menu-line,
+.menu-panel[data-instant="true"] .menu-band,
+.menu-panel[data-instant="true"] .menu-plate {
+  transition-delay: 0ms !important;
+}
+/* #5 Preview wipe: the new photo rises over the last one. */
+.menu-layer {
+  clip-path: inset(100% 0 0 0);
+  z-index: 0;
+}
+.menu-layer[data-state="previous"] {
+  clip-path: inset(0);
+  z-index: 1;
+}
+.menu-layer[data-state="active"] {
+  clip-path: inset(0);
+  z-index: 2;
+  transition: clip-path 450ms var(--ease-out);
+}
+
+/* #9 Survey Line: a dimension line with end ticks draws under the link. */
+@utility link-survey {
+  position: relative;
+  text-decoration: none;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.45em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms var(--ease-out);
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(0.45em - 3px);
+    height: 7px;
+    border-inline: 1px solid currentColor;
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+  &:hover::after,
+  &:focus-visible::after,
+  &.is-current::after {
+    transform: scaleX(1);
+  }
+  &:hover::before,
+  &:focus-visible::before {
+    opacity: 1;
+    transition: opacity 180ms 200ms;
+  }
+}

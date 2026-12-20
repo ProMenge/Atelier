@@ -1,19 +1,29 @@
 import { expect, test } from "@playwright/test";
 
-test("phone menu opens, keeps focus inside and closes with Escape", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "phone only");
+test("menu opens, keeps focus in the header and panel, closes with Escape", async ({ page }) => {
   await page.goto("/");
   const toggle = page.getByRole("button", { name: /menu/i });
   await toggle.click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
+  const panel = page.locator("#site-menu");
+  await expect(panel).toHaveAttribute("data-open", "true");
+  await expect(page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: /Approach/ })).toBeVisible();
+  expect(await page.evaluate(() => (document.getElementById("main") as HTMLElement).inert)).toBe(true);
   for (let i = 0; i < 12; i++) await page.keyboard.press("Tab");
   const inside = await page.evaluate(() => {
     const el = document.activeElement;
-    return !!el && !!(el.closest("[role=dialog]") || el.closest("header"));
+    return !!el && !!(el.closest("#site-menu") || el.closest("header"));
   });
   expect(inside).toBe(true);
   await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-  await expect(toggle).toBeFocused();
+  await expect(panel).toHaveAttribute("data-open", "false");
+  await expect(panel).toBeHidden();
+  expect(await page.evaluate(() => (document.getElementById("main") as HTMLElement).inert)).toBe(false);
+});
+
+test("a menu link navigates and closes the menu", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /menu/i }).click();
+  await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: /Studio/ }).click();
+  await expect(page).toHaveURL(/\/studio$/);
+  await expect(page.locator("#site-menu")).toHaveAttribute("data-open", "false");
 });

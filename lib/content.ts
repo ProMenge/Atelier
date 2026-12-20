@@ -291,3 +291,83 @@ export const studio = {
 
 export const formatMonth = (iso: string, style: "short" | "long" = "long") =>
   new Date(iso).toLocaleDateString(style === "short" ? "en-US" : "en-GB", { month: style, year: "numeric", timeZone: "UTC" });
+
+/** The five stages every project goes through (the Approach page). */
+export const stages = [
+  {
+    title: "Walk the ground.",
+    short: "Walk the ground",
+    body: "Before we draw, we spend a day on the site with the client: where the sun lands, where water runs, what the neighbours see. We leave with a survey, a sketchbook and a bag of soil.",
+    image: "talude-hero",
+  },
+  {
+    title: "Model before render.",
+    short: "Model",
+    body: "The first proposal is a basswood model at 1:200, cheap enough to cut into. Clients move blocks with their own hands; renders come later, if at all.",
+    image: "journal-model",
+  },
+  {
+    title: "Choose three materials.",
+    short: "Materials",
+    body: "Each building gets three or four materials, chosen for the place and for how they age. We test them on sample panels left to the weather for a full season.",
+    image: "journal-lime",
+  },
+  {
+    title: "Draw every joint.",
+    short: "Joints",
+    body: "Where two materials meet, we draw it at 1:5 before anyone orders anything. Most of a building's life is decided at its joints.",
+    image: "talude-plan",
+  },
+  {
+    title: "Stay on site.",
+    short: "On site",
+    body: "A partner visits every week until handover, and once a year for five years after. What we learn goes into the next building.",
+    image: "talude-stair",
+  },
+] as const satisfies readonly { title: string; short: string; body: string; image: ImageId }[];
+
+/** Buildings under construction (home "Now on site"). Sample data. */
+export type OnSite = { title: string; kind: string; place: string; completion: number; stage: 1 | 2 | 3 | 4 | 5; note: string; lastVisit: string; image: ImageId };
+export const onSite: OnSite[] = [
+  {
+    title: "Cork House",
+    kind: "House",
+    place: "Alentejo, Portugal",
+    completion: 2027,
+    stage: 4,
+    note: "Cork-block walls at first floor. The roof timbers arrive in January.",
+    lastVisit: "2026-12-12",
+    image: "cork-house-site",
+  },
+  {
+    title: "Tide School",
+    kind: "Public building",
+    place: "Porto, Portugal",
+    completion: 2027,
+    stage: 1,
+    note: "Groundworks. Foundations are being set out above the winter tide line.",
+    lastVisit: "2026-12-09",
+    image: "tide-school-site",
+  },
+];
+
+/** Studio numbers strip. Years never count up; the rest do. */
+export const practice = [
+  { value: 15, label: "years, since 2011", count: false },
+  { value: 11, label: "people at the long table", count: true },
+  { value: 38, label: "buildings completed", count: true },
+  { value: 6, label: "countries", count: true },
+];
+
+/** Fictional awards and publications. */
+export const recognition = [
+  { year: 2026, title: "Timber Building Prize, shortlist", project: "ferry-hall-library", publication: "Nordic Wood Review" },
+  { year: 2025, title: "Small Public Building of the Year", project: "ferry-hall-library", publication: "Atlantic Architecture" },
+  { year: 2024, title: "House of the Year, Iberia", project: "casa-talude", publication: "Casa & Terra" },
+  { year: 2024, title: "Featured monograph", project: "casa-talude", publication: "Quarterly of Building, no. 41" },
+  { year: 2023, title: "Restoration Award, commendation", project: "quarry-baths", publication: "Stone & Lime Journal" },
+  { year: 2021, title: "Temporary Structures Prize", project: "larch-pavilion", publication: "Pavilion Review" },
+];
+
+export const formatDay = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
