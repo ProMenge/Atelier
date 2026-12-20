@@ -34,7 +34,7 @@ Images — captions sit under images, never on them. Alt text describes the cont
 
 ## 4. Components (v3)
 - Concept bar: Stone background, 13 px Ink text, on every page.
-- Header: wordmark left, four text links right, Stone hairline below. Below 768 px: wordmark + "Menu" text button opening a full-screen Paper sheet with 48 px links (motion "Storeys").
+- Header: wordmark left; from 1024 px five text links (Projects, Studio, Approach, Journal, Contact) and a "Menu" toggle right; Stone hairline below. It hides on scroll down and returns on scroll up. "Menu" opens a full-screen Paper panel (Elevation) with five numbered links, a preview photo on desktop and a bottom band (write, visit, now on site, fiction note).
 - Footer on every page: "Start a conversation" link, studio address, contact; then the studio coordinates (38°42′ N, 9°09′ W) set large, with the fiction note. No giant wordmark.
 - Project page: full-width title + project number (01/12 in Mute), full-width hero image, then a pinned project sheet (hairline rows, 14/18 px) in columns 1–4 and the story in 6–12. Ends with a Paper "Next project" band containing "All projects".
 - Work list: rows on the 12-column grid; hover turns the row Stone (not Ink).
@@ -45,7 +45,7 @@ Images — captions sit under images, never on them. Alt text describes the cont
 `:focus-visible` 2 px Ink outline, offset 4 px (Paper outline on Ink). Every link, filter and button ≥ 44 px tall. Text contrast ≥ 4.5:1. Reduced motion: all motion off, final states shown.
 
 ## 6. Motion
-See `docs/MOTION.md` (12 named animations; approved on the canvas board "07 — Motion").
+See `docs/MOTION.md` (14 effects plus 6 extras, as built; canvas boards "v4" and "06 — Extras"). The preloader and cursor we first ruled out came back on the owner's request in our own form: an ink sheet that says the studio is fictional, and a small north-arrow cursor.
 
 ## 7. Banned defaults
 - Card kits with rounded corners, shadows, gradient washes; centered hero + three-card row; staggered card rows.
