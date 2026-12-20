@@ -11,7 +11,9 @@ import { createClient } from "@/lib/supabase/server";
 
 export type FormState = { error?: string; fields?: Record<string, string>; attempt: number };
 
-const uuid = z.uuid();
+// z.guid(), not z.uuid(): seeded media ids are md5 hashes cast to uuid, valid for Postgres but not
+// RFC 9562 version/variant, which z.uuid() enforces since zod 4.
+const uuid = z.guid();
 const optionalUuid = z.union([z.literal("").transform(() => null), uuid]);
 const slug = z
   .string()

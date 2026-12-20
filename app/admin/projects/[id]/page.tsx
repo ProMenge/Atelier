@@ -11,7 +11,7 @@ import { ProjectForm, type ProjectRow } from "../ProjectForm";
 export const metadata: Metadata = { title: "Edit project" };
 
 export default async function EditProject({ params }: { params: Promise<{ id: string }> }) {
-  const id = z.uuid().safeParse((await params).id);
+  const id = z.guid().safeParse((await params).id);
   if (!id.success) notFound();
   const supabase = await db();
   const [{ data: project }, library] = await Promise.all([
