@@ -67,7 +67,7 @@ export function EnquiryForm({ siteKey }: { siteKey: string }) {
           <Turnstile siteKey={siteKey} resetKey={state.attempt} />
           <p className="text-small text-mute">Protected by Cloudflare Turnstile. We only use your details to reply.</p>
         </div>
-        <button type="submit" disabled={pending} className="inline-flex min-h-14 cursor-pointer items-center bg-ink px-9 text-lg text-paper disabled:opacity-60">
+        <button type="submit" disabled={pending} data-magnetic className="inline-flex min-h-14 items-center bg-ink px-9 text-lg text-paper disabled:opacity-60">
           {pending ? "Sending…" : "Send enquiry"}
         </button>
       </div>

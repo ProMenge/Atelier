@@ -62,7 +62,7 @@ export default function ApproachPage() {
           <p>Two hours at the long table, around a model of your site.</p>
           <p>A partner, the architect who would lead the project, and you.</p>
           <p>No fee and no drawings yet: only whether we are right for each other.</p>
-          <Link href="/contact" className="link-strong inline-flex min-h-11 items-center self-start text-[1.375rem]">
+          <Link href="/contact" data-magnetic className="link-strong inline-flex min-h-11 items-center self-start text-[1.375rem]">
             Start a conversation
           </Link>
         </div>

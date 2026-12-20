@@ -14,7 +14,7 @@ export function FooterCta({ email }: { email: string }) {
       </a>
     </p>
   ) : (
-    <Link href="/contact" className="link-strong col-span-12 inline-flex min-h-11 items-center self-start justify-self-start text-title underline-offset-8 md:col-span-12 lg:col-span-6">
+    <Link href="/contact" data-magnetic className="link-strong col-span-12 inline-flex min-h-11 items-center self-start justify-self-start text-title underline-offset-8 md:col-span-12 lg:col-span-6">
       Start a conversation
     </Link>
   );
