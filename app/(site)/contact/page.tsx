@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TitleRise } from "@/components/TitleRise";
 import { studio } from "@/lib/content";
 import { EnquiryForm } from "./EnquiryForm";
 
@@ -7,9 +8,10 @@ export const metadata: Metadata = { title: "Contact" };
 export default function ContactPage() {
   return (
     <div className="px-page">
-      <h1 className="mt-[clamp(48px,7vw,120px)] mb-[clamp(56px,6vw,96px)] max-w-[14ch] text-[clamp(2.5rem,8.4vw,8.25rem)] leading-[0.88] tracking-[-0.055em]">
-        Tell us about the ground you want to build on.
-      </h1>
+      <TitleRise
+        text="Tell us about the ground you want to build on."
+        className="mt-[clamp(48px,7vw,120px)] mb-[clamp(56px,6vw,96px)] max-w-[14ch] text-[clamp(2.5rem,8.4vw,8.25rem)] leading-[0.88] tracking-[-0.055em]"
+      />
       <div className="grid-12 items-start gap-y-18 border-t border-ink pt-8">
         <div className="col-span-12 flex flex-col gap-8 md:col-span-4">
           <p className="text-lg text-mute">

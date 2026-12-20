@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TitleRise } from "@/components/TitleRise";
 import { Photo } from "@/components/Photo";
 import { formatMonth } from "@/lib/content";
 import { getEntry, getJournal } from "@/lib/data";
@@ -24,7 +25,7 @@ export default async function EntryPage({ params }: Params) {
         <p className="col-span-12 text-small text-mute">
           {entry.kind}, {formatMonth(entry.date)}, {entry.minutes} minutes
         </p>
-        <h1 className="col-span-12 text-[clamp(2.75rem,7vw,7rem)] leading-[0.9] tracking-[-0.05em] md:col-span-10">{entry.title}</h1>
+        <TitleRise text={entry.title} className="col-span-12 text-[clamp(2.75rem,7vw,7rem)] leading-[0.9] tracking-[-0.05em] md:col-span-10" />
       </header>
       <Photo image={entry.image} ratio="3 / 2" mdRatio="21 / 9" sizes="100vw" preload />
       <div className="grid-12 gap-y-8 pt-[clamp(56px,6vw,96px)]">

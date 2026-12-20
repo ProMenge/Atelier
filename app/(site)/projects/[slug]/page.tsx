@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
+import { TitleRise } from "@/components/TitleRise";
 import { Photo } from "@/components/Photo";
 import { getNextProject, getProject, getProjects } from "@/lib/data";
 
@@ -39,9 +40,7 @@ export default async function ProjectPage({ params }: Params) {
     <article>
       <div className="px-page">
         <header className="grid-12 items-end gap-y-4 pt-[clamp(48px,6vw,100px)] pb-[clamp(32px,4vw,56px)]">
-          <h1 className="col-span-12 text-[clamp(3.5rem,9.4vw,9.5rem)] leading-[0.86] tracking-[-0.055em] md:col-span-9">
-            {project.title}.
-          </h1>
+          <TitleRise text={`${project.title}.`} className="col-span-12 text-[clamp(3.5rem,9.4vw,9.5rem)] leading-[0.86] tracking-[-0.055em] md:col-span-9" />
           <p className="col-span-12 text-[clamp(2.5rem,5.6vw,5.5rem)] leading-[0.86] tracking-[-0.05em] text-mute md:col-span-3 md:text-right">
             {pad(project.number)}
             <span className="text-[0.4em] tracking-normal">/{pad(projects.length)}</span>
@@ -69,14 +68,14 @@ export default async function ProjectPage({ params }: Params) {
             <Story {...first} />
             {pair.length === 2 && (
               <div className="flex flex-wrap items-end gap-6">
-                <Photo image={pair[0]} ratio="4 / 5" sizes="(min-width: 768px) 32vw, 100vw" className="min-w-[240px] flex-[3_1_260px]" />
-                <Photo image={pair[1]} ratio="4 / 5" sizes="(min-width: 768px) 22vw, 100vw" className="min-w-[200px] flex-[2_1_200px]" />
+                <Photo reveal="left" image={pair[0]} ratio="4 / 5" sizes="(min-width: 768px) 32vw, 100vw" className="min-w-[240px] flex-[3_1_260px]" />
+                <Photo reveal="right" image={pair[1]} ratio="4 / 5" sizes="(min-width: 768px) 22vw, 100vw" className="min-w-[200px] flex-[2_1_200px]" />
               </div>
             )}
             {rest.map((s) => (
               <Story key={s.heading} {...s} />
             ))}
-            {project.gallery[2] && <Photo image={project.gallery[2]} ratio="3 / 2" sizes="(min-width: 768px) 56vw, 100vw" />}
+            {project.gallery[2] && <Photo reveal="left" image={project.gallery[2]} ratio="3 / 2" sizes="(min-width: 768px) 56vw, 100vw" />}
             {project.plan && (
               <figure className="flex flex-col gap-3">
                 <Photo image={project.plan} ratio="16 / 9" sizes="(min-width: 768px) 56vw, 100vw" contain className="border border-rule" />
@@ -87,7 +86,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
 
       </div>
-      {project.band && <Photo image={project.band} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" />}
+      {project.band && <Photo reveal="right" image={project.band} ratio="4 / 3" mdRatio="21 / 9" sizes="100vw" />}
       <div className="px-page">
         <div className="grid-12 gap-y-3 py-[clamp(48px,5vw,80px)] text-[0.9375rem] text-mute">
           <span className="col-span-12 md:col-span-4">Credits</span>

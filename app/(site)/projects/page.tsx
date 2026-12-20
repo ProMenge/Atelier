@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { TitleRise } from "@/components/TitleRise";
 import { Photo } from "@/components/Photo";
 import { typeLabel, type ProjectType } from "@/lib/content";
 import { getProjects, type ProjectView as Project } from "@/lib/data";
@@ -51,9 +52,9 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="px-page">
-      <h1 className="mt-[clamp(48px,6vw,100px)] mb-10 text-display">
-        Projects<sup className="ml-[0.1em] align-top text-[0.16em] tracking-normal">{shown.length}</sup>
-      </h1>
+      <TitleRise text="Projects" className="mt-[clamp(48px,6vw,100px)] mb-10 text-display">
+        <sup className="ml-[0.1em] align-top text-[0.16em] tracking-normal">{shown.length}</sup>
+      </TitleRise>
 
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-2 border-y border-ink py-2">
         <div role="group" aria-label="Filter by type" className="flex flex-wrap gap-x-7 text-[clamp(1.25rem,1.8vw,1.625rem)] tracking-[-0.015em]">
@@ -89,7 +90,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             <li key={p.slug} className="border-b border-rule">
               <Link
                 href={`/projects/${p.slug}`}
-                className="grid-12 items-baseline gap-y-1 px-0 py-5 no-underline transition-[background-color,padding] duration-200 hover:bg-stone hover:px-4 hover:text-ink"
+                className="row-survey grid-12 items-baseline gap-y-1 py-5 no-underline hover:text-ink"
               >
                 <span className="col-span-12 text-[clamp(1.5rem,2.4vw,2.25rem)] tracking-[-0.025em] md:col-span-6">{p.title}</span>
                 <span className="col-span-4 text-[0.9375rem] text-mute md:col-span-2">{p.place}</span>

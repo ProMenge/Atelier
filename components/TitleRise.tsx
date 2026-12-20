@@ -1,11 +1,11 @@
-import type { ElementType } from "react";
+import type { ElementType, ReactNode } from "react";
 
 // MOTION #17 (Extras): page titles rise one letter at a time out of their mask.
 // 24 ms between letters, capped so the whole title lands in under 700 ms.
 // Screen readers get the plain title once; the letters are hidden from them.
-type Props = { text: string; as?: ElementType; className?: string; id?: string };
+type Props = { text: string; as?: ElementType; className?: string; id?: string; children?: ReactNode };
 
-export function TitleRise({ text, as: Tag = "h1", className = "", id }: Props) {
+export function TitleRise({ text, as: Tag = "h1", className = "", id, children }: Props) {
   const words = text.split(" ");
   const step = Math.min(24, 480 / Math.max(1, text.length));
   let n = 0;
@@ -24,6 +24,7 @@ export function TitleRise({ text, as: Tag = "h1", className = "", id }: Props) {
           </span>
         ))}
       </span>
+      {children}
     </Tag>
   );
 }

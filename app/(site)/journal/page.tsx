@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TitleRise } from "@/components/TitleRise";
 import { Photo } from "@/components/Photo";
 import { formatMonth, type JournalKind } from "@/lib/content";
 import { getJournal } from "@/lib/data";
@@ -19,7 +20,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Prom
   return (
     <div className="px-page">
       <div className="grid-12 items-end gap-y-6 mt-[clamp(48px,6vw,100px)] mb-14">
-        <h1 className="col-span-12 text-display md:col-span-8">Journal.</h1>
+        <TitleRise text="Journal." className="col-span-12 text-display md:col-span-8" />
         <p className="col-span-12 text-lg text-mute md:col-span-4">
           Essays, site notes and material studies, written in the studio between drawings.
         </p>
@@ -47,9 +48,9 @@ export default async function JournalPage({ searchParams }: { searchParams: Prom
       </div>
 
       <div className="grid-12 gap-y-18 pt-10">
-        {list.map((e) => (
+        {list.map((e, i) => (
           <Link key={e.slug} href={`/journal/${e.slug}`} className="col-span-12 flex flex-col gap-3.5 no-underline md:col-span-4">
-            <Photo image={e.image} ratio="3 / 2" sizes="(min-width: 768px) 32vw, 100vw" />
+            <Photo reveal={i % 2 ? "right" : "left"} image={e.image} ratio="3 / 2" sizes="(min-width: 768px) 32vw, 100vw" />
             <span className="text-small text-mute">
               {e.kind}, {formatMonth(e.date)}
             </span>
