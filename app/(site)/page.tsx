@@ -41,7 +41,10 @@ export default async function Home() {
       </div>
 
       <figure>
-        <Photo image={hero.hero} ratio="4 / 5" mdRatio="21 / 10" sizes="100vw" preload className="grain-drift" />
+        <div className="relative overflow-hidden">
+          <Photo image={hero.hero} ratio="4 / 5" mdRatio="21 / 10" sizes="100vw" preload className="grain-drift" />
+          <div className="first-light" aria-hidden="true" />
+        </div>
         <figcaption className="flex flex-wrap items-center justify-between gap-x-6 px-page pt-1 text-small text-mute">
           <span>
             {hero.title}, {hero.place}, {hero.year}.

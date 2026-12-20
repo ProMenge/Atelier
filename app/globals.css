@@ -512,3 +512,93 @@ html.js [data-reveal="sheet"]:not([data-in]) .sheet-row {
   transform: translateY(calc(var(--n) * -100%));
   transition: transform 450ms var(--ease-inout);
 }
+
+/* Extras #15 Preloader: first page of a visit only (html.seen hides it). */
+@property --pre-n {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 56px) var(--spacing-page);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  pointer-events: none;
+  animation: pre-lift 1400ms var(--ease-inout) both;
+}
+html.seen .preloader {
+  display: none;
+}
+.pre-letter {
+  animation: pre-rise 700ms var(--ease-out) both;
+}
+.pre-line {
+  transform-origin: left;
+  animation: pre-line 900ms var(--ease-out) 150ms both;
+}
+.pre-count {
+  counter-reset: pre var(--pre-n);
+  animation: pre-count 900ms var(--ease-out) 150ms both;
+  &::after {
+    content: counter(pre);
+  }
+}
+@keyframes pre-lift {
+  0%,
+  72% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes pre-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes pre-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pre-count {
+  from {
+    --pre-n: 0;
+  }
+  to {
+    --pre-n: 100;
+  }
+}
+
+/* Extras #16 First Light: once per visit, a band of low sun crosses the home hero as the preloader
+   lifts. An overlay only (opacity gradient, no blend mode): the photograph is never hidden. */
+.first-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 32%, rgb(255 246 226 / 0.34) 50%, transparent 68%);
+  transform: translateX(-100%);
+  animation: first-light 1600ms var(--ease-inout) 1250ms both;
+}
+html.seen .first-light {
+  display: none;
+}
+@keyframes first-light {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+/* On the first page of a visit, titles start rising as the preloader lifts, not underneath it. */
+html.js:not(.seen) {
+  --pre-delay: 1000ms;
+}

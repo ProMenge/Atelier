@@ -16,7 +16,7 @@ export function TitleRise({ text, as: Tag = "h1", className = "", id, children }
         {words.map((word, w) => (
           <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-top whitespace-nowrap">
             {Array.from(word).map((ch, i) => (
-              <span key={i} className="title-letter inline-block" style={{ animationDelay: `${Math.round(n++ * step)}ms` }}>
+              <span key={i} className="title-letter inline-block" style={{ animationDelay: `calc(var(--pre-delay, 0ms) + ${Math.round(n++ * step)}ms)` }}>
                 {ch}
               </span>
             ))}
