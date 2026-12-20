@@ -11,13 +11,13 @@ dashboards, or into `.env.local` on your machine.
 
 | Variable | Where it comes from | Used by |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase ↔ Vercel integration (created automatically) | everything |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase ↔ Vercel integration (created automatically) | public reads, sign-in, admin |
-| `SUPABASE_SECRET_KEY` | Supabase ↔ Vercel integration (created automatically) | contact form insert, cron (server only) |
+| `NEXT_PUBLIC_SUPABASE_URL` | already set in Vercel | everything |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | already set in Vercel | public reads, sign-in, admin |
+| `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys (you add it in Vercel) | contact form insert, cron (server only) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare → Turnstile → your widget | contact form, sign-in |
 | `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile → your widget | contact form check (server) |
-| `CRON_SECRET` | you generate it (see step 4) | `/api/cron/keepalive` |
-| `NEXT_PUBLIC_SITE_URL` | your Vercel address, e.g. `https://corbel-ash.vercel.app` | metadata, auth links |
+| `CRON_SECRET` | already set in Vercel (random) | `/api/cron/keepalive` |
+| `NEXT_PUBLIC_SITE_URL` | already set: `https://corbel-ash.vercel.app` | metadata, auth links |
 
 ## 1. Supabase project
 
@@ -66,17 +66,19 @@ Still to do in the dashboard:
 
 ## 4. Vercel
 
-1. vercel.com → **Add New → Project** → import `ProMenge/Atelier`. Framework: Next.js (detected).
-   Production branch: the repo's default branch.
-2. **Integrations → Supabase** (Marketplace) → connect it to this Vercel project and pick the
-   `corbel-ash` Supabase project. This creates the three Supabase variables.
-3. **Settings → Environment Variables**, add for Production and Preview:
-   - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (from step 3)
-   - `CRON_SECRET`: generate one on your machine with `node -e "console.log(crypto.randomBytes(32).toString('hex'))"` and paste it straight into Vercel
-   - `NEXT_PUBLIC_SITE_URL`: `https://<your-vercel-address>`
-4. **Deployments → Redeploy** so the new variables are picked up. The daily keepalive cron in
-   `vercel.json` starts automatically (Hobby allows one run a day, which is enough to stop Supabase
-   Free from pausing after a week of inactivity).
+**Done (2026-12-19), through the Vercel connector:** project `corbel-ash` in "promenge's projects",
+linked to `ProMenge/Atelier`, production branch `claude/foundation` (every push deploys).
+Variables already set: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+`CRON_SECRET` (random, stored as Sensitive) and `NEXT_PUBLIC_SITE_URL`.
+
+Still to add in **Settings → Environment Variables** (Production and Preview), copying each
+value from its dashboard straight into Vercel:
+- `SUPABASE_SECRET_KEY`: Supabase → **Project Settings → API Keys → Secret keys** → create one
+  named `vercel` and copy it. Mark it **Sensitive**. (No need for the Supabase Marketplace
+  integration: the other two Supabase variables are already there.)
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` from step 3 (secret as Sensitive).
+
+Then **Deployments → ⋯ → Redeploy** on the latest production deployment so the build picks them up.
 
 ## 5. First sign-in
 
