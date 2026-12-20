@@ -95,6 +95,33 @@
   text-underline-offset: 6px;
 }
 
+/* Section Cut (MOTION #6): the new page is cut in from the top over the old one, like a section line
+   travelling down the sheet. The header stays put; the overlay never swallows clicks. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(site-header) {
+  animation: none;
+}
+::view-transition-old(.cut-out) {
+  animation: none;
+}
+::view-transition-new(.cut-in) {
+  background: var(--color-paper);
+  animation: cut-in 520ms var(--ease-inout) both;
+}
+@keyframes cut-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  /* The snapshot is the whole page, so stop the edge at the bottom of the viewport, not of the page. */
+  to {
+    clip-path: inset(0 0 max(0px, calc(100% - 100vh)) 0);
+  }
+}
+
 /* Shared Plate (MOTION #4): the cover morphs into the project hero. */
 ::view-transition-group(.plate) {
   animation-duration: 550ms;

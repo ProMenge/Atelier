@@ -64,7 +64,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Prom
 
 function FilterLink({ href, label, count, active }: { href: string; label: string; count: number; active: boolean }) {
   return (
-    <Link href={href} scroll={false} aria-current={active ? "true" : undefined} className={`inline-flex min-h-11 items-baseline pt-3 ${active ? "link-strong" : "text-mute no-underline"}`}>
+    <Link href={href} scroll={false} transitionTypes={["filter"]} aria-current={active ? "true" : undefined} className={`inline-flex min-h-11 items-baseline pt-3 ${active ? "link-strong" : "text-mute no-underline"}`}>
       {label}
       <sup className="relative -top-[0.7em] ml-0.5 inline-block align-baseline text-micro no-underline">{count}</sup>
     </Link>

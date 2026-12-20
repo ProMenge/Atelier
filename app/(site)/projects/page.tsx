@@ -16,6 +16,7 @@ function Filter({ href, label, count, active }: { href: string; label: string; c
     <Link
       href={href}
       scroll={false}
+      transitionTypes={["filter"]}
       aria-current={active ? "true" : undefined}
       className={`inline-flex min-h-11 items-baseline pt-3 ${active ? "link-strong" : "text-mute no-underline"}`}
     >
