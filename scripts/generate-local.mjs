@@ -32,6 +32,7 @@ const UNET = opt('unet', 'flux-2-klein-4b.safetensors');
 
 // ~1.6–1.8 MP, multiples of 16 (the import step crops/resizes to the final size).
 const SIZES = {
+  '21:9': [2048, 880],
   '16:9': [1920, 1088],
   '3:2': [1728, 1152],
   '4:5': [1152, 1440],
