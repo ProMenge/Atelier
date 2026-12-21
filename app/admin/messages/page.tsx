@@ -48,12 +48,13 @@ export default async function Messages({ searchParams }: { searchParams: Promise
           {messages.map((m) => (
             <li key={m.id} className={`flex flex-col gap-3 border-b border-rule py-6 ${m.handled ? "text-mute" : ""}`}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <h2 className="text-lead">
-                  {m.name} <span className="text-ui text-mute">· {typeLabel[m.type] ?? m.type}</span>
-                </h2>
+                <div className="flex flex-col gap-0.5">
+                  <h2 className="text-lead">{m.name}</h2>
+                  <span className="text-ui text-mute">{typeLabel[m.type] ?? m.type}</span>
+                </div>
                 <span className="text-small text-mute">{when(m.created_at)}</span>
               </div>
-              <a href={`mailto:${m.email}`} className="self-start text-ui underline underline-offset-4">
+              <a href={`mailto:${m.email}`} className="inline-flex min-h-11 items-center self-start text-ui underline underline-offset-4">
                 {m.email}
               </a>
               <p className="max-w-[70ch] whitespace-pre-line text-ui">{m.message}</p>

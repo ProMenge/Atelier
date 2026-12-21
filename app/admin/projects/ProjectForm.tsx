@@ -196,7 +196,7 @@ export function ProjectForm({ project, library: initial, storageBase }: { projec
         <MediaPicker {...picker} name="band_id" label="Full-width band (optional)" defaultValue={project?.band_id ? [project.band_id] : []} />
       </section>
 
-      <div className="sticky bottom-0 -mx-page flex flex-wrap items-center justify-between gap-4 border-t border-ink bg-paper px-page py-4">
+      <div className="-mx-page sm:sticky sm:bottom-0 flex flex-wrap items-center justify-between gap-4 border-t border-ink bg-paper px-page py-4">
         <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 text-ui">
           <input type="checkbox" name="published" defaultChecked={project?.published} className="size-5 accent-ink" />
           Published on the site
