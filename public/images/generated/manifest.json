@@ -737,6 +737,51 @@
       "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwC+SB6UZQBETFCvgxzqAAD+4UNt1wnLPAZT/s4ngpLlvI+QiKGOlOgPBXGsmEBPzzLkwqyRfc+qYBr15Krv0mJTS2RwRRHUVTodsRCrAAAA",
       "source": "local",
       "importedAt": "2026-12-20T16:38:57.674Z"
+    },
+    "journal-cork": {
+      "src": "/images/generated/journal-cork.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAsAA4BaJbACdAYvN2rzQM8IUAD+hYG+kprr223i7Ddy3oSvm+mHQQ5bfB3TYMBbNeAAXAyH+yDZU/d9kj/De2Q4R5Ja+FlIGhhYnB2VycIEqsunxGe+vG4d3J1UAAA=",
+      "source": "flux2-klein-4b",
+      "importedAt": "2026-12-21T22:40:25.360Z"
+    },
+    "journal-granite": {
+      "src": "/images/generated/journal-granite.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAsAA4BaJYwAAuXvacYTAAD+9g063HvLXveJkeEW0ykI4oXjuykXtAfuLkChDDgc/F3RhU9U6rrvUIZg1Oqtgc/j6DDGm/vqDwAA",
+      "source": "flux2-klein-4b",
+      "importedAt": "2026-12-21T22:40:25.758Z"
+    },
+    "journal-joint": {
+      "src": "/images/generated/journal-joint.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAsAA4BaJQBfnMVL2+CKZcp0AP7t35iIh5MJS35tsfLeenPSyN07b8TNuRB+MuuMlwU5akH/52BaINEuInj8Ylbf5ILHdvvqHQAA",
+      "source": "flux2-klein-4b",
+      "importedAt": "2026-12-21T22:40:26.115Z"
+    },
+    "journal-shade": {
+      "src": "/images/generated/journal-shade.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAsAA4BaJQBOgBEbCCEoAAD895k+9gDjwnQOkpFZqq/s9Pg6+xVyZSYcPrHBT/tDbfr9/qI46hYNasyn+O8gTHCGMjad2ajD0bVtTt9pMAAA",
+      "source": "flux2-klein-4b",
+      "importedAt": "2026-12-21T22:40:26.504Z"
+    },
+    "journal-skerry": {
+      "src": "/images/generated/journal-skerry.webp",
+      "width": 2400,
+      "height": 1600,
+      "aspect": "3:2",
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAsAA4BaJZwAAn7+cqAf4oAA/vcP9TmXYcvUsxJuzO+xfLqATt+2ty3yk6Cxq6vnvkKd6U7OHAEbgrads92eowXXW/jrfc9/gAAA",
+      "source": "flux2-klein-4b",
+      "importedAt": "2026-12-21T22:40:26.892Z"
     }
   }
 }

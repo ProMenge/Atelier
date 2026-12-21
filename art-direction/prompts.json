@@ -161,6 +161,41 @@
       "prompt": "Close-up of larch cladding boards weathered to silver-grey, a few boards still honey-coloured, visible grain and stainless fixings, soft overcast light."
     },
     {
+      "id": "journal-cork",
+      "aspect": "3:2",
+      "use": "Journal",
+      "provider": "local",
+      "prompt": "A wide old cork oak in an Alentejo montado just after the harvest: its lower trunk and main branches stripped of bark show smooth deep red-orange wood, the crown keeps its thick grey furrowed cork, dry golden grass all around, a second stripped oak in the distance, low golden morning sun and long shadows."
+    },
+    {
+      "id": "journal-joint",
+      "aspect": "3:2",
+      "use": "Journal",
+      "provider": "local",
+      "prompt": "Close view of a hand-drawn ink construction detail of a timber window sill on translucent tracing paper, pinned to a wooden drafting board, a technical pen and a triangular scale ruler beside it, soft window light. Line drawing only, no lettering."
+    },
+    {
+      "id": "journal-skerry",
+      "aspect": "3:2",
+      "use": "Journal",
+      "provider": "local",
+      "prompt": "Close-up of black tarred timber cladding boards with a thin layer of frost, hand-forged iron nails and the edge of a small deep-set window, grey winter sea out of focus behind, overcast Nordic light."
+    },
+    {
+      "id": "journal-shade",
+      "aspect": "3:2",
+      "use": "Journal",
+      "provider": "local",
+      "prompt": "Interior of a whitewashed market hall at midday: sharp striped shadows from a timber slatted roof fall across a terracotta tile floor and empty wooden market tables, bright southern sun, no people."
+    },
+    {
+      "id": "journal-granite",
+      "aspect": "3:2",
+      "use": "Journal",
+      "provider": "local",
+      "prompt": "Rough granite blocks freshly split on a hillside building site, stacked beside a half-built dry-stone wall, a mason's hammer and steel wedges resting on one block, soft morning light, Atlantic haze in the distance, no workers visible."
+    },
+    {
       "id": "cork-house-site",
       "aspect": "3:2",
       "use": "Now on site: Cork House (on site)",
