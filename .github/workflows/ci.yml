@@ -15,7 +15,9 @@ permissions:
 jobs:
   check:
     name: Typecheck, RLS tests, build, end-to-end
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest (26.04) ships a Microsoft apt source with an expired signature, which
+    # breaks the apt-get update behind "playwright install --with-deps". Playwright supports 24.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
