@@ -104,7 +104,7 @@ export function EntryForm({ entry, library: initial, storageBase }: { entry?: En
         defaultValue={entry?.image_id ? [entry.image_id] : []}
         error={f.image_id}
       />
-      <div className="sticky bottom-0 -mx-page flex flex-wrap items-center justify-between gap-4 border-t border-ink bg-paper px-page py-4">
+      <div className="-mx-page sm:sticky sm:bottom-0 flex flex-wrap items-center justify-between gap-4 border-t border-ink bg-paper px-page py-4">
         <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 text-ui">
           <input type="checkbox" name="published" defaultChecked={entry?.published} className="size-5 accent-ink" />
           Published on the site

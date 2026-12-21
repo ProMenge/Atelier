@@ -256,13 +256,13 @@ export function SiteHeader({ counts, previews, onSite }: MenuProps) {
               <span className="block text-small text-mute">Visit</span>
               <span className="inline-flex min-h-11 items-center">Rua das Janelas 00, Lisbon</span>
             </div>
-            <div className="col-span-12 hidden lg:col-span-3 lg:block">
+            <div className="col-span-6 hidden sm:block lg:col-span-3">
               <span className="block text-small text-mute">Now on site</span>
               <Link href="/#on-site" transitionTypes={["from-menu"]} onNavigate={() => startTransition(() => setOpen(false))} className="inline-flex min-h-11 items-center">
                 {onSite}
               </Link>
             </div>
-            <p className="col-span-12 hidden self-center text-small text-mute lg:col-span-3 lg:block">
+            <p className="col-span-12 self-center text-small text-mute sm:col-span-6 lg:col-span-3">
               Fictional studio. Sample data. Images are AI-generated.
             </p>
           </div>

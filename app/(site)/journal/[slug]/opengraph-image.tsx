@@ -10,5 +10,5 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const entry = await getEntry((await params).slug);
   if (!entry) return ogImage({ lines: ["Journal."], meta: "Corbel & Ash" });
   const date = new Date(entry.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-  return ogImage({ lines: titleLines(entry.title, 18), meta: `Journal · ${date}`, image: entry.image.src });
+  return ogImage({ lines: titleLines(entry.title, 18), meta: `Journal, ${date}`, image: entry.image.src });
 }

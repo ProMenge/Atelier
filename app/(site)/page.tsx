@@ -87,7 +87,7 @@ export default async function Home() {
             {hung.map((project, i) => {
               const { col, ratio, sizes } = slots[i];
               return (
-                <Link key={project.slug} href={`/projects/${project.slug}`} data-cursor-label={`${project.title} · ${project.year}`} className={`col-span-12 flex flex-col gap-4 no-underline ${col}`}>
+                <Link key={project.slug} href={`/projects/${project.slug}`} data-cursor-label={`${project.title}, ${project.year}`} className={`col-span-12 flex flex-col gap-4 no-underline ${col}`}>
                   <Photo image={ratio === "4 / 5" ? project.cover : project.hero} ratio={ratio === "21 / 9" ? "3 / 2" : ratio} mdRatio={ratio} sizes={sizes} />
                   <ProjectCaption project={project} />
                 </Link>
@@ -131,7 +131,7 @@ export default async function Home() {
                   <div className="flex flex-col gap-1.5">
                     <span className="text-title">{site.title}</span>
                     <span className="text-small text-mute">
-                      {site.kind}, {site.place} · completion {site.completion}
+                      {site.kind}, {site.place}, completion {site.completion}
                     </span>
                   </div>
                   <div role="img" aria-label={`Stage ${site.stage} of 5: ${stages[site.stage - 1].short}`} className="flex flex-col gap-2">

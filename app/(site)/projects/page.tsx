@@ -29,7 +29,7 @@ function Filter({ href, label, count, active }: { href: string; label: string; c
 
 function Card({ project, tall, width }: { project: Project; tall: boolean; width: string }) {
   return (
-    <Link href={`/projects/${project.slug}`} data-cursor-label={`${project.title} · ${project.year}`} className={`flex flex-col gap-4 no-underline ${width}`}>
+    <Link href={`/projects/${project.slug}`} data-cursor-label={`${project.title}, ${project.year}`} className={`flex flex-col gap-4 no-underline ${width}`}>
       <ViewTransition name={`plate-${project.slug}`} share="plate" default="none">
         <Photo image={tall ? project.cover : project.hero} ratio={tall ? "4 / 5" : "3 / 2"} sizes="(min-width: 768px) 48vw, 100vw" />
       </ViewTransition>
