@@ -82,7 +82,12 @@ insert into public.media (id, src, width, height, blur_data_url, alt) values
   (md5('tavira-hall')::uuid, '/images/generated/tavira-hall.webp', 2400, 1600, 'data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJYwCdAEVh0XZPtwAAOJxWSAjzCdjTcr7uVlqCyQmPNjrv1wpiqPFMd+cr6Wcq27883OP+XjxcHVJeBcaB83W5EEoOzHeH0uVSsIqwAA=', 'Tavira Market Hall: the hall under its vaults before opening'),
   (md5('tavira-hero')::uuid, '/images/generated/tavira-hero.webp', 2400, 1350, 'data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAkAA4BaJZwAAvenStsZhxgA/urx9gNvgwDF/MOWxuSaKO33lTIdBftjTEPSsdNXJqTs1QuuB2oAAAA=', 'Tavira Market Hall: the restored hall on the riverside square'),
   (md5('tavira-plan')::uuid, '/images/generated/tavira-plan.webp', 2400, 1350, 'data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAkAA4BaJZwAAup3m9TAAAD+88iLQytGU2vuIjO1zmcZw0aT+hcIEHofAAAA', 'Tavira Market Hall: ground floor plan, ink line drawing'),
-  (md5('tavira-stalls')::uuid, '/images/generated/tavira-stalls.webp', 1920, 2400, 'data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwC+SB6UZQBETFCvgxzqAAD+4UNt1wnLPAZT/s4ngpLlvI+QiKGOlOgPBXGsmEBPzzLkwqyRfc+qYBr15Krv0mJTS2RwRRHUVTodsRCrAAAA', 'Tavira Market Hall: marble counters and fruit stalls in the morning')
+  (md5('tavira-stalls')::uuid, '/images/generated/tavira-stalls.webp', 1920, 2400, 'data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwC+SB6UZQBETFCvgxzqAAD+4UNt1wnLPAZT/s4ngpLlvI+QiKGOlOgPBXGsmEBPzzLkwqyRfc+qYBr15Krv0mJTS2RwRRHUVTodsRCrAAAA', 'Tavira Market Hall: marble counters and fruit stalls in the morning'),
+  (md5('journal-cork')::uuid, '/images/generated/journal-cork.webp', 2400, 1600, 'data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAsAA4BaJbACdAYvN2rzQM8IUAD+hYG+kprr223i7Ddy3oSvm+mHQQ5bfB3TYMBbNeAAXAyH+yDZU/d9kj/De2Q4R5Ja+FlIGhhYnB2VycIEqsunxGe+vG4d3J1UAAA=', 'A cork oak just after the harvest, its stripped trunk red-orange'),
+  (md5('journal-granite')::uuid, '/images/generated/journal-granite.webp', 2400, 1600, 'data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAsAA4BaJYwAAuXvacYTAAD+9g063HvLXveJkeEW0ykI4oXjuykXtAfuLkChDDgc/F3RhU9U6rrvUIZg1Oqtgc/j6DDGm/vqDwAA', 'Split granite blocks and a mason''s hammer on a hillside site'),
+  (md5('journal-joint')::uuid, '/images/generated/journal-joint.webp', 2400, 1600, 'data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAsAA4BaJQBfnMVL2+CKZcp0AP7t35iIh5MJS35tsfLeenPSyN07b8TNuRB+MuuMlwU5akH/52BaINEuInj8Ylbf5ILHdvvqHQAA', 'An ink detail of a window drawn on tracing paper'),
+  (md5('journal-shade')::uuid, '/images/generated/journal-shade.webp', 2400, 1600, 'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAsAA4BaJQBOgBEbCCEoAAD895k+9gDjwnQOkpFZqq/s9Pg6+xVyZSYcPrHBT/tDbfr9/qI46hYNasyn+O8gTHCGMjad2ajD0bVtTt9pMAAA', 'A whitewashed hall under a slatted roof, striped shadows on the tiles'),
+  (md5('journal-skerry')::uuid, '/images/generated/journal-skerry.webp', 2400, 1600, 'data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAsAA4BaJZwAAn7+cqAf4oAA/vcP9TmXYcvUsxJuzO+xfLqATt+2ty3yk6Cxq6vnvkKd6U7OHAEbgrads92eowXXW/jrfc9/gAAA', 'Tar-stained pine cladding and a small window, frosted in winter')
 on conflict (src) do nothing;
 
 insert into public.projects (slug, sort, title, place, country, year, status, type, programme, area, plot, materials, team, lead, story, credits, cover_id, hero_id, plan_id, band_id, gallery, published, published_at)
@@ -117,11 +122,29 @@ values ('skerry-cabins', 10, 'Skerry Cabins', 'Hitra', 'Norway', 2019, 'Complete
 on conflict (slug) do nothing;
 
 insert into public.journal_entries (slug, kind, title, summary, body, minutes, image_id, published, published_at)
+values ('cork-from-the-tree-to-the-wall', 'Essay', 'Cork, from the tree to the wall.', 'A cork oak is stripped every nine years and grows its bark back. Why the Cork House is built from it, and what we had to learn first.', 'A cork oak is first stripped at about twenty-five years old, and then every nine years for the rest of a life that can pass two centuries. The tree is not felled. Harvesters cut the bark with an axe, lift it away in curved planks and leave the trunk a raw red-orange that darkens to brown by the next spring.
+
+Planks too thin or too broken for stoppers are ground, packed into moulds and heated with steam. The cork''s own resin binds the granules into dark blocks: no glue, no additives. That is what the walls of the Cork House are made of, thirty centimetres thick, insulation and wall in one.
+
+We were cautious at first. Would it hold a render? Would birds peck at it? We built a test wall in the studio''s sample yard in the spring of 2024 and left it through two summers. It shed the rain, kept its shape, and the birds lost interest after a week.
+
+The house is now at first-floor level. The montado it looks over is the same kind of forest its blocks came from, forty kilometres away. A building made of something that grows back is rare; we would like to make more of them.', 5, md5('journal-cork')::uuid, true, '2026-12-10')
+on conflict (slug) do nothing;
+insert into public.journal_entries (slug, kind, title, summary, body, minutes, image_id, published, published_at)
 values ('why-we-keep-returning-to-lime', 'Essay', 'Why we keep returning to lime.', 'It breathes, it can be repaired, and it gets better with rain. Notes from three years of testing renders on the Atlantic coast.', 'Every house we have built on the coast has a lime render. Not because it is traditional, but because it fails gently: a crack in lime is a repair you can make in an afternoon with a bucket and a trowel.
 
 Cement renders trap water behind them. Lime lets the wall dry out between storms, and the carbonation that hardens it keeps going for years after we leave the site.
 
 For Casa Talude we tested eleven mixes on sample panels facing the sea. The ones that weathered best were the simplest: slaked lime, local sand, a little crushed tile.', 6, md5('journal-lime')::uuid, true, '2026-11-12')
+on conflict (slug) do nothing;
+insert into public.journal_entries (slug, kind, title, summary, body, minutes, image_id, published, published_at)
+values ('drawing-the-joint', 'Process', 'Drawing the joint at 1:5.', 'Before anything is ordered, every place where two materials meet is drawn at a fifth of its size. A window sill from the Ferry Hall Library, step by step.', 'Most of what goes wrong in a building goes wrong at a joint: where timber meets stone, where a window meets a wall, where a roof meets the sky. So before anyone orders anything, we draw those places at 1:5, large enough to show every layer and every gap.
+
+Take the reading-room windows of the Ferry Hall Library. Bergen has more than two hundred days of rain a year. At 1:20 the sill was a single line. At 1:5 it became an oak sill with a drip cut on its underside, a fall of eight degrees, an air gap behind the cladding and a sheet of zinc lapped under the frame.
+
+We draw by hand first, in ink on tracing paper, because a pen makes you decide. Only when the joint makes sense on paper does it go into the model, and then to the joiner, who usually improves it.
+
+There were forty-one of these drawings for the library. They take time. They also meant no leaks in the first winter, which is when a building tells you what you got wrong.', 4, md5('journal-joint')::uuid, true, '2026-10-08')
 on conflict (slug) do nothing;
 insert into public.journal_entries (slug, kind, title, summary, body, minutes, image_id, published, published_at)
 values ('models-before-renders', 'Process', 'Models before renders.', 'Why every project starts as basswood on the long table, and why clients understand a slope better in their hands than on a screen.', 'Our first meeting with a client is around a model, not a screen. A site model at 1:200 shows the slope, the sun and the neighbours in a way a render flatters away.
@@ -132,4 +155,31 @@ insert into public.journal_entries (slug, kind, title, summary, body, minutes, i
 values ('five-years-of-weather', 'Site notes', 'Five years of weather on the Larch Pavilion.', 'Untreated larch, five summers and five winters later: what silvered, what checked, and what we would detail differently.', 'We left the pavilion''s larch untreated on purpose. Five years on, the south faces have turned silver and the north faces a darker grey, which we like more than we expected.
 
 Two posts on the windward side checked deeply where the end grain met the steel shoe. On the next frame we will cap the end grain and leave a wider gap for drainage.', 5, md5('journal-larch')::uuid, true, '2026-07-21')
+on conflict (slug) do nothing;
+insert into public.journal_entries (slug, kind, title, summary, body, minutes, image_id, published, published_at)
+values ('shade-is-a-material', 'Essay', 'Shade is a material.', 'In the south, a roof is mostly there to make shadow. Notes on slatted timber, whitewash, and why we draw the sun''s path before the plan.', 'In the Algarve in July, light is not something you let in; it is something you sift. The old market halls and packing sheds of the coast knew this. Many are roofed, in part or whole, with timber slats that turn the noon sun into stripes.
+
+A slatted roof does three things at once. It cuts the heat by more than half, it lets hot air rise and leave, and it keeps the floor moving with light through the day, so a long hall never feels dead.
+
+Whitewash does the rest. A limewashed wall throws back most of the sun that reaches it and softens the light inside. It is cheap, it is renewed every spring, and the renewing is part of the life of the building.
+
+On every project south of Lisbon we now draw the sun''s path on the site plan before we draw a single wall. The Tide School in Porto is the first northern project where we have done the same, for the opposite reason: to catch as much winter light as we can.', 4, md5('journal-shade')::uuid, true, '2026-05-14')
+on conflict (slug) do nothing;
+insert into public.journal_entries (slug, kind, title, summary, body, minutes, image_id, published, published_at)
+values ('granite-split-where-it-lies', 'Site notes', 'Granite, split where it lies.', 'Everything we dug out for Casa Talude went back into its walls. Notes from five months of splitting stone on site.', 'Casa Talude sits on an eighteen-degree granite slope above the sea. Digging out the house produced around six hundred tonnes of stone, and the cheapest thing to do would have been to truck it away and buy cut stone back.
+
+Instead, the masons of Granitos do Norte set up on site for five months. They split the blocks the old way: a line of holes, steel wedges and patience. The faces are left as they broke, so the walls show the grain of the rock they came from.
+
+The retaining walls on the terraces are dry-stone, with no mortar. Water runs through them instead of building up behind them, and the thyme and heather we lifted at the start have already rooted in the joints.
+
+Nothing left the site, and almost nothing arrived. It took longer. It cost less than we had budgeted, and the house now looks as if the hill made it.', 4, md5('journal-granite')::uuid, true, '2026-03-25')
+on conflict (slug) do nothing;
+insert into public.journal_entries (slug, kind, title, summary, body, minutes, image_id, published, published_at)
+values ('seven-winters-on-the-skerry', 'Site notes', 'Seven winters on the Skerry Cabins.', 'Tar-stained pine, steel pins and a boardwalk the sea washes over. What the island''s weather has done since 2019, and the one thing we changed.', 'We go back to Hitra every February, when the weather is at its worst and the cabins are empty. This year the boardwalk had been under water twice since Christmas, and the north wall of the sauna wore a crust of frost each morning.
+
+The tar stain on the pine has held better than we hoped. We recoat the south and west faces every three years; the north face, which never sees the sun, still has its first coat. The iron nails have rusted at the heads and marked the boards around them, which we have decided we like.
+
+The steel pins in the rock are unchanged. Two boardwalk planks were lost in a storm in 2023 and replaced from a stock we had left in the sauna loft, a habit we now keep on every remote project.
+
+One change: the deep window sills were sloped too gently and held snow against the frames. We added a zinc capping with a steeper fall. It was the only joint on the cabins we had not drawn at 1:5.', 5, md5('journal-skerry')::uuid, true, '2026-02-10')
 on conflict (slug) do nothing;

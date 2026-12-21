@@ -390,6 +390,21 @@ export type Entry = {
 
 export const journal: Entry[] = [
   {
+    slug: "cork-from-the-tree-to-the-wall",
+    kind: "Essay",
+    date: "2026-12-10",
+    minutes: 5,
+    title: "Cork, from the tree to the wall.",
+    summary: "A cork oak is stripped every nine years and grows its bark back. Why the Cork House is built from it, and what we had to learn first.",
+    image: "journal-cork",
+    body: [
+      "A cork oak is first stripped at about twenty-five years old, and then every nine years for the rest of a life that can pass two centuries. The tree is not felled. Harvesters cut the bark with an axe, lift it away in curved planks and leave the trunk a raw red-orange that darkens to brown by the next spring.",
+      "Planks too thin or too broken for stoppers are ground, packed into moulds and heated with steam. The cork's own resin binds the granules into dark blocks: no glue, no additives. That is what the walls of the Cork House are made of, thirty centimetres thick, insulation and wall in one.",
+      "We were cautious at first. Would it hold a render? Would birds peck at it? We built a test wall in the studio's sample yard in the spring of 2024 and left it through two summers. It shed the rain, kept its shape, and the birds lost interest after a week.",
+      "The house is now at first-floor level. The montado it looks over is the same kind of forest its blocks came from, forty kilometres away. A building made of something that grows back is rare; we would like to make more of them.",
+    ],
+  },
+  {
     slug: "why-we-keep-returning-to-lime",
     kind: "Essay",
     date: "2026-11-12",
@@ -401,6 +416,21 @@ export const journal: Entry[] = [
       "Every house we have built on the coast has a lime render. Not because it is traditional, but because it fails gently: a crack in lime is a repair you can make in an afternoon with a bucket and a trowel.",
       "Cement renders trap water behind them. Lime lets the wall dry out between storms, and the carbonation that hardens it keeps going for years after we leave the site.",
       "For Casa Talude we tested eleven mixes on sample panels facing the sea. The ones that weathered best were the simplest: slaked lime, local sand, a little crushed tile.",
+    ],
+  },
+  {
+    slug: "drawing-the-joint",
+    kind: "Process",
+    date: "2026-10-08",
+    minutes: 4,
+    title: "Drawing the joint at 1:5.",
+    summary: "Before anything is ordered, every place where two materials meet is drawn at a fifth of its size. A window sill from the Ferry Hall Library, step by step.",
+    image: "journal-joint",
+    body: [
+      "Most of what goes wrong in a building goes wrong at a joint: where timber meets stone, where a window meets a wall, where a roof meets the sky. So before anyone orders anything, we draw those places at 1:5, large enough to show every layer and every gap.",
+      "Take the reading-room windows of the Ferry Hall Library. Bergen has more than two hundred days of rain a year. At 1:20 the sill was a single line. At 1:5 it became an oak sill with a drip cut on its underside, a fall of eight degrees, an air gap behind the cladding and a sheet of zinc lapped under the frame.",
+      "We draw by hand first, in ink on tracing paper, because a pen makes you decide. Only when the joint makes sense on paper does it go into the model, and then to the joiner, who usually improves it.",
+      "There were forty-one of these drawings for the library. They take time. They also meant no leaks in the first winter, which is when a building tells you what you got wrong.",
     ],
   },
   {
@@ -427,6 +457,51 @@ export const journal: Entry[] = [
     body: [
       "We left the pavilion's larch untreated on purpose. Five years on, the south faces have turned silver and the north faces a darker grey, which we like more than we expected.",
       "Two posts on the windward side checked deeply where the end grain met the steel shoe. On the next frame we will cap the end grain and leave a wider gap for drainage.",
+    ],
+  },
+  {
+    slug: "shade-is-a-material",
+    kind: "Essay",
+    date: "2026-05-14",
+    minutes: 4,
+    title: "Shade is a material.",
+    summary: "In the south, a roof is mostly there to make shadow. Notes on slatted timber, whitewash, and why we draw the sun's path before the plan.",
+    image: "journal-shade",
+    body: [
+      "In the Algarve in July, light is not something you let in; it is something you sift. The old market halls and packing sheds of the coast knew this. Many are roofed, in part or whole, with timber slats that turn the noon sun into stripes.",
+      "A slatted roof does three things at once. It cuts the heat by more than half, it lets hot air rise and leave, and it keeps the floor moving with light through the day, so a long hall never feels dead.",
+      "Whitewash does the rest. A limewashed wall throws back most of the sun that reaches it and softens the light inside. It is cheap, it is renewed every spring, and the renewing is part of the life of the building.",
+      "On every project south of Lisbon we now draw the sun's path on the site plan before we draw a single wall. The Tide School in Porto is the first northern project where we have done the same, for the opposite reason: to catch as much winter light as we can.",
+    ],
+  },
+  {
+    slug: "granite-split-where-it-lies",
+    kind: "Site notes",
+    date: "2026-03-25",
+    minutes: 4,
+    title: "Granite, split where it lies.",
+    summary: "Everything we dug out for Casa Talude went back into its walls. Notes from five months of splitting stone on site.",
+    image: "journal-granite",
+    body: [
+      "Casa Talude sits on an eighteen-degree granite slope above the sea. Digging out the house produced around six hundred tonnes of stone, and the cheapest thing to do would have been to truck it away and buy cut stone back.",
+      "Instead, the masons of Granitos do Norte set up on site for five months. They split the blocks the old way: a line of holes, steel wedges and patience. The faces are left as they broke, so the walls show the grain of the rock they came from.",
+      "The retaining walls on the terraces are dry-stone, with no mortar. Water runs through them instead of building up behind them, and the thyme and heather we lifted at the start have already rooted in the joints.",
+      "Nothing left the site, and almost nothing arrived. It took longer. It cost less than we had budgeted, and the house now looks as if the hill made it.",
+    ],
+  },
+  {
+    slug: "seven-winters-on-the-skerry",
+    kind: "Site notes",
+    date: "2026-02-10",
+    minutes: 5,
+    title: "Seven winters on the Skerry Cabins.",
+    summary: "Tar-stained pine, steel pins and a boardwalk the sea washes over. What the island's weather has done since 2019, and the one thing we changed.",
+    image: "journal-skerry",
+    body: [
+      "We go back to Hitra every February, when the weather is at its worst and the cabins are empty. This year the boardwalk had been under water twice since Christmas, and the north wall of the sauna wore a crust of frost each morning.",
+      "The tar stain on the pine has held better than we hoped. We recoat the south and west faces every three years; the north face, which never sees the sun, still has its first coat. The iron nails have rusted at the heads and marked the boards around them, which we have decided we like.",
+      "The steel pins in the rock are unchanged. Two boardwalk planks were lost in a storm in 2023 and replaced from a stock we had left in the sauna loft, a habit we now keep on every remote project.",
+      "One change: the deep window sills were sloped too gently and held snow against the frames. We added a zinc capping with a steeper fall. It was the only joint on the cabins we had not drawn at 1:5.",
     ],
   },
 ];
