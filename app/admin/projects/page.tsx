@@ -6,7 +6,7 @@ import { Notice, PageTitle, primaryButton } from "../ui";
 
 export const metadata: Metadata = { title: "Projects" };
 
-export default async function AdminProjects({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string }> }) {
+export default async function AdminProjects({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string; demo?: string }> }) {
   const params = await searchParams;
   const supabase = await db();
   const { data: projects } = await supabase
@@ -19,6 +19,8 @@ export default async function AdminProjects({ searchParams }: { searchParams: Pr
       <PageTitle action={<Link href="/admin/projects/new" className={primaryButton}>New project</Link>}>Projects.</PageTitle>
       {params.saved && <Notice>Project saved. The public site is updated.</Notice>}
       {params.deleted && <Notice>Project deleted.</Notice>}
+      {params.demo === "saved" && <Notice>Demo mode: the form passed every check, but nothing was saved.</Notice>}
+      {params.demo === "deleted" && <Notice>Demo mode: nothing was deleted.</Notice>}
       <table className="w-full border-collapse text-left text-ui">
         <caption className="sr-only">All projects, in the order they appear on the site</caption>
         <thead className="text-small text-mute">

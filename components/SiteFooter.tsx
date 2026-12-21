@@ -26,7 +26,12 @@ export function SiteFooter() {
         </p>
         <p className="max-w-[380px] text-small text-mute">
           The studio stands fourteen metres above the Tagus, on ground the river once covered. A portfolio concept:
-          fictional studio, sample data, AI-generated photographs and portraits.
+          fictional studio, sample data, AI-generated photographs and portraits.{" "}
+          {/* Plain link: /demo sets a cookie, so it must not be prefetched. */}
+          <a href="/demo" className="text-ink underline underline-offset-4">
+            Explore the admin as a guest
+          </a>
+          .
         </p>
       </div>
     </footer>

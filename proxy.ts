@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { adminCsp } from "@/lib/csp";
+import { DEMO_COOKIE } from "@/lib/demo-cookie";
 import { updateSession } from "@/lib/supabase/proxy";
 
 /**
@@ -18,7 +19,8 @@ export async function proxy(request: NextRequest) {
   const { response, claims } = await updateSession(request, requestHeaders);
 
   const path = request.nextUrl.pathname;
-  if (!claims && (path === "/admin" || path.startsWith("/admin/"))) {
+  const guest = request.cookies.get(DEMO_COOKIE)?.value === "1";
+  if (!claims && !guest && (path === "/admin" || path.startsWith("/admin/"))) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = `?next=${encodeURIComponent(path)}`;

@@ -11,7 +11,7 @@ import { EntryForm, type EntryRow } from "../EntryForm";
 export const metadata: Metadata = { title: "Edit entry" };
 
 export default async function EditEntry({ params }: { params: Promise<{ id: string }> }) {
-  const id = z.uuid().safeParse((await params).id);
+  const id = z.guid().safeParse((await params).id);
   if (!id.success) notFound();
   const supabase = await db();
   const [{ data: entry }, library] = await Promise.all([

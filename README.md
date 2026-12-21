@@ -2,7 +2,9 @@
 
 **A website for an architecture studio that does not exist.**
 
-[Live site](https://corbel-ash.vercel.app) · [Design system](docs/DESIGN.md) · [Motion system](docs/MOTION.md) · [Setup](docs/SETUP.md)
+[Live site](https://corbel-ash.vercel.app) · [Try the admin as a guest](https://corbel-ash.vercel.app/demo) · [Design system](docs/DESIGN.md) · [Motion system](docs/MOTION.md) · [Setup](docs/SETUP.md)
+
+[![CI](https://github.com/ProMenge/Atelier/actions/workflows/ci.yml/badge.svg)](https://github.com/ProMenge/Atelier/actions/workflows/ci.yml)
 
 > [!IMPORTANT]
 > **This is a concept project.** Corbel & Ash is a fictional studio. Every project, person, address and
@@ -78,6 +80,8 @@ Twenty effects, each named after something on a building site and each tied to a
 They are mostly CSS: view transitions, scroll-driven animations and `@property`. JavaScript only
 lerps the cursor label and the magnetic buttons.
 
+![Screen recording: the preloader lifts, a project card morphs into the project page, the menu opens and the project index previews each row](docs/readme/motion.gif)
+
 ![Full-screen menu: five numbered links in large type with a preview photo of the hovered project](docs/readme/menu.webp)
 
 | Effect | What it does |
@@ -141,6 +145,8 @@ flowchart LR
   `lib/data.ts`, which falls back to the bundled sample content when no database is configured, so
   the repo runs with zero setup.
 - **An admin at `/admin`** edits projects and journal entries, uploads images and reads enquiries.
+  Anyone can [open it as a guest](https://corbel-ash.vercel.app/demo): every screen and check works,
+  nothing is saved (see below).
 - **Hosting** is Vercel Hobby. Pages are statically generated and revalidated hourly. A daily cron
   keeps the free Supabase project from pausing.
 
@@ -157,15 +163,45 @@ The admin is small, but it is locked down as if it were real:
 - **Narrow uploads.** Only WebP/AVIF under `uploads/`, in a bucket that cannot be listed.
 - **Free tiers only.** Vercel Hobby, Supabase Free and Cloudflare Turnstile.
 
+**Guest mode.** `/demo` opens the admin without an account, so reviewers can see the hidden half of
+the project. A guest has no Supabase session:
+
+- **Reads** use the anonymous client, so only published content and the media list are visible.
+  Messages shows invented samples, never the real inbox.
+- **Forms** run their full validation, then stop before the database and say so.
+- **Uploads** are resized and encoded in the browser and shown as a preview, but never sent.
+- **A real admin** signed in with two-factor always takes precedence over the guest cookie.
+
+If a write ever slipped past the code, RLS would still refuse it, because there is no session to
+authorise it.
+
+![The admin in guest mode: a project form under a dark banner that says nothing is saved](docs/readme/admin-demo.webp)
+
 ### Quality
+
+| Lighthouse 12 on the live site | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| Home, mobile | 93–96 | 100 | 100 | 100 | 2.5–3.1 s | 0 |
+| Home, desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 |
+| Project page, mobile | 97–98 | 100 | 100 | 100 | 2.2–2.6 s | 0 |
+| Project page, desktop | 100 | 100 | 100 | 100 | 0.5 s | 0.002 |
+
+Mobile runs use Lighthouse's throttled 4G profile; the ranges are from two runs in December 2026.
+
+The motion costs nothing at load: the preloader is CSS only, the hero image is preloaded, and
+scroll effects run on scroll timelines rather than in JavaScript.
 
 - **RLS tests** run against an in-memory Postgres (PGlite, no Docker) and cover who can read and
   write what.
-- **Playwright end-to-end tests** run on the production build: navigation, the menu (focus trap,
-  Escape, links) and the contact form.
+- **Playwright end-to-end tests** run on the production build at desktop and phone sizes:
+  navigation, the menu (focus trap, Escape, links) and the contact form.
+- **GitHub Actions** runs the typecheck, the RLS tests, the build and the end-to-end tests on every
+  pull request, with no secrets: without a database the site builds from its sample content.
 - **Accessibility floor:** a visible 2 px focus ring, 44 px minimum targets, ≥ 4.5:1 text contrast,
   full keyboard use of the menu and a reduced-motion mode.
 - **Responsive:** every screen is checked at 375, 768 and 1440 px.
+- **Link previews:** each page, project and journal entry has its own Open Graph image, rendered at
+  build time in the site's type and colours, plus a sitemap.
 
 ![Three phone screens: the home statement, the Ferry Hall Library project page and the contact page](docs/readme/mobile.webp)
 

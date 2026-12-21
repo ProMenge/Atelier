@@ -73,17 +73,25 @@ test('is_admin is not in an API schema', async () => {
   assert.deepEqual(rows.map((r) => r.nspname), ['private']);
 });
 
-test('seed loads the sample content', async () => {
-  const { rows } = await db.query('select (select count(*) from public.projects)::int p, (select count(*) from public.journal_entries)::int j, (select count(*) from public.media)::int m');
-  assert.deepEqual(rows[0], { p: 6, j: 3, m: 22 });
+// Seed sizes, read once: the sample content grows, the rules under test do not.
+const seed = { p: 0, j: 0, m: 0 };
+
+test('seed loads the sample content, all of it published', async () => {
+  const { rows } = await db.query(`select (select count(*) from public.projects)::int p, (select count(*) from public.journal_entries)::int j,
+    (select count(*) from public.media)::int m, (select count(*) from public.projects where not published)::int pd,
+    (select count(*) from public.journal_entries where not published)::int jd`);
+  const { p, j, m, pd, jd } = rows[0];
+  assert.ok(p >= 6 && j >= 3 && m >= 22, `seed looks empty: ${JSON.stringify(rows[0])}`);
+  assert.deepEqual({ pd, jd }, { pd: 0, jd: 0 }, 'the seed publishes everything');
+  Object.assign(seed, { p, j, m });
 });
 
 test('anon reads published projects, journal and media only', async () => {
   await db.exec(`insert into public.projects (slug, title, place, country, year, type) values ('draft-house', 'Draft', 'X', 'Y', 2026, 'house');
                  insert into public.journal_entries (slug, kind, title) values ('draft-note', 'Essay', 'Draft');`);
-  assert.equal((await as('anon', 'select slug from public.projects')).rows.length, 6);
-  assert.equal((await as('anon', 'select slug from public.journal_entries')).rows.length, 3);
-  assert.equal((await as('anon', 'select id from public.media')).rows.length, 22);
+  assert.equal((await as('anon', 'select slug from public.projects')).rows.length, seed.p);
+  assert.equal((await as('anon', 'select slug from public.journal_entries')).rows.length, seed.j);
+  assert.equal((await as('anon', 'select id from public.media')).rows.length, seed.m);
 });
 
 test('anon and plain users cannot write content', async () => {
@@ -100,13 +108,13 @@ test('anon and plain users cannot write content', async () => {
 });
 
 test('an admin without 2FA in this session (aal1) sees no drafts and cannot write', async () => {
-  assert.equal((await as(admin1, 'select slug from public.projects')).rows.length, 6);
-  assert.equal((await as(admin1, 'select slug from public.journal_entries')).rows.length, 3);
+  assert.equal((await as(admin1, 'select slug from public.projects')).rows.length, seed.p);
+  assert.equal((await as(admin1, 'select slug from public.journal_entries')).rows.length, seed.j);
 });
 
 test('an admin at aal2 sees drafts and can create, edit and delete', async () => {
-  assert.equal((await as(admin2, 'select slug from public.projects')).rows.length, 7);
-  assert.equal((await as(admin2, 'select slug from public.journal_entries')).rows.length, 4);
+  assert.equal((await as(admin2, 'select slug from public.projects')).rows.length, seed.p + 1, 'plus the draft');
+  assert.equal((await as(admin2, 'select slug from public.journal_entries')).rows.length, seed.j + 1, 'plus the draft');
   await as(admin2, `insert into public.projects (slug, title, place, country, year, type) values ('new-house', 'New', 'Lisbon', 'Portugal', 2026, 'house')`);
   const upd = await as(admin2, `update public.projects set published = true where slug = 'new-house' returning published_at`);
   assert.ok(upd.rows[0].published_at, 'publishing stamps published_at');

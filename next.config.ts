@@ -14,6 +14,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Link-preview images read the Figtree file at render time (new projects added in the admin).
+  outputFileTracingIncludes: { "/**/opengraph-image*": ["./assets/fonts/**"] },
   reactStrictMode: true,
   images: {
     // Vercel Hobby allows 5K optimisations a month: few widths, one quality, long cache.

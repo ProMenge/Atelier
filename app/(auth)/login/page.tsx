@@ -31,6 +31,16 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       ) : (
         <p className="border-t border-ink pt-6 text-ui">The database is not connected in this copy of the site, so sign-in is off.</p>
       )}
+      {hasSupabase() && (
+        <p className="mt-10 border-t border-rule pt-6 text-ui text-mute">
+          Not on the team?{" "}
+          {/* Plain link: /demo sets a cookie, so it must not be prefetched. */}
+          <a href="/demo" className="text-ink underline underline-offset-4">
+            Explore the admin as a guest
+          </a>
+          . Everything works except saving.
+        </p>
+      )}
     </>
   );
 }

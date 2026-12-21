@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
+import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
 const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-figtree", display: "swap" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteUrl()),
   title: { default: "Corbel & Ash — architects, Lisbon (concept)", template: "%s · Corbel & Ash (concept)" },
   description:
     "Concept project: the website of a fictional architecture studio in Lisbon. Projects, people and photographs are illustrative; all images are AI-generated.",

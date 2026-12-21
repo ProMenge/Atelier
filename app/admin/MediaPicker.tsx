@@ -23,7 +23,7 @@ type Props = {
 function Thumb({ item }: { item: LibraryItem }) {
   return (
     <span className="relative block aspect-[4/3] w-full overflow-hidden bg-rule">
-      <Image src={item.url} alt="" fill sizes="160px" quality={75} className="object-cover" />
+      <Image src={item.url} alt="" fill sizes="160px" quality={75} unoptimized={item.url.startsWith("blob:")} className="object-cover" />
     </span>
   );
 }
@@ -49,7 +49,7 @@ export function MediaPicker({ name, label, library, onUploaded, storageBase, def
     setUpload({ pending: true });
     const res = await uploadImage(f, text);
     if (!res.row) return setUpload({ pending: false, error: res.error });
-    onUploaded({ ...res.row, url: `${storageBase}/${res.row.src}` });
+    onUploaded({ ...res.row, url: res.url ?? `${storageBase}/${res.row.src}` });
     setValue((cur) => (multiple ? [...cur, res.row!.id] : [res.row!.id]));
     if (file.current) file.current.value = "";
     if (alt.current) alt.current.value = "";
