@@ -1,4 +1,6 @@
 // Small shared pieces for admin pages.
+import { cloneElement, isValidElement, useId } from "react";
+
 export const input =
   "min-h-11 w-full border-0 border-b-2 border-ink bg-transparent py-1.5 text-ui text-ink focus-visible:outline-offset-2 aria-invalid:border-b-[3px]";
 
@@ -15,12 +17,23 @@ export function Field({
   children: React.ReactNode;
   className?: string;
 }) {
+  // Tie the hint or error to the control so screen readers read it with the field.
+  const id = useId();
+  const note = error ?? hint;
+  const control =
+    note && isValidElement<{ "aria-describedby"?: string }>(children)
+      ? cloneElement(children, { "aria-describedby": id })
+      : children;
   return (
     <label className={`flex flex-col gap-1.5 text-small text-mute ${className}`}>
       {label}
-      {children}
-      {hint && !error && <span>{hint}</span>}
-      {error && <span className="text-ink">{error}</span>}
+      {control}
+      {hint && !error && <span id={id}>{hint}</span>}
+      {error && (
+        <span id={id} className="text-ink">
+          {error}
+        </span>
+      )}
     </label>
   );
 }
