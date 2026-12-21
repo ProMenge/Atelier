@@ -7,7 +7,7 @@ const NAME = "Corbel & Ash";
 export function Preloader() {
   return (
     <div className="preloader" aria-hidden="true">
-      <span className="text-small opacity-70">Concept project · fictional studio</span>
+      <span className="text-small opacity-70">Concept project, fictional studio</span>
       <div className="flex flex-col gap-5">
         <span className="text-[clamp(3rem,8vw,7.5rem)] leading-[0.95] tracking-[-0.05em]">
           {Array.from(NAME).map((ch, i) => (

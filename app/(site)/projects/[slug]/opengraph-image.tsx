@@ -11,7 +11,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   if (!project) return ogImage({ lines: ["Corbel & Ash."], meta: "Projects" });
   return ogImage({
     lines: titleLines(`${project.title}.`),
-    meta: `${project.place}, ${project.country} · ${project.status}, ${project.year}`,
+    meta: `${project.place}, ${project.country}. ${project.status}, ${project.year}`,
     image: project.hero.src,
   });
 }
