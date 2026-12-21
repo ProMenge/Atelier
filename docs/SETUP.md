@@ -67,7 +67,9 @@ Still to do in the dashboard:
 ## 4. Vercel
 
 **Done (2026-12-19), through the Vercel connector:** project `corbel-ash` in "promenge's projects",
-linked to `ProMenge/Atelier`, production branch `claude/foundation` (every push deploys).
+linked to `ProMenge/Atelier`. Since 2026-12-21 the production branch is `main` (the GitHub default):
+work happens on `claude/foundation`, whose pushes become previews, and reaches production through a
+pull request once CI passes.
 Variables already set: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
 `CRON_SECRET` (random, stored as Sensitive) and `NEXT_PUBLIC_SITE_URL`.
 

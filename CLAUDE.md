@@ -9,6 +9,7 @@ Portfolio concept: a fictional architecture studio site. Owner: Frederico (talk 
 - Never ask for secrets in chat. Keys go in `.env.local` (git-ignored, and Claude is denied read access) or through the Supabase/Vercel connectors.
 - Nothing from Brasil Paralelo.
 - Small commits with clear messages on the session's work branch; never commit to `main` directly.
+- `main` is the default branch and Vercel's production branch. Work on `claude/foundation` (pushes are previews) and reach production with a pull request after CI (`.github/workflows/ci.yml`) passes. The GitHub connector cannot open PRs here (403): give Frederico the title and body.
 
 ## Design
 - Before any UI work read `docs/DESIGN.md` (tokens, reference analysis, banned defaults) and use the `frontend-design` skill.
