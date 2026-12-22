@@ -8,7 +8,7 @@ export function CorbelHeading({ lines, as: Tag = "h1", className = "", step = "8
   return (
     <Tag className={`flex flex-col ${className}`}>
       {lines.map((line, i) => (
-        <span key={line} className="block overflow-hidden pb-[0.08em]" style={{ paddingLeft: `calc(${step} * ${i})` }}>
+        <span key={line} className="block overflow-hidden pb-[0.22em] -mb-[0.14em]" style={{ paddingLeft: `calc(${step} * ${i})` }}>
           <span
             className={`block ${animate ? "animate-corbel" : ""}`}
             style={{ ["--step" as string]: `calc(${step} * ${i})`, animationDelay: `calc(var(--pre-delay, 0ms) + ${i * 90}ms)` }}

@@ -16,6 +16,6 @@ export async function getMenuProps(): Promise<MenuProps> {
       journal: img("journal-lime"),
       contact: img("saltmarsh"),
     },
-    onSite: onSite.map((p) => p.title).join(" · "),
+    onSite: onSite.map((p) => p.title).join(", "),
   };
 }

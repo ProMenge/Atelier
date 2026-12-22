@@ -62,8 +62,8 @@ export default async function ProjectPage({ params }: Params) {
                 const area = k === "Area" ? /^([\d,]+) m²$/.exec(v) : null;
                 return (
                   <div key={k} className="sheet-row grid grid-cols-4 items-baseline gap-x-4 py-3" style={{ ["--i" as string]: i }}>
-                    <dt className="col-span-1 text-small text-mute">{k}</dt>
-                    <dd className="col-span-3 text-lg leading-snug">
+                    <dt className="col-span-1 text-small text-mute md:max-lg:col-span-4">{k}</dt>
+                    <dd className="col-span-3 text-lg leading-snug md:max-lg:col-span-4">
                       {area ? (
                         <>
                           <CountUp value={Number(area[1].replace(/,/g, ""))} /> m²
