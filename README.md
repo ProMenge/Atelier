@@ -105,7 +105,7 @@ lerps the cursor label and the magnetic buttons.
 `prefers-reduced-motion` and the final state is shown. The full list, with timings, is in
 [`docs/MOTION.md`](docs/MOTION.md).
 
-![Project grid with a cursor label reading "Larch Pavilion · 2021" over the hovered photo](docs/readme/projects.webp)
+![Project grid with a cursor label reading "Larch Pavilion, 2021" over the hovered photo](docs/readme/projects.webp)
 
 ## Images
 
