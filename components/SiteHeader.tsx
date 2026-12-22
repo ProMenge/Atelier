@@ -216,12 +216,12 @@ export function SiteHeader({ counts, previews, onSite }: MenuProps) {
                 className="block border-b border-rule no-underline"
                 style={{ ["--i" as string]: i }}
               >
-                <span className="block overflow-hidden pt-1.5 pb-[0.06em]">
+                <span className="block overflow-hidden pt-1.5 pb-2.5 -mb-1.5 lg:pb-4 lg:-mb-2.5">
                   <span className="menu-line flex items-baseline gap-5 lg:gap-7">
                     <span className="w-7 shrink-0 text-small text-mute">{String(i + 1).padStart(2, "0")}</span>
                     <span className={`text-[clamp(3rem,6vw,5.5rem)] leading-[0.95] tracking-[-0.05em] ${isCurrent(item.href) ? "underline decoration-2 underline-offset-[0.12em]" : ""}`}>
                       {item.label}
-                      {item.count ? <sup className="ml-1.5 align-top text-base tracking-normal">{item.count}</sup> : null}
+                      {item.count ? <sup className="ml-1.5 inline-block align-top text-base tracking-normal">{item.count}</sup> : null}
                     </span>
                   </span>
                 </span>
